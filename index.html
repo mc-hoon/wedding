@@ -8,23 +8,23 @@
 <style>
 :root{--bg:#fff;--ink:#14213a;--c:#1f5fd1;--deep:#123d8c;--soft:#e8f0ff;--pale:#f5f8ff;--line:#cfd9ea;--mut:#5d6a80;--hl:#fff35c;--ok:#1f5fd1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif}
-header{background:var(--c);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-header h1{font-size:21px;margin:0;flex:1 1 220px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans KR",sans-serif}
+header{background:var(--c);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1 1 220px}
 header button{border-color:#fff;background:transparent;color:#fff}
 header button[aria-pressed=true]{background:#fff;color:var(--c)}
-h2{font-size:17px;margin:18px 0 8px;color:var(--deep)}
-label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
-input,textarea,select{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+h2{font-size:15px;margin:12px 0 6px;color:var(--deep)}
+label{display:block;font-size:13px;color:var(--mut);margin-top:5px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 textarea{min-height:140px;font-size:14px;line-height:1.5}
-input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--c)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--c)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
+button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
 button.main{background:var(--c);color:#fff}
 :focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
 .hint{font-size:13px;color:var(--mut)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
-.wrap{max-width:1240px;margin:auto;padding:16px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.wrap{max-width:1240px;margin:auto;padding:12px}
 [hidden]{display:none!important}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14213a;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9}
 
@@ -34,63 +34,63 @@ button.main{background:var(--c);color:#fff}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
 .stats div{background:var(--soft);border-radius:10px;padding:8px 14px}
 .stats b{font-size:22px;color:var(--deep);display:block}
-.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}
 .card .head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
-.card .who{font-size:19px;font-weight:900}
+.card .who{font-size:16px;font-weight:900}
 .dday{font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;font-size:14px}
 .dday.past{background:#9aa6ba}
-.bar{height:8px;background:var(--soft);border-radius:4px;margin:8px 0;overflow:hidden}
+.bar{height:6px;background:var(--soft);border-radius:4px;margin:6px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:38px;font-size:14px;border-radius:20px;border-color:var(--line);color:var(--mut)}
+.chips button{min-height:30px;font-size:13px;padding:0 10px;border-radius:20px;border-color:var(--line);color:var(--mut)}
 .chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .chips button[aria-pressed=true]::before{content:"✓ "}
 
 /* 작성 화면 */
 #edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
 @media(max-width:900px){#edit{grid-template-columns:minmax(0,1fr)}}
-#form{padding:16px;border-right:1px solid var(--line);background:var(--pale)}
-#out{padding:16px}
-.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px}
+#form{padding:12px;border-right:1px solid var(--line);background:var(--pale)}
+#out{padding:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:4px}
 .item.off{opacity:.45}
-.item .top{display:grid;grid-template-columns:28px 1fr 96px 36px 36px 36px;gap:4px;align-items:center}
-.item .top button{min-height:36px;padding:0}
-.item details{margin-top:4px;font-size:14px}
+.item .top{display:grid;grid-template-columns:24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
+.item .top button{min-height:30px;padding:0}
+.item details{margin-top:2px;font-size:13px}
 .item summary{cursor:pointer;color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:2px 16px}
-.opt{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:4px 0 0;min-height:36px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
+.opt{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;margin:2px 0 0;min-height:28px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button[aria-pressed=true]{background:var(--c);color:#fff}
 
 /* 예비부부 화면 */
-#couple{max-width:1400px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:start}
-#cSide{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--pale)}
+#couple{max-width:1400px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:16px;align-items:start}
+#cSide{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--pale)}
 #cJump{display:none}
 @media(max-width:1000px){#couple{grid-template-columns:minmax(0,1fr)}#cSide{position:static;max-height:none}
   #cJump{display:block;position:fixed;right:12px;bottom:12px;z-index:5;box-shadow:0 2px 8px #0003}}
-#couple .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff}
+#couple .q{border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin-bottom:4px;background:#fff}
 #couple .q .line{display:flex;gap:6px;align-items:center}
-#couple .q .line label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin:0;min-height:36px;flex:1}
-#couple .q .line button{min-height:36px;width:40px;padding:0;flex:none}
-#couple .q > input,#couple .q > div{margin-top:6px}
-#couple .q .opt{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin:6px 0 0;min-height:36px}
+#couple .q .line label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:0;min-height:30px;flex:1}
+#couple .q .line button{min-height:28px;width:32px;padding:0;flex:none}
+#couple .q > input,#couple .q > div:not(.line){margin:2px 0 4px}
+#couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;margin:2px 0 0;min-height:28px}
 #couple .q b{display:block;margin-bottom:2px}
-#couple .q input:not([type]){margin-top:6px}
-#sendBox{background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}
+
+#sendBox{background:var(--soft);border-radius:10px;padding:10px;margin-top:8px}
 
 /* 식순지 */
-.sheet{max-width:760px;margin:auto;background:#fff;color:#000}
-.sheet table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:17px}
-.sheet td,.sheet th{border:1px solid #000;padding:6px 8px;vertical-align:middle}
+.sheet{max-width:760px;margin:auto;background:#fff;color:#000;padding:4px}
+.sheet table{width:100%;border-collapse:collapse;margin-bottom:6px;font-size:14px;line-height:1.3}
+.sheet td,.sheet th{border:1px solid #000;padding:3px 6px;vertical-align:middle}
 .sheet th{background:#d9d9d9;font-weight:700}
 .sheet .c{text-align:center;font-weight:700;white-space:nowrap}
-.sheet .big{font-size:20px;font-weight:900}
-.sheet .sub{font-size:15px;font-weight:700}
-.sheet .w{text-align:center;font-size:14px;white-space:nowrap}
+.sheet .big{font-size:16px;font-weight:900}
+.sheet .sub{font-size:12.5px;font-weight:700}
+.sheet .w{text-align:center;font-size:12.5px;white-space:nowrap}
 mark{background:var(--hl);color:#000;font-weight:700}
 /* 대본 */
 .script{max-width:760px;margin:auto;color:#000;background:#fff}
-.script h3{font-size:19px;margin:22px 0 6px;padding:4px 10px;background:var(--soft);border-left:5px solid var(--c)}
+.script h3{font-size:16px;margin:14px 0 4px;padding:3px 8px;background:var(--soft);border-left:5px solid var(--c)}
 .script p{margin:2px 0;white-space:pre-wrap}
 .script .dir{color:#555;font-style:italic}
 .script .chk{border:2px solid #000;padding:10px 14px}
@@ -100,7 +100,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
   body.p-sheet #scriptView,body.p-script #sheetView{display:none!important}
   body.p-sheet #sheetView,body.p-script #scriptView{display:block!important}
   .script h3{break-after:avoid}
-  @page{size:A4;margin:12mm}
+  #sheetView{max-width:none;padding:0}
+  body.p-sheet .sheet table{font-size:13.5px}
+  @page{size:A4;margin:10mm}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -183,6 +185,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div class="acts">
     <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
     <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
+    <button id="bImg">식순지 이미지 저장</button>
     <button id="bKakao">카톡으로 공유</button>
     <button id="bMail">이메일로 보내기</button>
   </div>
@@ -224,6 +227,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div class="tabs">
     <button id="cTabSheet" aria-pressed="true">식순지</button>
     <button id="cTabScript" aria-pressed="false">대본</button>
+    <button id="cImg" style="margin-left:auto">식순지 이미지 저장</button>
   </div>
   <div id="cPreview" class="sheet"></div>
   <div id="cScript" class="script" hidden></div>
@@ -682,9 +686,9 @@ $('nLink').onclick=async()=>{ const u=base()+'#couple'; if(!await shareOrCopy(u,
 
 // 예비부부 화면 (shortcut: 예비부부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
-let cs = store.get('wd-couple3', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))};
+let cs = store.get('wd-couple4', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))};
 const csSave = () => {
-  store.set('wd-couple3', cs);
+  store.set('wd-couple4', cs);
   const items = cs.items.map(x=>{ const b=DEFAULT.find(d=>d.name===x.name)||{}; return {...b, ...x, who: x.who || b.who || ''} });
   $('cPreview').innerHTML = sheetHtml(cs.info, items);
   $('cScript').innerHTML = scriptHtml(cs.info, items, false);
@@ -752,6 +756,28 @@ function importCouple(code){
   toast(old ? '예비부부가 다시 보낸 내용으로 업데이트했어요' : '새 예식을 받았어요: '+title(cur));
   show('edit');
 }
+
+// ---------- 식순지 이미지(PNG) 저장 ----------
+function loadH2C(){
+  return window.html2canvas ? Promise.resolve() : new Promise((ok,no)=>{ const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s) });
+}
+async function saveImg(el, info){
+  toast('이미지 만드는 중…');
+  try{
+    await loadH2C();
+    const w=el.style.width; el.style.width='760px'; // 화면 크기와 상관없이 같은 모양으로
+    const canvas = await html2canvas(el, {scale:2, backgroundColor:'#fff'}); el.style.width=w;
+    const blob = await new Promise(r=>canvas.toBlob(r,'image/png'));
+    const name = `식순지_${info.date||''}_${info.groom||''}_${info.bride||''}.png`;
+    const file = new File([blob], name, {type:'image/png'});
+    // 휴대폰: 공유창(카톡 등)으로 바로, PC: 파일로 다운로드
+    if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})){ try{ await navigator.share({files:[file], title:name}); return }catch(e){ if(e.name==='AbortError') return } }
+    download(name, blob, 'image/png'); toast('식순지 이미지를 저장했어요');
+  }catch{ toast('이미지 저장에 실패했어요. 인터넷 연결을 확인해 주세요') }
+}
+$('bImg').onclick=()=>{ tab(true); saveImg($('sheetView'), cur.info) };
+$('cImg').onclick=()=>{ cTab(true); saveImg($('cPreview'), cs.info) };
 
 // ---------- 백업 ----------
 function download(name, text, type){
