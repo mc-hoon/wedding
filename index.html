@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>결혼식 식순지·대본 만들기</title>
+<title>MC_hoon · 웨딩 식순지·대본</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
 :root{--bg:#fff;--ink:#14213a;--c:#1f5fd1;--deep:#123d8c;--soft:#e8f0ff;--pale:#f5f8ff;--line:#cfd9ea;--mut:#5d6a80;--hl:#fff35c;--ok:#1f5fd1}
@@ -118,6 +118,27 @@ mark{background:var(--hl);color:#000;font-weight:700}
 .script .flow{color:#8a8f98;margin:0 0 4px}
 .script .no{display:inline-block;min-width:22px;color:var(--c)}
 .script .chk{border:2px solid #000;padding:10px 14px}
+/* ---------- 첫 화면(입장) ---------- */
+#gate{word-break:keep-all;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;
+  background:radial-gradient(1200px 600px at 50% -10%,#3b7bf0 0%,#1f5fd1 38%,#0f2f6e 100%);color:#fff;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo .mark{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px #0004}
+.logo .word{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1}
+.logo .word i{font-style:normal;color:#ffd84d}
+.tag{margin:14px 0 4px;font-size:19px;font-weight:700}
+.gsub{margin:0 0 22px;opacity:.85}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:14px;justify-content:center;width:100%}
+.door{background:#fff;color:var(--ink);border-radius:16px;padding:18px;text-align:left;box-shadow:0 10px 30px #0003}
+.door h2{margin:0 0 2px;font-size:17px}
+.door p{margin:0 0 10px;color:var(--mut)}
+.door input{font-size:20px;letter-spacing:6px;text-align:center;padding:8px}
+.door button{width:100%;margin-top:8px;min-height:44px}
+.door input::placeholder{letter-spacing:0;font-size:16px}
+.door .err{color:#d9480f;min-height:20px;margin:6px 0 0;font-size:14px}
+.gate-foot{margin-top:22px;opacity:.75;font-size:13px}
+.hmark{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:640px){.doors{grid-template-columns:1fr}.logo .word{font-size:34px}}
+
 /* ---------- 휴대폰 ---------- */
 #eJump{display:none}
 .sheet th{white-space:nowrap}
@@ -165,12 +186,36 @@ mark{background:var(--hl);color:#000;font-weight:700}
 </style>
 </head>
 <body>
+<!-- ===== 첫 화면: 사회자 비밀번호 / 예비부부 참여코드 ===== -->
+<section id="gate" hidden>
+  <div class="logo"><span class="mark"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="12" rx="4" fill="#1f5fd1"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#1f5fd1" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="18.5" cy="4.5" r="2.5" fill="#ffd84d"/></svg></span><span class="word">MC<i>_</i>hoon</span></div>
+  <p class="tag">두 분의 가장 빛나는 순간을, 함께 준비합니다</p>
+  <p class="gsub">웨딩 사회자 MC_hoon의 식순지 · 대본 준비 공간</p>
+  <div class="doors">
+    <form class="door" id="gCouple">
+      <h2>💍 예비 신랑·신부님</h2>
+      <p>사회자에게 받은 참여코드를 넣어 주세요.</p>
+      <input id="gCode" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="참여코드" aria-label="참여코드">
+      <button class="main">예식 정보 입력하러 가기</button>
+      <p class="err" id="gCodeErr" role="alert"></p>
+    </form>
+    <form class="door" id="gAdmin">
+      <h2>🎤 사회자 로그인</h2>
+      <p>관리자 비밀번호를 넣어 주세요.</p>
+      <input id="gPw" type="password" inputmode="numeric" autocomplete="current-password" maxlength="20" placeholder="비밀번호" aria-label="비밀번호">
+      <button class="main">들어가기</button>
+      <p class="err" id="gPwErr" role="alert"></p>
+    </form>
+  </div>
+  <p class="gate-foot">결혼을 진심으로 축하드립니다 · 문의는 카카오톡으로 편하게 주세요</p>
+</section>
 <header>
-  <h1 id="hTitle">결혼식 식순지·대본 만들기</h1>
+  <h1 class="hmark"><b>MC_hoon</b> · <span id="hTitle">결혼식 식순지·대본 만들기</span></h1>
   <span id="nav" class="acts" style="margin:0">
     <button id="nBoard" aria-pressed="true">예식 현황</button>
     <button id="nEdit" aria-pressed="false">식순·대본 작성</button>
     <button id="nLink">예비부부 링크 복사</button>
+    <button id="nOut">로그아웃</button>
   </span>
 </header>
 
@@ -640,6 +685,7 @@ const whoOf = it => it.who || (it.sel||[]).join(', ').replace(/ 입장/g,'');
 
 // ---------- 화면 전환 ----------
 function show(v){
+  $('gate').hidden = v!=='gate'; document.querySelector('header').hidden = v==='gate';
   $('board').hidden = v!=='board'; $('edit').hidden = v!=='edit'; $('couple').hidden = v!=='couple';
   $('nav').hidden = v==='couple';
   $('hTitle').textContent = v==='couple' ? '예식 정보 입력' : '결혼식 식순지·대본 만들기';
@@ -647,8 +693,25 @@ function show(v){
   if(v==='board') drawBoard(); if(v==='edit') loadForm(); if(v==='couple') drawCouple();
   scrollTo(0,0);
 }
+// 입장 확인. shortcut: 정적 사이트라 확인은 브라우저 안에서만 함(코드를 아는 사람이 소스를 뜯으면 우회 가능). 예식 기록은 각자 브라우저에만 있어 남이 볼 수는 없음. 더 막으려면 서버 로그인 필요
+const ADMIN_H='9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0'; // 비밀번호 0000
+const CODE_H ='75992a5ac67ff644d3063976c2effd10bdd93fcc109798e3d5c1acf2e530d01a'; // 참여코드 1004
+const COUPLE_CODE='1004'; // 예비부부 링크 안내 문구용
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.trim())))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => isAdmin() || store.get('wd-guest','')===CODE_H;
+let pendingHash='';
+$('gAdmin').onsubmit=async e=>{ e.preventDefault();
+  if(await sha($('gPw').value)!==ADMIN_H){ $('gPwErr').textContent='비밀번호가 맞지 않아요'; return }
+  store.set('wd-admin', ADMIN_H); $('gPw').value=''; $('gPwErr').textContent='';
+  const to=pendingHash||'#board'; pendingHash=''; if(location.hash===to) route(); else location.hash=to };
+$('gCouple').onsubmit=async e=>{ e.preventDefault();
+  if(await sha($('gCode').value)!==CODE_H){ $('gCodeErr').textContent='참여코드가 맞지 않아요. 사회자에게 받은 코드를 확인해 주세요'; return }
+  store.set('wd-guest', CODE_H); $('gCode').value=''; $('gCodeErr').textContent='';
+  if(location.hash==='#couple') route(); else location.hash='couple' };
+$('nOut').onclick=()=>{ try{ localStorage.removeItem('wd-admin') }catch{} pendingHash=''; location.hash=''; show('gate') };
 function route(){
   const h=location.hash;
+  if(h==='#couple' ? !isGuest() : !isAdmin()){ if(h && h!=='#couple') pendingHash=h; return show('gate') }
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
   if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
@@ -863,7 +926,10 @@ async function shareOrCopy(url, text){
   if(navigator.share){ try{ await navigator.share({title:text, text, url}); return true }catch(e){ if(e.name==='AbortError') return true } }
   try{ await navigator.clipboard.writeText(url); toast('링크를 복사했어요. 카톡에 붙여넣으세요'); return true }catch{ return false }
 }
-$('nLink').onclick=async()=>{ const u=base()+'#couple'; if(!await shareOrCopy(u,'결혼식 사회 — 예식 정보 입력')) prompt('이 링크를 복사해 예비부부에게 보내세요', u) };
+$('nLink').onclick=async()=>{ const u=base()+'#couple';
+  const msg=`안녕하세요, 웨딩 사회자 MC_hoon입니다. 결혼을 진심으로 축하드립니다!\n아래 링크에서 참여코드 ${COUPLE_CODE}을(를) 넣고 예식 정보와 원하시는 식순을 적어 주세요.\n${u}`;
+  if(navigator.share){ try{ await navigator.share({title:'MC_hoon 예식 정보 입력', text:msg}); return }catch(e){ if(e.name==='AbortError') return } }
+  try{ await navigator.clipboard.writeText(msg); toast('안내 문구와 링크를 복사했어요. 카톡에 붙여넣으세요') }catch{ prompt('이 내용을 복사해 예비부부에게 보내세요', msg) } };
 
 // 예비부부 화면 (shortcut: 예비부부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
