@@ -50,7 +50,19 @@ button.main{background:var(--c);color:#fff}
 .steps button{min-height:28px;padding:0 9px;border-radius:20px;border-color:var(--line);color:var(--mut);background:#fff}
 .steps button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .steps button[aria-pressed=true]::before{content:"✓ "}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}.steps{grid-column:1/3}}
+.cal{display:grid;grid-template-columns:90px 1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:6px}
+.cal>div{border-top:1px solid var(--line);padding:6px 8px;min-height:44px}
+.cal>.h{border-top:0;background:#f4f7fc;font-weight:700;text-align:center;min-height:0;padding:4px}
+.cal>.h.sat{color:var(--c)}.cal>.h.sun{color:#d9480f}
+.cal .wk{color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;background:#fafbfd}
+.cal .cell{border-left:1px solid var(--line)}
+.cal .cell.out{background:#fafafa;color:#bbb}.cal .cell.today{background:#fffbe6}
+.cal .num{font-weight:700;margin-right:4px}.cal .sun .num{color:#d9480f}
+.cal .ev{display:block;width:100%;text-align:left;min-height:0;margin-top:3px;padding:2px 6px;border-radius:6px;border:0;border-left:4px solid #c3cfe2;background:#f4f6fa;color:var(--ink)}
+.cal .ev.ok{border-left-color:#2b8a3e;background:#e6f4ea}.cal .ev.go{border-left-color:var(--c);background:var(--soft)}
+.cal .ev b{margin-right:4px}
+.cal-note{color:var(--mut);margin:0 0 6px}
+@media (max-width:640px){.cal{grid-template-columns:44px 1fr 1fr}.cal .ev{font-size:13px}.stats{grid-template-columns:repeat(2,1fr)}.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}.steps{grid-column:1/3}}
 
 /* 작성 화면 */
 #edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
@@ -139,6 +151,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button class="main" id="bNew">+ 새 예식</button>
   </div>
   <div class="stats" id="stats"></div>
+  <div id="cal"></div>
   <div id="list"></div>
   <div class="acts"><button id="bDemo">예시 예식 넣어 보기</button><button id="bDemoDel">예시 지우기</button></div>
   <h2>백업</h2>
@@ -632,12 +645,26 @@ function drawBoard(){
       <div class="steps">${STATUS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${!!c.status?.[k]}">${l}</button>`).join('')}</div>
     </div>`;
   };
+  // 주말 달력: 주마다 토·일 두 칸 (예식이 주말에만 있어서)
+  const [Y,M]=month.split('-').map(Number), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const first=new Date(Y,M-1,1), sat=new Date(Y,M-1,1-((first.getDay()+1)%7)); // 1일이 일요일이면 전날 토요일부터
+  const cls=c=>{ const n=done(c); return n===STATUS.length?'ok':n?'go':'' };
+  const cell=d=>{ const ds=iso(d), out=d.getMonth()!==M-1, evs=all.filter(c=>c.info.date===ds).sort((a,b)=>(a.info.time||'').localeCompare(b.info.time||''));
+    return `<div class="cell ${d.getDay()?'':'sun'} ${out?'out':''} ${ds===todayStr()?'today':''}"><span class="num">${d.getDate()}</span>${evs.map(c=>`<button class="ev ${cls(c)}" data-open="${esc(c.id)}"><b>${esc(c.info.time||'')}</b>${esc(title(c))}</button>`).join('')}</div>` };
+  let cal='<div class="h"></div><div class="h sat">토</div><div class="h sun">일</div>', w=0;
+  for(const d=new Date(sat), last=new Date(Y,M,0); d<=last; d.setDate(d.getDate()+7)){
+    const sun=new Date(d); sun.setDate(d.getDate()+1);
+    cal+=`<div class="wk">${++w}주</div>${cell(new Date(d))}${cell(sun)}`;
+  }
+  const weekday=rows.filter(c=>{ const g=new Date(c.info.date+'T00:00').getDay(); return g>0&&g<6 }).length;
+  $('cal').innerHTML = `<div class="cal">${cal}</div>${weekday?`<p class="cal-note">평일 예식 ${weekday}건은 아래 목록에만 보여요.</p>`:''}`;
   const days=[...new Set(rows.map(c=>c.info.date))];
   const dayHead = ds => { const d=new Date(ds+'T00:00'), dd=Math.round((d-today)/864e5), k=rows.filter(c=>c.info.date===ds).length;
     return `<div class="day">${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]}) <span class="hint">${k}건 · ${dd===0?'오늘':dd>0?dd+'일 남음':'지남'}</span></div>` };
   $('list').innerHTML = (rows.length ? days.map(ds=>dayHead(ds)+rows.filter(c=>c.info.date===ds).map(card).join('')).join('') : '<p class="hint">이 달에는 예식이 없어요. "+ 새 예식"을 누르거나, 예비부부에게 링크를 보내세요.</p>')
     + (undated.length ? '<div class="day">날짜 미정</div>'+undated.map(card).join('') : '');
 }
+$('cal').addEventListener('click', e=>{ const id=e.target.closest('[data-open]')?.dataset.open; if(!id) return; cur=list()[id]; store.set('wd-last',id); location.hash='edit' });
 $('list').addEventListener('click', e=>{
   const b=e.target.closest('button'), id=e.target.closest('.card')?.dataset.id; if(!b||!id) return;
   const L=list(), c=L[id];
@@ -657,7 +684,7 @@ $('bDemo').onclick=()=>{
     ['정우진','한지민','12:00','더라움 웨딩홀',S('info','music')],
     ['이준호','강예린','15:00','루벨 강남',S('info')],
     ['오성민','윤소희','17:30','그랜드 힐튼 서울',{}] ].forEach(([g,b,t,pl,st],k)=>{
-    const c=fresh(); c.id='demo'+k; c.info={...c.info, groom:g, bride:b, date:sats[Math.min(k>>1, sats.length-1)], time:t, place:pl, hall:'2층', req:'(예시) 화면 구경용 예식'}; c.status=st; L[c.id]=c });
+    const c=fresh(); c.id='demo'+k; c.info={...c.info, groom:g, bride:b, date: k===4 ? (d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)(new Date(new Date(sats[1]+'T00:00').getTime()+864e5)) : sats[k>>1], time:t, place:pl, hall:'2층', req:'(예시) 화면 구경용 예식'}; c.status=st; L[c.id]=c });
   store.set('wd-list', L); month=sats[0].slice(0,7); drawBoard(); toast('예시 예식 5건을 넣었어요. "예시 지우기"로 지울 수 있어요');
 };
 $('bDemoDel').onclick=()=>{ const L=list(); Object.keys(L).filter(k=>k.startsWith('demo')).forEach(k=>delete L[k]); store.set('wd-list', L); drawBoard(); toast('예시를 지웠어요') };
