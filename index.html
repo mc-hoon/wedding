@@ -2,27 +2,27 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>결혼식 식순지·대본 만들기</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
 :root{--bg:#fff;--ink:#14213a;--c:#1f5fd1;--deep:#123d8c;--soft:#e8f0ff;--pale:#f5f8ff;--line:#cfd9ea;--mut:#5d6a80;--hl:#fff35c;--ok:#1f5fd1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans KR",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",sans-serif}
 header{background:var(--c);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-header h1{font-size:18px;margin:0;flex:1 1 220px}
+header h1{font-size:15px;margin:0;flex:1 1 220px}
 header button{border-color:#fff;background:transparent;color:#fff}
 header button[aria-pressed=true]{background:#fff;color:var(--c)}
 h2{font-size:15px;margin:12px 0 6px;color:var(--deep)}
-label{display:block;font-size:13px;color:var(--mut);margin-top:5px}
-input,textarea,select{font:inherit;font-size:16px;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-textarea{min-height:140px;font-size:14px;line-height:1.5}
+label{display:block;color:var(--mut);margin-top:5px}
+input,textarea,select{font:inherit;font-size:15px;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:140px;line-height:1.5}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--c)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
+button{font:inherit;font-size:15px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
 button.main{background:var(--c);color:#fff}
 :focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
-.hint{font-size:13px;color:var(--mut)}
+.hint{color:var(--mut)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
 .wrap{max-width:1240px;margin:auto;padding:12px}
 [hidden]{display:none!important}
@@ -30,19 +30,19 @@ button.main{background:var(--c);color:#fff}
 
 /* 현황판 */
 .month{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.month strong{font-size:24px;color:var(--deep)}
+.month strong{color:var(--deep)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
 .stats div{background:var(--soft);border-radius:10px;padding:8px 14px}
-.stats b{font-size:22px;color:var(--deep);display:block}
+.stats b{color:var(--deep);display:block}
 .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}
 .card .head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
-.card .who{font-size:16px;font-weight:900}
-.dday{font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;font-size:14px}
+.card .who{font-weight:900}
+.dday{font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;}
 .dday.past{background:#9aa6ba}
 .bar{height:6px;background:var(--soft);border-radius:4px;margin:6px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:30px;font-size:13px;padding:0 10px;border-radius:20px;border-color:var(--line);color:var(--mut)}
+.chips button{min-height:30px;padding:0 10px;border-radius:20px;border-color:var(--line);color:var(--mut)}
 .chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .chips button[aria-pressed=true]::before{content:"✓ "}
 
@@ -55,10 +55,10 @@ button.main{background:var(--c);color:#fff}
 .item.off{opacity:.45}
 .item .top{display:grid;grid-template-columns:24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
 .item .top button{min-height:30px;padding:0}
-.item details{margin-top:2px;font-size:13px}
+.item details{margin-top:2px;}
 .item summary{cursor:pointer;color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:2px 16px}
-.opt{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;margin:2px 0 0;min-height:28px}
+.opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button[aria-pressed=true]{background:var(--c);color:#fff}
 
@@ -70,27 +70,27 @@ button.main{background:var(--c);color:#fff}
   #cJump{display:block;position:fixed;right:12px;bottom:12px;z-index:5;box-shadow:0 2px 8px #0003}}
 #couple .q{border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin-bottom:4px;background:#fff}
 #couple .q .line{display:flex;gap:6px;align-items:center}
-#couple .q .line label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:0;min-height:30px;flex:1}
+#couple .q .line label{display:flex;gap:8px;align-items:center;color:var(--ink);margin:0;min-height:30px;flex:1}
 #couple .q .line button{min-height:28px;width:32px;padding:0;flex:none}
 #couple .q > input,#couple .q > div:not(.line){margin:2px 0 4px}
-#couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;margin:2px 0 0;min-height:28px}
+#couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 #couple .q b{display:block;margin-bottom:2px}
 
 #sendBox{background:var(--soft);border-radius:10px;padding:10px;margin-top:8px}
 
 /* 식순지 */
 .sheet{max-width:760px;margin:auto;background:#fff;color:#000;padding:4px}
-.sheet table{width:100%;border-collapse:collapse;margin-bottom:6px;font-size:14px;line-height:1.3}
+.sheet table{font-size:15px;width:100%;border-collapse:collapse;margin-bottom:6px;line-height:1.3}
 .sheet td,.sheet th{border:1px solid #000;padding:3px 6px;vertical-align:middle}
 .sheet th{background:#d9d9d9;font-weight:700}
 .sheet .c{text-align:center;font-weight:700;white-space:nowrap}
-.sheet .big{font-size:16px;font-weight:900}
-.sheet .sub{font-size:12.5px;font-weight:700}
-.sheet .w{text-align:center;font-size:12.5px;white-space:nowrap}
+.sheet .big{font-weight:900}
+.sheet .sub{font-weight:700}
+.sheet .w{text-align:center;white-space:nowrap}
 mark{background:var(--hl);color:#000;font-weight:700}
 /* 대본 */
 .script{max-width:760px;margin:auto;color:#000;background:#fff}
-.script h3{font-size:16px;margin:14px 0 4px;padding:3px 8px;background:var(--soft);border-left:5px solid var(--c)}
+.script h3{font-size:15px;margin:14px 0 4px;padding:3px 8px;background:var(--soft);border-left:5px solid var(--c)}
 .script p{margin:2px 0;white-space:pre-wrap}
 .script .dir{color:#555;font-style:italic}
 .script .chk{border:2px solid #000;padding:10px 14px}
@@ -99,9 +99,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
   #edit{display:block}#out{padding:0}
   body.p-sheet #scriptView,body.p-script #sheetView{display:none!important}
   body.p-sheet #sheetView,body.p-script #scriptView{display:block!important}
-  .script h3{break-after:avoid}
+  .script h3{font-size:15px;break-after:avoid}
   #sheetView{max-width:none;padding:0}
-  body.p-sheet .sheet table{font-size:13.5px}
+  body.p-sheet .sheet table{font-size:15px;}
   @page{size:A4;margin:10mm}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -123,7 +123,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="mPrev" aria-label="이전 달">◀</button>
     <strong id="mLabel"></strong>
     <button id="mNext" aria-label="다음 달">▶</button>
-    <button class="main" id="bNew" style="margin-left:auto">+ 새 예식</button>
+    <button id="bBoardXlsx" style="margin-left:auto">이번 달 엑셀</button>
+    <button class="main" id="bNew">+ 새 예식</button>
   </div>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
@@ -161,7 +162,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
 
   <h2>2. 식순 체크</h2>
-  <p class="hint">체크한 순서만 들어갑니다. 화촉점화는 드롭다운, 신부입장은 체크로 고르면 대본이 맞춰 바뀝니다. 대본에서 "[옵션]문장" 줄은 그 옵션을 골랐을 때만 들어가요. ▲▼로 순서 변경, 오른쪽 칸은 비고(담당). "메모·대본 펼치기"에서 노란 타이밍 메모와 대본을 고칩니다. 대본의 {신랑} {신부} {사회자} {담당} {연회장}은 자동으로 바뀝니다.</p>
+  <p class="hint">체크한 순서만 들어갑니다. 화촉점화는 드롭다운, 신부입장은 체크로 고르면 대본이 맞춰 바뀝니다. 대본에서 "[옵션]문장" 줄은 그 옵션을 골랐을 때만 들어가요. ▲▼로 순서 변경, 오른쪽 칸은 비고(담당). "메모·대본 펼치기"에서 식순지 설명, 음원 타이밍(노란 음영), 대본을 고칩니다. 대본의 {신랑} {신부} {사회자} {담당} {연회장} {날짜}는 자동으로 바뀝니다.</p>
   <div id="items"></div>
   <div class="acts">
     <button id="bAdd">+ 순서 추가</button>
@@ -186,6 +187,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
     <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
     <button id="bImg">식순지 이미지 저장</button>
+    <button id="bXlsx">엑셀 다운로드</button>
     <button id="bKakao">카톡으로 공유</button>
     <button id="bMail">이메일로 보내기</button>
   </div>
@@ -215,7 +217,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div id="cItems"></div>
   <label for="cAddName">목록에 없는 순서 추가하기</label>
   <div class="acts" style="margin-top:4px;flex-wrap:nowrap"><input id="cAddName" placeholder="예: 축가 2팀, 플라워샤워"><button id="cAdd" style="flex:none">+ 추가</button></div>
-  <button class="main" id="cSend" style="width:100%;margin-top:12px;font-size:17px">사회자에게 보내기</button>
+  <button class="main" id="cSend" style="width:100%;margin-top:12px">사회자에게 보내기</button>
   <div id="sendBox" hidden>
     <p><b>보내기 준비 완료!</b> 공유 창이 안 뜨면 아래 "링크 복사"를 누르고 카카오톡 사회자 대화방에 붙여넣어 주세요.</p>
     <div class="acts"><button id="cCopy">링크 복사</button></div>
@@ -252,7 +254,7 @@ const DEFAULT = [
 저는 오늘 사회를 맡은 사회자 {사회자}입니다. 반갑습니다. (인사 꾸벅)
 (박수받은 후) 네, 감사합니다. 모르는 저에게도 이렇게 큰 박수와 함성을 보내주셨는데 마지막 순간까지 풍성한 예식이 될 수 있도록 아낌없는 박수와 함성 부탁드리겠습니다.`},
  {on:1,name:'화촉점화',who:'',
-  desc:`[양가어머님 입장]신랑어머니 > 신부어머님 > 맞절 > 하객인사
+  desc:`[양가어머님 입장]신랑어머님 > 신부어머님 > 맞절 > 하객인사
 [양가부모님 입장]신랑부모님 입장 > 신부부모님 입장 > 어머님 화촉점화 > 맞절 > 하객인사`,
   memo:'',
   choice:{q:'누가 입장하시나요?',opts:['양가어머님 입장','양가부모님 입장']},sel:['양가어머님 입장'],script:
@@ -264,14 +266,14 @@ const DEFAULT = [
 [양가어머님 입장](★음원 시작!) 양가 어머님 입장!
 [양가부모님 입장]
 [양가부모님 입장]그럼 먼저 신랑 부모님께서 입장하시겠습니다.
-[양가부모님 입장](★음원 시작 후 3~4초 후 멘트 시작)
+[양가부모님 입장](★음원 시작 3~4초 후 멘트 시작)
 [양가부모님 입장]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
 [양가부모님 입장]신랑 부모님~ 입장! 모두 뜨거운 박수 부탁드립니다.
 [양가부모님 입장]신랑 부모님께서 입장 중이십니다. 마지막 순간까지 뜨거운 박수 부탁드리겠습니다.
 [양가부모님 입장](입장 마친 후) 감사합니다.
 [양가부모님 입장]
 [양가부모님 입장]다음은 아름다운 신부를 정성으로 길러주신 신부 부모님의 입장이 있겠습니다.
-[양가부모님 입장](★음원 시작 후, 조금 있다가) 아름다운 신부의 부모님 입장이 있겠습니다.
+[양가부모님 입장](★음원 시작 후 잠시 뒤 멘트 시작)
 [양가부모님 입장]신부 부모님 입장! 모두 뜨거운 박수 부탁드립니다.
 [양가부모님 입장](버진로드 이동 간) 모두 뜨거운 박수 부탁드립니다.
 [양가부모님 입장](끝까지 모두 오면) 양가 아버님께서는 자리에 착석해주시기 바랍니다.
@@ -294,7 +296,7 @@ const DEFAULT = [
 
 네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 어머님들 이동 간)
 결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.`},
- {on:1,music:1,name:'신랑입장',who:'신랑',desc:'',memo:'★음원시작 후, 20초에 신랑입장멘트!(타이밍O)',script:
+ {on:1,music:1,name:'신랑입장',who:'신랑',desc:'',memo:'★음원 시작 후 20초에 신랑 입장 멘트! (타이밍 O)',script:
 `네 그럼 오늘의 첫 번째 주인공입니다. 모두 뒤쪽을 바라봐주시면요~
 오늘의 주인공인 신랑이 듬직하게 입장을 기다리고 있습니다.
 우리 신랑이 입장할 때, 모두 아낌없는 박수와 함성 부탁드리겠습니다.
@@ -303,7 +305,7 @@ const DEFAULT = [
 오늘부터 그는 한 가정을 이끌어갈 남편이자, 평생의 동반자로서 새로운 길을 걷게 됩니다.
 이 순간을 더욱 빛내주시기 위해, 큰 박수와 환호로 신랑의 입장을 축복해주시기 바랍니다.
 오늘의 주인공 신랑 입장!`},
- {on:1,music:1,name:'신부입장',who:'신부',desc:'',memo:'★음원시작 후, 9초 커튼 오픈! 10초~23초 양쪽 인사후, 24초에 입장',
+ {on:1,music:1,name:'신부입장',who:'신부',desc:'',memo:'★음원 시작 후 9초 커튼 오픈! 10~23초 양쪽 인사 후, 24초에 입장',
   choice:{q:'신부 입장 방식 (해당하는 것 모두 체크)',opts:['단독','아버님과 함께','문 뒤','계단'],multi:1},sel:['아버님과 함께'],script:
 `다음은 오늘 세상에서 가장 아름다운 주인공! 신부의 등장이 있겠습니다.
 제가 항상 드리는 말씀이 있는데요~ 모두 괜찮으시다면 신부가 등장할 때 신부의 아름다운 모습을 핸드폰으로 촬영해주시면 감사하겠습니다.
@@ -328,10 +330,10 @@ const DEFAULT = [
 [아버님과 함께]네 계속해서 신랑 신부 행진하겠습니다. 모두 박수 부탁드립니다.
 천천히 단상 앞에 서 주시기 바랍니다.`},
  {on:1,name:'신랑신부 맞절',who:'신랑/신부',desc:'',memo:'',script:
-`다음은 신랑 신부가 결혼이라는 이름으로 신랑 신부가 되어 첫 예를 드리는 맞절 시간입니다.
+`다음은 결혼이라는 이름으로 부부가 된 두 사람이 서로에게 첫 예를 드리는 맞절 시간입니다.
 (신랑 신부가 마주 보고 드레스 정리하는 시간 조금 주기)
 
-맞절에는 사랑과 존경의 마음이 담겨 있다고 하는데요~ 진심의 마음을 담아 신랑 신부 맞절하겠습니다. 신랑 신부 맞절~
+맞절에는 사랑과 존경의 마음이 담겨 있다고 하는데요~ 진심을 담아 신랑 신부 맞절하겠습니다. 신랑 신부 맞절~
 
 모두 뜨거운 박수 부탁드립니다.`},
  {on:1,name:'혼인서약서',who:'신랑/신부',desc:'',memo:'',script:
@@ -344,14 +346,29 @@ const DEFAULT = [
 
 네, 신랑 신부의 진심이 담긴 혼인서약서 내용 잘 들어 봤습니다. 감사합니다.`},
  {on:1,ask:'화동 이름',name:'화동',who:'',desc:'',memo:'',script:
-`다음은 두 사람의 약속을 이어 줄 반지를 전달할 귀여운 화동의 입장이 있겠습니다. 모두 뒤쪽을 바라봐 주시기 바랍니다.
-오늘의 귀여운 화동 {담당}! 모두 큰 박수로 맞이해 주시기 바랍니다.
+`(★화동 입장 음원 확인)
+다음은 오늘 두 사람의 사랑의 약속을 이어 줄 반지를 전달하기 위해, 아주 특별한 손님이 입장하겠습니다.
+모두 뒤쪽을 바라봐 주시기 바랍니다~
+오늘의 귀여운 화동, {담당}! 입장~ 모두 큰 박수와 환호로 맞이해 주시기 바랍니다.
 
-(화동이 반지 전달 후) 반지를 잘 전달해 준 귀여운 화동에게 다시 한번 큰 박수 부탁드립니다.`},
+(화동 입장 시)
+어쩜 이렇게 귀여울까요~ 오늘 신랑 신부보다 더 주목받는 것 같은데요~ 계속해서 큰 박수 부탁드립니다.
+(반지 전달 시) 화동이 신랑 신부에게 소중한 반지를 전달하고 있습니다.
+
+(전달 완료 후)
+반지를 잘 전달해 준 우리 화동에게 다시 한번 큰 박수 부탁드립니다. 고마워요~`},
  {on:1,name:'예물교환식',who:'신랑/신부',desc:'',memo:'',script:
-`다음은 예물 교환식이 있겠습니다. 두 사람이 서로에게 평생의 약속을 담은 반지를 끼워 주는 시간입니다.
-먼저 신랑이 신부에게 반지를 끼워 주겠습니다. (반지 끼운 후) 모두 박수 부탁드립니다.
-이어서 신부가 신랑에게 반지를 끼워 주겠습니다. (반지 끼운 후) 모두 뜨거운 박수 부탁드립니다.`},
+`다음은 예물 교환식이 있겠습니다.
+반지는 시작과 끝이 없는 둥근 모양처럼, 두 사람의 사랑이 영원히 변치 않기를 바라는 약속의 의미가 담겨 있습니다.
+(신랑 신부 마주 보기)
+
+먼저 신랑이 신부의 왼손 약지에 반지를 끼워 주겠습니다.
+(반지 끼운 후) 모두 뜨거운 박수 부탁드립니다.
+
+이어서 신부가 신랑의 왼손 약지에 반지를 끼워 주겠습니다.
+(반지 끼운 후) 모두 뜨거운 박수 부탁드립니다.
+
+이제 두 사람은 반지와 함께 평생을 약속했습니다. 다시 한번 큰 박수로 축하해 주시기 바랍니다.`},
  {on:1,name:'성혼선언문',who:'사회자',desc:'',memo:'',script:
 `다음은 두 사람의 결혼이 원만하게 이루어졌다는 성혼선언문 낭독 시간인데요~
 성혼선언문은 하객을 대표하여 사회자인 제가 직접 낭독하겠습니다.
@@ -375,12 +392,16 @@ const DEFAULT = [
 천천히 준비되는 대로 진행해주시면 되겠습니다.
 
 (축사 마치고)
-네 진심의 마음을 담은 축사 잘 들어봤습니다. 다시 한번 뜨거운 박수 부탁드립니다. 감사합니다.`},
+네, 진심을 담은 축사 잘 들어봤습니다. 다시 한번 뜨거운 박수 부탁드립니다. 감사합니다.`},
  {on:1,ask:'덕담하시는 분 (예: 신랑 아버님)',name:'덕담',who:'',desc:'',memo:'',script:
-`다음은 덕담 시간입니다. 오늘 {담당}께서 두 사람을 위해 덕담을 준비해 주셨습니다.
-모두 뜨거운 박수로 맞이해 주시기 바랍니다.
+`(★덕담 전 덕담하시는 분 호칭 확인)
+다음은 두 사람의 앞날을 축복해 주실 덕담 시간입니다.
+오늘 덕담은 {담당}께서 해 주시겠습니다. 모두 뜨거운 박수로 맞이해 주시기 바랍니다.
+(마이크 전달, 준비되는 대로) 천천히 말씀해 주시면 되겠습니다.
 
-(덕담 후) 진심이 담긴 덕담 감사합니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+(덕담 마친 후)
+네, 두 사람을 향한 사랑과 진심이 가득 담긴 말씀 감사합니다.
+신랑 신부도 오늘 이 말씀 꼭 기억하시고 행복하게 잘 살아 주시기 바랍니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
  {on:1,ask:'축가 부르시는 분 이름 (예: 신랑 지인 OOO)',name:'축가',who:'',desc:'',memo:'',script:
 `(★축가 전 축가자 이름 확인)
 네 다음은 축가가 준비되어 있습니다. 축가는 {담당}님께서 준비했다고 합니다.
@@ -394,7 +415,7 @@ const DEFAULT = [
 
 신부 부모님은 신부가 시집을 간다는 생각에 속상하고 서운한 마음이 있을 수 있습니다.
 하지만, 그렇게 생각하지 마시고 듬직한 아들이 한 명 생겼다고 생각해주시면 좋을 것 같습니다.
-키워 주신 은혜와 사랑, 앞으로 보답하며 행복하게 잘 살겠습니다의 마음을 담아
+"키워 주신 은혜와 사랑, 앞으로 보답하며 행복하게 잘 살겠습니다"라는 마음을 담아
 신부는 고개 숙여 반절, 신랑은 큰절로 인사드리겠습니다. 부모님께 인사!
 
 모두 뜨거운 박수 부탁드립니다. (인사를 마친 후)
@@ -402,28 +423,17 @@ const DEFAULT = [
 이어서 신랑 부모님께 인사드리겠습니다.
 
 작고 어리기만 했던 한 소년이 어느덧 듬직하게 자라 한 가정의 가장이 되려고 합니다.
-키워주신 은혜와 사랑 보답하며 행복하게 잘 살겠습니다의 마음으로 신랑 부모님께 인사하겠습니다. 부모님께 인사!
+"키워 주신 은혜와 사랑, 보답하며 행복하게 잘 살겠습니다"라는 마음으로 신랑 부모님께 인사하겠습니다. 부모님께 인사!
 
 모두 뜨거운 박수 부탁드립니다. (인사를 마친 후)
 어머님 아버님은 우리 며느리와 아들 따뜻하게 안아주세요~ 모두 박수 부탁드립니다.
 
 이제 하객분들께 인사하겠습니다. 천천히 가운데로 이동하겠습니다.
-다시 한번 바쁘신데도 찾아주신 하객 여러분께 예식이 마치는 대로 한 분 한 분 찾아뵙고, 전화와 문자로 감사의 마음을 전하겠습니다.
+다시 한번 바쁘신데도 찾아주신 하객 여러분께 예식을 마치는 대로 한 분 한 분 찾아뵙고, 전화와 문자로 감사의 마음을 전하겠습니다.
 
-여러분이 보내주신 박수와 함성만큼, 앞으로 행복하게 잘 살겠습니다라는 마음으로 진심을 담아 하객 여러분께 인사하겠습니다. 하객 여러분께 인사!
+여러분이 보내주신 박수와 함성만큼, "앞으로 행복하게 잘 살겠습니다"라는 마음으로 진심을 담아 하객 여러분께 인사하겠습니다. 하객 여러분께 인사!
 모두 뜨거운 박수 부탁드립니다.`},
- {on:0,star:1,name:'닭 던지기',who:'양가부모님',desc:'치킨인형/치킨쿠폰',memo:'',script:
-`네 이번 시간은 신랑 신부 행진 전, 간단한 이벤트가 준비되어 있습니다.
-바로 닭 던지기 이벤트인데요~ 예전부터 전통혼례에는 살아있는 생닭을 던지는 문화가 있었다고 합니다. 생닭은 액운을 막고 신랑 신부가 언제나 행복하게 잘 살아라 라는 의미가 담겨 있는데요~ 오늘은 닭 인형으로 대신하여 하객분들의 건강과 신랑 신부의 행복을 모두 기원해보겠습니다.
-
-참고로 닭 인형 안에는 치킨쿠폰이 담겨 있다고 합니다. 먼저 신랑 부모님께서 닭 인형을 던져 주시겠습니다. 제가 하나 둘 셋 하면 모두 큰 소리로 "잘 살아라~" 라고 크게 외쳐주시는데요, 가장 크게 외치는 쪽으로 인형을 던질 예정이라고 합니다.
-자 모두 큰 소리로 외쳐볼까요~ 자 하나, 둘, 셋! 잘 살아라~ (박수 유도)
-
-다음은 이어서 신부 부모님께서 닭을 던져주시겠습니다.
-이번에는 하나, 둘, 셋 하면 모두 큰 소리로 "행복해라~" 라고 외쳐주시면 되겠습니다.
-마찬가지로 크게 소리를 질러 주시는 쪽으로 인형을 던져보도록 하겠습니다.
-하나, 둘, 셋! 행복해라~ (박수 유도) 모두 큰 박수 부탁드립니다. 감사합니다.`},
- {on:1,music:1,name:'신랑신부 행진',who:'신랑/신부',desc:'',memo:'★음원시작 후, 12초에 신랑신부행진!(타이밍O)',
+ {on:1,music:1,name:'신랑신부 행진',who:'신랑/신부',desc:'',memo:'★음원 시작 후 12초에 신랑 신부 행진! (타이밍 O)',
   choice:{q:'행진 방식',opts:['바로 행진','댄스 후 행진']},sel:['바로 행진'],script:
 `네 마지막으로 신랑 신부 행진만이 남아 있는데요~ 모두 큰 박수와 함성으로 신랑 신부의 앞날을 축하해주시면 감사하겠습니다.
 
@@ -436,8 +446,8 @@ const DEFAULT = [
  {on:1,name:'마무리',who:'사회자',desc:'연회장 안내 및 사진촬영 안내',memo:'',
   choice:{q:'추가 진행',opts:['플라워샤워'],multi:1},sel:[],script:
 `[플라워샤워](버진로드 끝까지 도착하면)
-[플라워샤워]네 아직 예식이 끝나지 않았습니다. 신랑 신부가 잠시 뒤, 플라워샤워 포토타임이 진행 예정입니다. 잠시만 자리에 앉아서 기다려 주시면 감사하겠습니다.
-[플라워샤워]플라워샤워 포토타임을 마치는 대로 연회장 및 안내사항 전달드리겠습니다.
+[플라워샤워]네, 아직 예식이 끝나지 않았습니다. 잠시 뒤 신랑 신부의 플라워샤워 포토타임이 진행될 예정입니다. 잠시만 자리에 앉아서 기다려 주시면 감사하겠습니다.
+[플라워샤워]플라워샤워 포토타임을 마치는 대로 연회장 위치와 안내 사항을 전해 드리겠습니다.
 [플라워샤워](위에서 꽃이 내려올 때) 모두 뜨거운 박수 부탁드립니다. 감사합니다.
 [플라워샤워]
 이것으로 신랑 {신랑}군과 신부 {신부}양의 행복한 예식을 모두 마치겠습니다.
@@ -446,15 +456,77 @@ const DEFAULT = [
 
 다시 한번 바쁘신데도 참석해주신 하객 여러분께 감사의 말씀 전합니다. 감사합니다.`}
 ];
+// 기본 목록에 없는 순서를 추가하면 이름에 든 낱말로 대본을 찾아 채움 (없으면 맨 아래 기본 멘트)
+const EXTRA = [
+ {k:['축가'],ask:'축가 부르시는 분 이름',script:
+`(★축가 전 축가자 이름 확인)
+이어서 또 하나의 축가가 준비되어 있습니다. 축가는 {담당}님께서 준비했다고 합니다.
+모두 박수로 모시겠습니다. 박수 부탁드립니다~
+
+(축가 후) {담당}님의 축가 잘 들어봤습니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {k:['축사'],ask:'축사하시는 분 이름',script:
+`(★축사 전 축사자 이름 확인)
+이어서 축사가 하나 더 준비되어 있습니다. {담당}님께서 준비해 주셨습니다.
+모두 박수로 맞이해 주시기 바랍니다.
+
+(축사 마치고) 진심이 담긴 축사 감사합니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {k:['플라워','꽃'],script:
+`(버진로드 끝까지 도착하면)
+네, 아직 예식이 끝나지 않았습니다. 잠시 뒤 신랑 신부의 플라워샤워 포토타임이 진행될 예정입니다. 잠시만 자리에 앉아서 기다려 주시면 감사하겠습니다.
+(위에서 꽃이 내려올 때) 모두 뜨거운 박수 부탁드립니다. 감사합니다.`},
+ {k:['영상'],who:'전체',script:
+`다음은 두 사람을 위해 준비한 영상을 함께 보시겠습니다. 모두 앞쪽 화면을 봐주시기 바랍니다.
+(★영상 시작 확인)
+(영상 종료 후) 모두 뜨거운 박수 부탁드립니다.`},
+ {k:['케이크'],who:'신랑/신부',script:
+`다음은 케이크 커팅 시간입니다. 두 사람이 함께하는 첫 번째 공동 작업인데요~
+달콤한 케이크처럼 앞으로의 결혼 생활도 언제나 달콤하기를 바라는 마음으로 모두 함께 축하해 주시기 바랍니다.
+제가 하나, 둘, 셋 하면 함께 커팅해 주시겠습니다. 하나, 둘, 셋!
+모두 뜨거운 박수 부탁드립니다.`},
+ {k:['부케'],ask:'부케 받는 분 이름',script:
+`다음은 부케 던지기 시간입니다. 오늘 부케는 {담당}님께서 받아 주시겠습니다.
+앞으로 나와 주시기 바랍니다. 모두 박수 부탁드립니다~
+신부가 하나, 둘, 셋에 부케를 던지겠습니다. 하나, 둘, 셋!
+(부케를 받으면) 축하드립니다! 다음 주인공은 바로 {담당}님이 되시길 바랍니다. 모두 큰 박수 부탁드립니다.`},
+ {k:['만세'],who:'신랑/신부',script:
+`다음은 두 사람의 결혼을 축하하는 만세 삼창 시간입니다.
+신랑 신부는 하객분들을 향해 서 주시고, 하객 여러분도 함께 두 손을 들어 외쳐 주시기 바랍니다.
+신랑 신부의 결혼을 축하하며, 만세! 만세! 만세!
+모두 뜨거운 박수 부탁드립니다.`},
+ {k:['댄스','축무','공연'],ask:'공연하시는 분 이름',script:
+`다음은 두 사람을 위한 특별한 축하 공연이 준비되어 있습니다.
+{담당}님께서 준비해 주셨습니다. 모두 큰 박수와 함성으로 맞이해 주시기 바랍니다!
+(★공연 음원 확인)
+(공연 마친 후) 멋진 무대 감사합니다. 다시 한번 큰 박수 부탁드립니다.`},
+ {k:['편지','낭독'],ask:'낭독하시는 분',script:
+`다음은 감사의 편지 낭독 시간입니다. {담당}께서 마음을 담아 편지를 준비했습니다.
+모두 따뜻한 마음으로 들어 주시기 바랍니다.
+(낭독 마친 후) 진심이 가득 담긴 편지 잘 들었습니다. 모두 뜨거운 박수 부탁드립니다.`},
+ {k:['노래','세레나데'],who:'신랑',script:
+`다음은 신랑이 신부를 위해 직접 준비한 특별한 노래가 있겠습니다.
+신부를 향한 신랑의 진심을 함께 들어 보겠습니다. 모두 큰 박수 부탁드립니다!
+(노래 마친 후) 신부를 향한 진심이 가득 담긴 노래였습니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {k:[],script:
+`다음은 {순서} 순서입니다.
+모두 뜨거운 박수로 함께해 주시기 바랍니다.
+(진행 후) 모두 뜨거운 박수 부탁드립니다. 감사합니다.`}
+];
+const extraFor = name => EXTRA.find(e=>!e.k.length || e.k.some(k=>name.includes(k)));
+// 이름으로 새 순서 만들기: 기본 목록 → 대본 모음 순서로 찾음
+function newItem(name){
+  const d=DEFAULT.find(x=>x.name===name); if(d) return clone(d);
+  const e=extraFor(name);
+  return {name, on:1, who:e.who||'', ask:e.ask, desc:'', memo:'', script:e.script};
+}
 const STATUS = [['info','정보 받음'],['music','음원 받음'],['sheet','식순지 전달'],['script','대본 완성'],['final','최종 확인 통화'],['cal','캘린더 등록']];
 const CHECK = `{도착} 도착하기 (예식 {분}분 전)
 도착해서, 신랑·신부 인사드리기
  - 신랑: 식순 보여드리면서 잘 진행하겠다고 말씀드리기
- - 신부: 타이밍 및 아버님과 등장 또는 단독 등장 최종 한번 더 확인
-직원분들과 음원 및 식순 한번 더 확인 (신랑부모님, 신부부모님, 신랑입장, 신부입장, 신랑신부 행진 음원)
- - 혹시라도 앞 예식이 사진 찍는 중이라도 직원분께 가서 인사하고 식순 및 타이밍 한번 확인하기
-개식선언 전, 한번 더 이야기해 주세요 말하기
- - 개식선언 전, 롱핀이 비추고 시작인지, 음원이 나오고 시작인지 확인
+ - 신부: 입장 타이밍, 아버님과 함께인지 단독인지 마지막으로 한 번 더 확인
+직원분들과 음원 및 식순 한 번 더 확인 (신랑부모님, 신부부모님, 신랑입장, 신부입장, 신랑신부 행진 음원)
+ - 혹시라도 앞 예식이 사진 찍는 중이라도 직원분께 가서 인사하고 식순 및 타이밍 한 번 확인하기
+개식 선언 전, 직원분께 "시작 전에 한 번 더 말씀해 주세요" 부탁하기
+ - 개식 선언 전, 롱핀이 비추고 시작인지, 음원이 나오고 시작인지 확인
 조명 암전 상태 확인 (대본이 안 보일 정도로 어두운 곳이 있음)`;
 
 const $ = id => document.getElementById(id);
@@ -590,6 +662,11 @@ $('items').addEventListener('input', e=>{
   if(k==='on') box.classList.toggle('off', !it.on);
   render();
 });
+$('items').addEventListener('change', e=>{
+  if(e.target.dataset.k!=='name') return;
+  const it=cur.items[+e.target.closest('.item').dataset.i];
+  if(!it.script?.trim()){ const n=newItem(it.name); Object.assign(it, {script:n.script, ask:it.ask||n.ask, who:it.who||n.who}); drawItems(); render(); toast('대본을 채웠어요: '+it.name) }
+});
 $('items').addEventListener('click', e=>{
   const a=e.target.dataset.a; if(!a) return;
   const i=+e.target.closest('.item').dataset.i, L=cur.items;
@@ -599,7 +676,7 @@ $('items').addEventListener('click', e=>{
   drawItems(); render();
 });
 $('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; if(e.target.id==='mc') store.set('wd-mc', e.target.value); render() } });
-$('bAdd').onclick = ()=>{ cur.items.push({on:1,name:'새 순서',who:'',memo:'',script:''}); drawItems(); render() };
+$('bAdd').onclick = ()=>{ cur.items.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); drawItems(); render(); toast('새 순서 이름을 바꾸면 대본이 자동으로 채워져요') };
 $('bTpl').onclick = ()=>{ store.set('wd-tpl', cur.items.map(x=>({...x, who: x.ask?'':x.who}))); toast('기본 틀로 저장했어요. 새 예식부터 적용됩니다') };
 $('bReset').onclick = ()=>{ if(confirm('기본 틀을 처음 상태로 되돌릴까요? (저장된 예식은 그대로)')){ try{localStorage.removeItem('wd-tpl')}catch{} toast('기본 틀 초기화 완료') } };
 $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
@@ -628,7 +705,7 @@ function fill(s, it, i=cur.info){
   const d=when(i), day = d ? `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일` : blank;
   return s.replaceAll('{날짜}', day).replaceAll('{신랑}', i.groom||blank).replaceAll('{신부}', i.bride||blank)
           .replaceAll('{사회자}', i.mc||blank).replaceAll('{연회장}', i.hall||'00층')
-          .replaceAll('{담당}', it?.who||blank);
+          .replaceAll('{담당}', it?.who||blank).replaceAll('{순서}', it?.name||'');
 }
 const lines = s => esc(s).split('\n').map(l=>`<p class="${/^\s*\(/.test(l)?'dir':''}">${l.includes('★') ? `<mark>${l}</mark>` : (l||'&nbsp;')}</p>`).join('');
 // 대본 (사회자 화면·예비부부 미리보기 공용). check=true면 맨 앞에 사회자 확인 사항
@@ -636,7 +713,7 @@ function scriptHtml(i, items, check){
   const d=when(i), arr = d && i.time ? hm(new Date(d - (+i.arrive||40)*60000)) : '예식 40분 전까지';
   return (check ? `<h3>확인 사항 — 신랑 ${esc(i.groom||'')} ♥ 신부 ${esc(i.bride||'')} / ${esc(dateText(i))} / ${esc(i.place||'')}</h3>
    <div class="chk">${lines(CHECK.replace('{도착}', arr).replace('{분}', i.arrive||40))}</div>` : '') +
-   items.filter(x=>x.on).map(it=>`<h3>${esc(label(it))}${whoOf(it)?` <span style="font-weight:400;font-size:15px">— ${esc(whoOf(it))}</span>`:''}</h3>
+   items.filter(x=>x.on).map(it=>`<h3>${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}</h3>
      ${memoOf(it)?`<p><mark>${esc(memoOf(it))}</mark></p>`:''}${lines(fill(it.script||'', it, i))}`).join('') + `<h3>끝!</h3>`;
 }
 function render(){
@@ -669,7 +746,7 @@ $('bMail').onclick = async()=>{
   if(text.length > 1500){ try{ await navigator.clipboard.writeText(text) }catch{} text = '(내용이 길어서 복사해 두었습니다. 여기에 붙여넣기(Ctrl+V) 해 주세요.)'; toast('내용을 복사했어요. 메일 본문에 붙여넣기 하세요') }
   location.href = 'mailto:?subject='+encodeURIComponent(shareTitle())+'&body='+encodeURIComponent(text);
 };
-function tab(s){ $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
+function tab(s){ $('bImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
 $('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
 function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
 $('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>printIt('p-script');
@@ -689,11 +766,11 @@ const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'plac
 let cs = store.get('wd-couple4', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))};
 const csSave = () => {
   store.set('wd-couple4', cs);
-  const items = cs.items.map(x=>{ const b=DEFAULT.find(d=>d.name===x.name)||{}; return {...b, ...x, who: x.who || b.who || ''} });
+  const items = cs.items.map(x=>{ const b=newItem(x.name); return {...b, ...x, who: x.who || b.who || ''} });
   $('cPreview').innerHTML = sheetHtml(cs.info, items);
   $('cScript').innerHTML = scriptHtml(cs.info, items, false);
 };
-function cTab(s){ $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
+function cTab(s){ $('cImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
 $('cTabSheet').onclick=()=>cTab(true); $('cTabScript').onclick=()=>cTab(false);
 $('cJump').onclick=()=>$('cSide').scrollIntoView({behavior:'smooth'});
 function drawCouple(){
@@ -723,7 +800,7 @@ $('cItems').addEventListener('click', e=>{
 });
 $('cAdd').onclick=()=>{
   const n=$('cAddName').value.trim(); if(!n) return toast('추가할 순서 이름을 적어 주세요');
-  cs.items.push({name:n.slice(0,60), on:1, who:''}); $('cAddName').value=''; drawCouple(); toast('추가했어요: '+n);
+  { const it=newItem(n.slice(0,60)); cs.items.push({name:it.name, on:1, who:'', ask:it.ask}) } $('cAddName').value=''; drawCouple(); toast('추가했어요: '+n);
 };
 $('cSend').onclick=async()=>{
   if(!cs.info.groom || !cs.info.bride || !cs.info.date) return toast('신랑·신부 이름과 날짜를 적어 주세요');
@@ -743,7 +820,7 @@ function importCouple(code){
   const old = Object.values(L).find(c=>c.info.groom===info.groom && c.info.bride===info.bride && c.info.date===info.date);
   const pool = old ? old.items : tpl(), byName = n => pool.find(x=>x.name===n) || DEFAULT.find(x=>x.name===n);
   const items = d.t.slice(0,60).map(([name,on,who,sel,memoC])=>{
-    const b=byName(s(name)), it={...(b?clone(b):{name:s(name),desc:'',memo:'',script:'',who:''}), on:on?1:0, ...(s(who)?{who:s(who)}:{})};
+    const b=byName(s(name)), it={...(b?clone(b):newItem(s(name))), on:on?1:0, ...(s(who)?{who:s(who)}:{})};
     if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>it.choice.opts.includes(o));
     if(s(memoC)) it.memo = '★'+s(memoC); // 예비부부가 적은 음원 타이밍이 기본 타이밍을 대신함
     return it;
@@ -776,8 +853,44 @@ async function saveImg(el, info){
     download(name, blob, 'image/png'); toast('식순지 이미지를 저장했어요');
   }catch{ toast('이미지 저장에 실패했어요. 인터넷 연결을 확인해 주세요') }
 }
-$('bImg').onclick=()=>{ tab(true); saveImg($('sheetView'), cur.info) };
-$('cImg').onclick=()=>{ cTab(true); saveImg($('cPreview'), cs.info) };
+$('bImg').onclick=()=> $('sheetView').hidden ? saveDoc($('scriptView'), cur.info) : saveImg($('sheetView'), cur.info);
+$('cImg').onclick=()=> $('cPreview').hidden ? saveDoc($('cScript'), cs.info) : saveImg($('cPreview'), cs.info);
+const fname = (kind, i, ext) => `${kind}_${i.date||''}_${i.groom||''}_${i.bride||''}.${ext}`;
+// 대본 → 워드 파일(.doc). 워드·한글에서 열어 고치고 인쇄할 수 있음
+function saveDoc(el, info){
+  const css = 'body{font-family:"맑은 고딕",sans-serif;font-size:11pt;line-height:1.5}h3{font-size:11pt;background:#e8f0ff;border-left:4pt solid #1f5fd1;padding:2pt 6pt;margin:12pt 0 4pt}p{margin:1pt 0}.dir{color:#555;font-style:italic}mark{background:#fff35c;font-weight:bold}.chk{border:1pt solid #000;padding:6pt}';
+  const html = `<html><head><meta charset="utf-8"><style>${css}</style></head><body>${el.innerHTML}</body></html>`;
+  download(fname('대본', info, 'doc'), '\ufeff'+html, 'application/msword'); toast('대본을 워드 파일로 저장했어요');
+}
+// ---------- 엑셀(.xlsx) ----------
+function loadXlsx(){
+  return window.XLSX ? Promise.resolve() : new Promise((ok,no)=>{ const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s) });
+}
+async function saveXlsx(name, sheets){ // sheets: [[시트이름, 행 배열, 칸 너비 배열]]
+  toast('엑셀 만드는 중…');
+  try{
+    await loadXlsx();
+    const wb = XLSX.utils.book_new();
+    sheets.forEach(([n, rows, w])=>{ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=w.map(wch=>({wch})); XLSX.utils.book_append_sheet(wb, ws, n) });
+    XLSX.writeFile(wb, name); toast('엑셀 파일을 저장했어요');
+  }catch{ toast('엑셀 저장에 실패했어요. 인터넷 연결을 확인해 주세요') }
+}
+function weddingSheets(i, items){
+  let n=0; const on=items.filter(x=>x.on);
+  const sheet = [['구분','내용'],['식순',`신랑 ${i.groom||''} ♥ 신부 ${i.bride||''}`],['일시',dateText(i)],['장소',i.place||''],['요청사항',i.req||''],[],
+    ['순서','내용','설명','음원 타이밍','비고'],
+    ...on.map(it=>[it.star?'★':n++, label(it), pickLines(it.desc,it).trim(), memoOf(it), whoOf(it)])];
+  const script = [['순서','대본'], ...on.flatMap(it=>[[label(it), memoOf(it)], ...fill(it.script||'', it, i).split('\n').map(l=>['', l])])];
+  return [['식순지', sheet, [8,30,40,40,14]], ['대본', script, [24,110]]];
+}
+$('bXlsx').onclick=()=>saveXlsx(fname('식순지대본', cur.info, 'xlsx'), weddingSheets(cur.info, cur.items));
+$('bBoardXlsx').onclick=()=>{
+  const rows = Object.values(list()).filter(c=>(c.info.date||'').startsWith(month)).sort((a,b)=>((a.info.date||'')+(a.info.time||'')).localeCompare((b.info.date||'')+(b.info.time||'')));
+  saveXlsx(`예식현황_${month}.xlsx`, [['예식 현황', [['날짜','시간','신랑','신부','장소','진행', ...STATUS.map(s=>s[1])],
+    ...rows.map(c=>[c.info.date||'', c.info.time||'', c.info.groom||'', c.info.bride||'', c.info.place||'',
+      `${STATUS.filter(([k])=>c.status?.[k]).length}/${STATUS.length}`, ...STATUS.map(([k])=>c.status?.[k]?'O':'')])], [12,8,10,10,24,6,10,10,10,10,12,12]]]);
+};
 
 // ---------- 백업 ----------
 function download(name, text, type){
