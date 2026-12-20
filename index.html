@@ -133,6 +133,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
+  <div class="acts"><button id="bDemo">예시 예식 넣어 보기</button><button id="bDemoDel">예시 지우기</button></div>
   <h2>백업</h2>
   <div class="acts">
     <button id="bExport">전체 백업 받기</button>
@@ -594,6 +595,7 @@ function show(v){
 function route(){
   const h=location.hash;
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
+  if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
 }
 addEventListener('hashchange', route);
@@ -633,6 +635,21 @@ $('list').addEventListener('click', e=>{
   if(cur.id===id) cur=c; drawBoard();
 });
 $('bNew').onclick=()=>{ cur=fresh(); store.set('wd-last',''); location.hash='edit'; route() };
+
+// ---------- 예시 예식 (화면 구경용, id가 demo로 시작) ----------
+$('bDemo').onclick=()=>{
+  const L=list(), sats=[], now=new Date(), t=new Date(now.getFullYear(), now.getMonth()+1, 0); // 다음 달 토요일들(한 화면에 모두 보이게)
+  while(sats.length<3){ t.setDate(t.getDate()+1); if(t.getDay()===6) sats.push(`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`) }
+  const S=(...k)=>Object.fromEntries(k.map(x=>[x,1]));
+  [ ['김민준','이서연','11:00','더채플 앳 청담',S('info','music','sheet','script','final','cal')],
+    ['박도윤','최하은','13:30','아펠가모 광화문',S('info','music','sheet','script')],
+    ['정우진','한지민','12:00','더라움 웨딩홀',S('info','music')],
+    ['이준호','강예린','15:00','루벨 강남',S('info')],
+    ['오성민','윤소희','17:30','그랜드 힐튼 서울',{}] ].forEach(([g,b,t,pl,st],k)=>{
+    const c=fresh(); c.id='demo'+k; c.info={...c.info, groom:g, bride:b, date:sats[Math.min(k>>1, sats.length-1)], time:t, place:pl, hall:'2층', req:'(예시) 화면 구경용 예식'}; c.status=st; L[c.id]=c });
+  store.set('wd-list', L); month=sats[0].slice(0,7); drawBoard(); toast('예시 예식 5건을 넣었어요. "예시 지우기"로 지울 수 있어요');
+};
+$('bDemoDel').onclick=()=>{ const L=list(); Object.keys(L).filter(k=>k.startsWith('demo')).forEach(k=>delete L[k]); store.set('wd-list', L); drawBoard(); toast('예시를 지웠어요') };
 
 // ---------- 작성 화면 ----------
 function loadForm(){
