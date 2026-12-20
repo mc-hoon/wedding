@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결혼식 식순지·대본 만들기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#fff;--ink:#14213a;--c:#1f5fd1;--deep:#123d8c;--soft:#e8f0ff;--pale:#f5f8ff;--line:#cfd9ea;--mut:#5d6a80;--hl:#fff35c;--ok:#1f5fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif}
+header{background:var(--c);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:21px;margin:0;flex:1 1 220px}
+header button{border-color:#fff;background:transparent;color:#fff}
+header button[aria-pressed=true]{background:#fff;color:var(--c)}
+h2{font-size:17px;margin:18px 0 8px;color:var(--deep)}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:140px;font-size:14px;line-height:1.5}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--c)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
+button.main{background:var(--c);color:#fff}
+:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.hint{font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.wrap{max-width:1240px;margin:auto;padding:16px}
+[hidden]{display:none!important}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14213a;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9}
+
+/* 현황판 */
+.month{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.month strong{font-size:24px;color:var(--deep)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.stats div{background:var(--soft);border-radius:10px;padding:8px 14px}
+.stats b{font-size:22px;color:var(--deep);display:block}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.card .head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.card .who{font-size:19px;font-weight:900}
+.dday{font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;font-size:14px}
+.dday.past{background:#9aa6ba}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;font-size:14px;border-radius:20px;border-color:var(--line);color:var(--mut)}
+.chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ "}
+
+/* 작성 화면 */
+#edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
+@media(max-width:900px){#edit{grid-template-columns:minmax(0,1fr)}}
+#form{padding:16px;border-right:1px solid var(--line);background:var(--pale)}
+#out{padding:16px}
+.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px}
+.item.off{opacity:.45}
+.item .top{display:grid;grid-template-columns:28px 1fr 96px 36px 36px 36px;gap:4px;align-items:center}
+.item .top button{min-height:36px;padding:0}
+.item details{margin-top:4px;font-size:14px}
+.item summary{cursor:pointer;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:2px 16px}
+.opt{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:4px 0 0;min-height:36px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--c);color:#fff}
+
+/* 예비부부 화면 */
+#couple{max-width:640px;margin:auto;padding:16px}
+#couple .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff}
+#couple .q > label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin:0;min-height:36px}
+#couple .q .opt{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin:6px 0 0;min-height:36px}
+#couple .q b{display:block;margin-bottom:2px}
+#couple .q input:not([type]){margin-top:6px}
+#sendBox{background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}
+
+/* 식순지 */
+.sheet{max-width:760px;margin:auto;background:#fff;color:#000}
+.sheet table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:17px}
+.sheet td,.sheet th{border:1px solid #000;padding:6px 8px;vertical-align:middle}
+.sheet th{background:#d9d9d9;font-weight:700}
+.sheet .c{text-align:center;font-weight:700;white-space:nowrap}
+.sheet .big{font-size:20px;font-weight:900}
+.sheet .sub{font-size:15px;font-weight:700}
+.sheet .w{text-align:center;font-size:14px;white-space:nowrap}
+mark{background:var(--hl);color:#000;font-weight:700}
+/* 대본 */
+.script{max-width:760px;margin:auto;color:#000;background:#fff}
+.script h3{font-size:19px;margin:22px 0 6px;padding:4px 10px;background:var(--soft);border-left:5px solid var(--c)}
+.script p{margin:2px 0;white-space:pre-wrap}
+.script .dir{color:#555;font-style:italic}
+.script .chk{border:2px solid #000;padding:10px 14px}
+@media print{
+  header,#form,.tabs,.acts,#toast,#board,#couple{display:none!important}
+  #edit{display:block}#out{padding:0}
+  body.p-sheet #scriptView,body.p-script #sheetView{display:none!important}
+  body.p-sheet #sheetView,body.p-script #scriptView{display:block!important}
+  .script h3{break-after:avoid}
+  @page{size:A4;margin:12mm}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle">결혼식 식순지·대본 만들기</h1>
+  <span id="nav" class="acts" style="margin:0">
+    <button id="nBoard" aria-pressed="true">예식 현황</button>
+    <button id="nEdit" aria-pressed="false">식순·대본 작성</button>
+    <button id="nLink">예비부부 링크 복사</button>
+  </span>
+</header>
+
+<!-- ===== 현황판 ===== -->
+<section id="board" class="wrap">
+  <div class="month">
+    <button id="mPrev" aria-label="이전 달">◀</button>
+    <strong id="mLabel"></strong>
+    <button id="mNext" aria-label="다음 달">▶</button>
+    <button class="main" id="bNew" style="margin-left:auto">+ 새 예식</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+  <h2>백업</h2>
+  <div class="acts">
+    <button id="bExport">전체 백업 받기</button>
+    <label style="margin:0"><span class="hint">백업 불러오기</span><input id="fImport" type="file" accept=".json"></label>
+  </div>
+  <p class="hint">예식 기록은 이 휴대폰/PC의 브라우저에만 저장됩니다. 한 달에 한 번 백업을 받아 두세요.</p>
+</section>
+
+<!-- ===== 작성 화면 ===== -->
+<div id="edit" hidden>
+<section id="form">
+  <h2>진행 상황</h2>
+  <div class="chips" id="eStatus"></div>
+  <h2>1. 기본 정보</h2>
+  <div class="row">
+    <div><label for="groom">신랑 이름</label><input id="groom"></div>
+    <div><label for="bride">신부 이름</label><input id="bride"></div>
+  </div>
+  <div class="row">
+    <div><label for="date">날짜</label><input id="date" type="date"></div>
+    <div><label for="time">시간</label><input id="time" type="time"></div>
+  </div>
+  <label for="place">장소</label><input id="place">
+  <label for="req">요청사항</label><input id="req">
+  <div class="row">
+    <div><label for="mc">사회자</label><input id="mc"></div>
+    <div><label for="hall">연회장 위치</label><input id="hall"></div>
+  </div>
+  <div class="row">
+    <div><label for="arrive">사회자 도착(분 전)</label><input id="arrive" type="number"></div>
+    <div><label for="dur">예식 길이(분)</label><input id="dur" type="number"></div>
+  </div>
+
+  <h2>2. 식순 체크</h2>
+  <p class="hint">체크한 순서만 들어갑니다. 화촉점화는 드롭다운, 신부입장은 체크로 고르면 대본이 맞춰 바뀝니다. 대본에서 "[옵션]문장" 줄은 그 옵션을 골랐을 때만 들어가요. ▲▼로 순서 변경, 오른쪽 칸은 비고(담당). "메모·대본 펼치기"에서 노란 타이밍 메모와 대본을 고칩니다. 대본의 {신랑} {신부} {사회자} {담당} {연회장}은 자동으로 바뀝니다.</p>
+  <div id="items"></div>
+  <div class="acts">
+    <button id="bAdd">+ 순서 추가</button>
+    <button id="bTpl">지금 식순·대본을 기본 틀로 저장</button>
+    <button id="bReset">기본 틀 초기화</button>
+  </div>
+
+  <h2>3. 일정</h2>
+  <div class="acts">
+    <button class="main" id="bGcal">구글 캘린더에 등록</button>
+    <button id="bIcs">네이버 캘린더용 파일(.ics)</button>
+  </div>
+  <p class="hint">.ics 파일에는 알림(하루 전, 2시간 전)이 들어 있어 휴대폰 캘린더 알림으로 받습니다.</p>
+  <div class="acts"><button id="bDel">이 예식 삭제</button></div>
+</section>
+<section id="out">
+  <div class="tabs">
+    <button id="tSheet" aria-pressed="true">식순지</button>
+    <button id="tScript" aria-pressed="false">대본</button>
+  </div>
+  <div class="acts">
+    <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
+    <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
+  </div>
+  <div id="sheetView" class="sheet"></div>
+  <div id="scriptView" class="script" hidden></div>
+</section>
+</div>
+
+<!-- ===== 예비부부 화면 ===== -->
+<section id="couple" hidden>
+  <p>안녕하세요! 결혼을 진심으로 축하드립니다. 아래 내용을 적고 원하시는 순서에 체크한 뒤, 맨 아래 <b>"사회자에게 보내기"</b>를 눌러 주세요.</p>
+  <h2>1. 예식 정보</h2>
+  <div class="row">
+    <div><label for="cGroom">신랑 이름</label><input id="cGroom"></div>
+    <div><label for="cBride">신부 이름</label><input id="cBride"></div>
+  </div>
+  <div class="row">
+    <div><label for="cDate">예식 날짜</label><input id="cDate" type="date"></div>
+    <div><label for="cTime">예식 시간</label><input id="cTime" type="time"></div>
+  </div>
+  <label for="cPlace">예식장 이름</label><input id="cPlace">
+  <label for="cHall">연회장(식사) 위치</label><input id="cHall">
+  <label for="cReq">사회자에게 요청사항</label><input id="cReq">
+  <h2>2. 원하시는 순서에 체크해 주세요</h2>
+  <div id="cItems"></div>
+  <label for="cAddName">목록에 없는 순서 추가하기</label>
+  <div class="acts" style="margin-top:4px;flex-wrap:nowrap"><input id="cAddName" placeholder="예: 축가 2팀, 플라워샤워"><button id="cAdd" style="flex:none">+ 추가</button></div>
+  <button class="main" id="cSend" style="width:100%;margin-top:12px;font-size:17px">사회자에게 보내기</button>
+  <div id="sendBox" hidden>
+    <p><b>보내기 준비 완료!</b> 공유 창이 안 뜨면 아래 "링크 복사"를 누르고 카카오톡 사회자 대화방에 붙여넣어 주세요.</p>
+    <div class="acts"><button id="cCopy">링크 복사</button></div>
+    <input id="cUrl" readonly aria-label="보낼 링크">
+  </div>
+</section>
+<div id="toast"></div>
+
+<script>
+{
+const DEFAULT = [
+ {on:1,name:'식전 영상',who:'전체',memo:'',script:
+`잠시 안내 말씀드리겠습니다. 잠시 후, 신랑 {신랑}군과 신부 {신부}양의 행복한 예식이 진행되겠습니다.
+
+혹시라도 뒤쪽에 계신 분들은 앞쪽부터 자리를 채워서 앉아주시면 감사하겠습니다. 또한, 신랑 신부 구분 없이 앞쪽 자리부터 채워서 앉아 주시면 감사하겠습니다.
+또한 가지고 계신 핸드폰은 진동 및 무음 상태를 다시 한번 확인하셔서 예식 중에 핸드폰이 울리는 일이 없도록 확인 부탁드리겠습니다.
+그리고 풍성한 예식이 될 수 있도록 마지막까지 박수와 함성 부탁드리겠습니다.
+
+잠시 후, 신랑 {신랑}군과 신부 {신부}양의 행복한 예식이 시작되겠습니다.`},
+ {on:1,name:'개식 선언',who:'사회자',memo:'',script:
+`서로 다른 곳을 바라보고 있던 두 사람이 이제 한 곳을 바라보며 행복한 결혼 생활을 시작하려고 합니다. 먼저 바쁘신데도 불구하고 예식장을 찾아주신 하객 여러분께 양가 부모님과 신랑 신부를 대신하여 감사 인사 전하겠습니다.
+저는 오늘 사회를 맡은 사회자 {사회자}입니다. 반갑습니다. (인사 꾸벅)
+(박수받은 후) 네, 감사합니다. 모르는 저에게도 이렇게 큰 박수와 함성을 보내주셨는데 마지막 순간까지 풍성한 예식이 될 수 있도록 아낌없는 박수와 함성 부탁드리겠습니다.`},
+ {on:1,name:'화촉점화',who:'',memo:'신랑측 > 신부측 > 맞절 > 하객인사',
+  choice:{q:'누가 입장하시나요?',opts:['양가어머님 입장','양가부모님 입장']},sel:['양가어머님 입장'],script:
+`네 그럼 첫 번째 순서입니다. 모두 뒤쪽을 바라봐주시면요~
+[양가어머님 입장]양가 어머님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
+[양가부모님 입장]양가 부모님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
+(박수 후)
+언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
+[양가어머님 입장](음원 시작!) 양가 어머님 입장!
+[양가부모님 입장](음원 시작!) 양가 부모님 입장!
+
+화촉점화는 신랑 신부가 어두운 곳이 아닌 언제나 밝은 곳으로 행복하게 잘 살라는 의미가 담겨 있습니다.
+[양가어머님 입장]먼저 신랑 어머님부터 화촉에 점화해주시겠습니다.
+[양가부모님 입장]먼저 신랑 부모님께서 화촉에 점화해주시겠습니다.
+화촉이 점화될 때 모두 뜨거운 박수 부탁드립니다.
+(화촉이 점화되면) 모두 뜨거운 박수 부탁드립니다.
+
+[양가어머님 입장]이어서 신부 어머님께서 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
+[양가부모님 입장]이어서 신부 부모님께서 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
+[양가어머님 입장](화촉이 모두 점화 후) 양가 어머님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
+[양가부모님 입장](화촉이 모두 점화 후) 양가 부모님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
+(준비가 완료되면) 맞절~
+모두 뜨거운 박수 부탁드립니다.
+
+하객을 향해 서주시기 바랍니다.
+바쁘신데도 불구하고 결혼식에 참석해주신 하객 여러분께 감사 인사 전하겠습니다.
+하객 여러분께 인사~ (인사 완료 후)
+
+[양가어머님 입장]네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (이동 간)
+[양가어머님 입장]결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.
+[양가부모님 입장]네 양가 부모님께서는 천천히 자리에 착석해주시기 바랍니다. (이동 간)
+[양가부모님 입장]결혼식의 시작을 알려주신 양가 부모님께 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {on:1,name:'신랑입장',who:'신랑',memo:'★음원시작 후, 20초에 신랑입장멘트!(타이밍O)',script:
+`네 그럼 오늘의 첫 번째 주인공입니다. 모두 뒤쪽을 바라봐주시면요~
+오늘의 주인공인 신랑이 듬직하게 입장을 기다리고 있습니다.
+우리 신랑이 입장할 때, 모두 아낌없는 박수와 함성 부탁드리겠습니다.
+
+(근엄한 목소리로)
+오늘부터 그는 한 가정을 이끌어갈 남편이자, 평생의 동반자로서 새로운 길을 걷게 됩니다.
+이 순간을 더욱 빛내주시기 위해, 큰 박수와 환호로 신랑의 입장을 축복해주시기 바랍니다.
+오늘의 주인공 신랑 입장!`},
+ {on:1,name:'신부입장',who:'신부',memo:'★음원시작 후, 9초 커튼 오픈! 10초~23초 양쪽 인사후, 24초에 입장',
+  choice:{q:'신부 입장 방식 (해당하는 것 모두 체크)',opts:['단독','아버님과 함께','문 뒤','계단'],multi:1},sel:['아버님과 함께'],script:
+`다음은 오늘 세상에서 가장 아름다운 주인공! 신부의 등장이 있겠습니다.
+제가 항상 드리는 말씀이 있는데요~ 모두 괜찮으시다면 신부가 등장할 때 신부의 아름다운 모습을 핸드폰으로 촬영해주시면 감사하겠습니다.
+
+(★음원 시작 후 멘트 시작)
+지금 이 순간, 오늘 이 자리에 가장 눈부신 장면이 펼쳐집니다.
+세상에서 가장 아름다운 주인공, 신부 등장!
+[문 뒤](★문(커튼) 오픈)
+[계단](★계단 위 신부 확인 — 천천히 내려올 때까지 기다리기)
+
+(신부에게 주목되고, 천천히 인사한 후) 모두 뜨거운 박수 부탁드립니다.
+[아버님과 함께]언제나 늘 그랬듯 든든한 아버님의 손을 잡고 아름다운 신부가 입장하겠습니다.
+[단독]오늘의 주인공 신부가 당당하게 홀로 입장하겠습니다.
+
+(★버진로드 선 후에) 오늘의 주인공 신부 입장!
+
+(신부 입장 시)
+사랑스러운 딸에서 이제는 한 남자의 아내로서 새로운 삶을 시작하는 신부가 입장하고 있습니다. 계속해서 뜨거운 박수 부탁드립니다.
+
+(신랑이 천천히 마중 나올 때)
+모두 뜨거운 박수 부탁드립니다. (박수)
+[아버님과 함께]네 계속해서 신랑 신부 행진하겠습니다. 모두 박수 부탁드립니다.
+천천히 단상 앞에 서 주시기 바랍니다.`},
+ {on:1,name:'신랑신부 맞절',who:'신랑/신부',memo:'',script:
+`다음은 신랑 신부가 결혼이라는 이름으로 신랑 신부가 되어 첫 예를 드리는 맞절 시간입니다.
+(신랑 신부가 마주 보고 드레스 정리하는 시간 조금 주기)
+
+맞절에는 사랑과 존경의 마음이 담겨 있다고 하는데요~ 진심의 마음을 담아 신랑 신부 맞절하겠습니다. 신랑 신부 맞절~
+
+모두 뜨거운 박수 부탁드립니다.`},
+ {on:1,name:'혼인서약서',who:'신랑/신부',memo:'',script:
+`네 다음은 이어서 두 사람의 혼인을 서약하는 혼인서약서 시간입니다.
+하객분들께서 어떠한 내용이 담겨 있는지 잘 들어주시면 감사하겠습니다.
+(신랑 신부 준비 중)
+
+천천히 준비되는 대로 낭독해주시면 되겠습니다.
+(신랑 신부가 준비 완료되면) 혼인서약서 낭독!
+
+네, 신랑 신부의 진심이 담긴 혼인서약서 내용 잘 들어 봤습니다. 감사합니다.`},
+ {on:1,ask:'화동 이름',name:'화동',who:'',memo:'',script:
+`다음은 두 사람의 약속을 이어 줄 반지를 전달할 귀여운 화동의 입장이 있겠습니다. 모두 뒤쪽을 바라봐 주시기 바랍니다.
+오늘의 귀여운 화동 {담당}! 모두 큰 박수로 맞이해 주시기 바랍니다.
+
+(화동이 반지 전달 후) 반지를 잘 전달해 준 귀여운 화동에게 다시 한번 큰 박수 부탁드립니다.`},
+ {on:1,name:'예물교환식',who:'신랑/신부',memo:'',script:
+`다음은 예물 교환식이 있겠습니다. 두 사람이 서로에게 평생의 약속을 담은 반지를 끼워 주는 시간입니다.
+먼저 신랑이 신부에게 반지를 끼워 주겠습니다. (반지 끼운 후) 모두 박수 부탁드립니다.
+이어서 신부가 신랑에게 반지를 끼워 주겠습니다. (반지 끼운 후) 모두 뜨거운 박수 부탁드립니다.`},
+ {on:1,name:'성혼선언문',who:'사회자',memo:'',script:
+`다음은 이어서 두 사람의 결혼이 원만하게 이루어졌다는 성혼선언문 낭독 시간입니다. 성혼선언문은 하객을 대표하여 사회자인 제가 직접 낭독하도록 하겠습니다.
+
+(성혼선언문 사회자 준비)
+
+(성혼선언문 낭독 후)
+모두 뜨거운 박수 부탁드립니다. 감사합니다.`},
+ {on:1,ask:'축사하시는 분 이름',name:'축사',who:'',memo:'',script:
+`다음은 이어서 축사가 준비되어 있습니다.
+축사는 오늘 특별히 {담당}님께서 진행해주시겠습니다.
+
+모두 뜨거운 박수로 맞이해주시기 바랍니다. 박수 부탁드립니다!
+천천히 준비되는 대로 진행해주시면 되겠습니다.
+
+(축사 완료 후)
+네 진심이 담긴 축사 잘 들어봤습니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {on:1,ask:'덕담하시는 분 (예: 신랑 아버님)',name:'덕담',who:'',memo:'',script:
+`다음은 덕담 시간입니다. 오늘 {담당}께서 두 사람을 위해 덕담을 준비해 주셨습니다.
+모두 뜨거운 박수로 맞이해 주시기 바랍니다.
+
+(덕담 후) 진심이 담긴 덕담 감사합니다. 다시 한번 뜨거운 박수 부탁드립니다.`},
+ {on:1,ask:'축가 부르시는 분 이름',name:'축가',who:'',memo:'',script:
+`네 다음은 축가가 준비되어 있습니다. 축가는 {담당}님께서 준비했다고 합니다.
+모두 박수로 모시겠습니다. 박수 부탁드립니다~
+
+(축가 후) {담당}님의 축가 잘 들어봤습니다. 다시 한번 뜨거운 박수 부탁드립니다.
+감사합니다.`},
+ {on:1,name:'양가부모님 인사',who:'신랑/신부',memo:'신부 부모님 > 신랑 부모님 > 하객인사',script:
+`다음은 양가 부모님께 인사하는 시간입니다.
+먼저 신부 부모님께 인사 올리겠습니다.
+
+신부 부모님은 신부가 시집을 간다는 생각에 속상하고 서운한 마음이 있을 수 있습니다.
+하지만, 그렇게 생각하지 마시고 듬직한 아들이 한 명 생겼다고 생각해주시면 좋을 것 같습니다.
+키워 주신 은혜와 사랑, 앞으로 보답하며 행복하게 잘 살겠습니다의 마음을 담아
+신부는 고개 숙여 반절, 신랑은 큰절로 인사드리겠습니다. 부모님께 인사!
+
+모두 뜨거운 박수 부탁드립니다. (인사를 마친 후)
+어머님 아버님은 우리 사위와 딸 따뜻하게 안아주세요~ 모두 박수 부탁드립니다.
+이어서 신랑 부모님께 인사드리겠습니다.
+
+작고 어리기만 했던 한 소년이 어느덧 듬직하게 자라 한 가정의 가장이 되려고 합니다.
+키워주신 은혜와 사랑 보답하며 행복하게 잘 살겠습니다의 마음으로 신랑 부모님께 인사하겠습니다. 부모님께 인사!
+
+모두 뜨거운 박수 부탁드립니다. (인사를 마친 후)
+어머님 아버님은 우리 며느리와 아들 따뜻하게 안아주세요~ 모두 박수 부탁드립니다.
+
+이제 하객분들께 인사하겠습니다. 천천히 가운데로 이동하겠습니다.
+다시 한번 바쁘신데도 찾아주신 하객 여러분께 예식이 마치는 대로 한 분 한 분 찾아뵙고, 전화와 문자로 감사의 마음을 전하겠습니다.
+
+여러분이 보내주신 박수와 함성만큼, 앞으로 행복하게 잘 살겠습니다라는 마음으로 진심을 담아 하객 여러분께 인사하겠습니다. 하객 여러분께 인사!
+모두 뜨거운 박수 부탁드립니다.`},
+ {on:1,name:'신랑신부 행진',who:'신랑/신부',memo:'★음원시작 후, 12초에 신랑신부행진!(타이밍O)',script:
+`네 마지막으로 신랑 신부 행진만이 남아 있는데요~ 모두 큰 박수와 함성으로 신랑 신부의 앞날을 축하해주시면 감사하겠습니다.
+
+이제 두 사람은 서로의 가족이 되었고, 사랑으로 하나 된 새로운 인생을 시작합니다.
+이 아름다운 순간에 여러분의 마음을 담아 따뜻한 박수로 함께해 주시기 바랍니다.
+신랑 신부 행진!
+마지막 순간까지 모두 뜨거운 박수 부탁드립니다.`},
+ {on:1,name:'마무리',who:'사회자',memo:'연회장 안내 및 사진촬영 안내',script:
+`이것으로 신랑 {신랑}군과 신부 {신부}양의 행복한 예식을 모두 마치겠습니다.
+잠시 후 사진 촬영이 있겠습니다. 가족·친지분들께서는 잠시 자리에 남아 주시기 바랍니다.
+연회장은 {연회장}에 준비되어 있습니다. 식권을 소지하시어 {연회장} 연회장으로 이동해주시면 되겠습니다.
+
+다시 한번 바쁘신데도 참석해주신 하객 여러분께 감사의 말씀 전합니다. 감사합니다.`}
+];
+const STATUS = [['info','정보 받음'],['music','음원 받음'],['sheet','식순지 전달'],['script','대본 완성'],['final','최종 확인 통화'],['cal','캘린더 등록']];
+const CHECK = `{도착} 도착하기 (예식 {분}분 전)
+도착해서, 신랑·신부 인사드리기
+ - 신랑: 식순 보여드리면서 잘 진행하겠다고 말씀드리기
+ - 신부: 타이밍 및 아버님과 등장 또는 단독 등장 최종 한번 더 확인
+직원분들과 음원 및 식순 한번 더 확인 (신랑부모님, 신부부모님, 신랑입장, 신부입장, 신랑신부 행진 음원)
+ - 혹시라도 앞 예식이 사진 찍는 중이라도 직원분께 가서 인사하고 식순 및 타이밍 한번 확인하기
+개식선언 전, 한번 더 이야기해 주세요 말하기
+ - 개식선언 전, 롱핀이 비추고 시작인지, 음원이 나오고 시작인지 확인
+조명 암전 상태 확인 (대본이 안 보일 정도로 어두운 곳이 있음)`;
+
+const $ = id => document.getElementById(id);
+const FIELDS = ['groom','bride','date','time','place','req','mc','hall','arrive','dur'];
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{ toast('브라우저 저장 실패') } }
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600) };
+const tpl = () => clone(store.get('wd-tpl', DEFAULT));
+const pad = n => String(n).padStart(2,'0');
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const todayStr = () => new Date().toLocaleDateString('sv');
+const list = () => store.get('wd-list', {});
+
+function fresh(){ return { id: Date.now().toString(36), info:{mc:store.get('wd-mc',''),time:'',arrive:'40',dur:'60'}, items: tpl(), status:{} } }
+let cur = list()[store.get('wd-last','')] || fresh();
+
+function when(info){
+  if(!info.date) return null;
+  const [y,m,d]=info.date.split('-').map(Number), [h,mi]=(info.time||'00:00').split(':').map(Number);
+  return new Date(y,m-1,d,h,mi);
+}
+function dateText(info){
+  const d=when(info); if(!d) return '';
+  return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})${info.time?' '+hm(d):''}`;
+}
+const title = c => `${c.info.groom||'?'} ♥ ${c.info.bride||'?'}`;
+function save(){
+  if(!(cur.info.groom || cur.info.bride || cur.info.date)) return; // 빈 예식은 목록에 안 넣음
+  const L=list(); L[cur.id]=cur; store.set('wd-list',L); store.set('wd-last',cur.id);
+}
+// 선택형 순서: 하나 고르기(드롭다운, 예: 화촉점화) / 여러 개 체크(예: 신부입장)
+function choiceHtml(it, i){
+  const c=it.choice; if(!c) return '';
+  const sel=it.sel||[];
+  return c.multi
+    ? `<div class="opts">${c.opts.map(o=>`<label class="opt"><input type="checkbox" data-c="${i}" data-o="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`
+    : `<select data-c="${i}" aria-label="${esc(c.q)}">${c.opts.map(o=>`<option ${sel.includes(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+}
+function setChoice(items, t){
+  const it=items[t.dataset.c];
+  if(t.tagName==='SELECT') it.sel=[t.value];
+  else it.sel = t.checked ? [...new Set([...(it.sel||[]), t.dataset.o])] : (it.sel||[]).filter(x=>x!==t.dataset.o);
+}
+const label = it => it.sel?.length ? `${it.name}(${it.sel.join(', ')})` : it.name;
+const whoOf = it => it.who || (it.sel||[]).join(', ').replace(/ 입장/g,'');
+
+// ---------- 화면 전환 ----------
+function show(v){
+  $('board').hidden = v!=='board'; $('edit').hidden = v!=='edit'; $('couple').hidden = v!=='couple';
+  $('nav').hidden = v==='couple';
+  $('hTitle').textContent = v==='couple' ? '예식 정보 입력' : '결혼식 식순지·대본 만들기';
+  $('nBoard').setAttribute('aria-pressed', v==='board'); $('nEdit').setAttribute('aria-pressed', v==='edit');
+  if(v==='board') drawBoard(); if(v==='edit') loadForm(); if(v==='couple') drawCouple();
+  scrollTo(0,0);
+}
+function route(){
+  const h=location.hash;
+  if(h.startsWith('#d=')) return importCouple(h.slice(3));
+  show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
+}
+addEventListener('hashchange', route);
+$('nBoard').onclick=()=>location.hash='board';
+$('nEdit').onclick=()=>location.hash='edit';
+
+// ---------- 현황판 ----------
+let month = todayStr().slice(0,7);
+function shiftMonth(n){ const [y,m]=month.split('-').map(Number), d=new Date(y,m-1+n,1); month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`; drawBoard() }
+$('mPrev').onclick=()=>shiftMonth(-1); $('mNext').onclick=()=>shiftMonth(1);
+function drawBoard(){
+  const [y,m]=month.split('-'); $('mLabel').textContent=`${y}년 ${+m}월`;
+  const all=Object.values(list()), rows=all.filter(c=>(c.info.date||'').startsWith(month)).sort((a,b)=>((a.info.date||'')+(a.info.time||'')).localeCompare((b.info.date||'')+(b.info.time||'')));
+  const undated=all.filter(c=>!c.info.date);
+  const done=c=>STATUS.filter(([k])=>c.status?.[k]).length;
+  $('stats').innerHTML = `<div><b>${rows.length}건</b>이번 달 예식</div><div><b>${rows.filter(c=>done(c)===STATUS.length).length}건</b>준비 완료</div><div><b>${rows.filter(c=>!c.status?.music).length}건</b>음원 미수신</div>`;
+  const today=new Date(todayStr());
+  const card = c => {
+    const d=when(c.info), dd = d ? Math.round((new Date(c.info.date) - today)/864e5) : null, n=done(c);
+    return `<div class="card" data-id="${esc(c.id)}">
+      <div class="head">${dd===null?'':`<span class="dday ${dd<0?'past':''}">${dd===0?'D-DAY':dd>0?'D-'+dd:'끝남'}</span>`}
+        <span class="who">${esc(title(c))}</span>
+        <span>${esc(dateText(c.info)||'날짜 미정')}</span><span class="hint">${esc(c.info.place||'')}</span>
+        <button data-a="open" style="margin-left:auto">열기</button></div>
+      <div class="bar" aria-label="진행 ${n}/${STATUS.length}"><i style="width:${n/STATUS.length*100}%"></i></div>
+      <div class="chips">${STATUS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${!!c.status?.[k]}">${l}</button>`).join('')}</div>
+    </div>`;
+  };
+  $('list').innerHTML = (rows.length ? rows.map(card).join('') : '<p class="hint">이 달에는 예식이 없어요. "+ 새 예식"을 누르거나, 예비부부에게 링크를 보내세요.</p>')
+    + (undated.length ? '<h2>날짜 미정</h2>'+undated.map(card).join('') : '');
+}
+$('list').addEventListener('click', e=>{
+  const b=e.target.closest('button'), id=e.target.closest('.card')?.dataset.id; if(!b||!id) return;
+  const L=list(), c=L[id];
+  if(b.dataset.a==='open'){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
+  c.status={...c.status, [b.dataset.s]: c.status?.[b.dataset.s]?0:1}; store.set('wd-list',L);
+  if(cur.id===id) cur=c; drawBoard();
+});
+$('bNew').onclick=()=>{ cur=fresh(); store.set('wd-last',''); location.hash='edit'; route() };
+
+// ---------- 작성 화면 ----------
+function loadForm(){
+  FIELDS.forEach(f => $(f).value = cur.info[f] ?? '');
+  drawStatus(); drawItems(); render();
+}
+function drawStatus(){ $('eStatus').innerHTML = STATUS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${!!cur.status?.[k]}">${l}</button>`).join('') }
+$('eStatus').onclick=e=>{ const k=e.target.dataset.s; if(!k) return; cur.status={...cur.status,[k]:cur.status?.[k]?0:1}; drawStatus(); save() };
+function drawItems(){
+  $('items').innerHTML = cur.items.map((it,i)=>`
+  <div class="item ${it.on?'':'off'}" data-i="${i}">
+    <div class="top">
+      <input type="checkbox" data-k="on" ${it.on?'checked':''} aria-label="포함">
+      <input data-k="name" value="${esc(it.name)}" aria-label="순서 이름">
+      <input data-k="who" value="${esc(it.who)}" placeholder="${esc(it.ask?'이름':'비고')}" aria-label="비고">
+      <button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="del" aria-label="삭제">✕</button>
+    </div>
+    ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
+    <details><summary>메모·대본 펼치기</summary>
+      <label>노란 메모(타이밍)</label><input data-k="memo" value="${esc(it.memo)}">
+      <label><input type="checkbox" data-k="star" ${it.star?'checked':''} style="width:auto;height:auto"> 번호 대신 ★ 표시</label>
+      <label>대본</label><textarea data-k="script">${esc(it.script)}</textarea>
+    </details>
+  </div>`).join('');
+}
+$('items').addEventListener('input', e=>{
+  if(e.target.dataset.c!==undefined){ setChoice(cur.items, e.target); return render() }
+  const box=e.target.closest('.item'), k=e.target.dataset.k; if(!box||!k) return;
+  const i=+box.dataset.i, it=cur.items[i];
+  it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.value;
+  if(k==='on') box.classList.toggle('off', !it.on);
+  render();
+});
+$('items').addEventListener('click', e=>{
+  const a=e.target.dataset.a; if(!a) return;
+  const i=+e.target.closest('.item').dataset.i, L=cur.items;
+  if(a==='up' && i>0) [L[i-1],L[i]]=[L[i],L[i-1]];
+  if(a==='down' && i<L.length-1) [L[i+1],L[i]]=[L[i],L[i+1]];
+  if(a==='del' && confirm(`"${L[i].name}" 순서를 지울까요?`)) L.splice(i,1);
+  drawItems(); render();
+});
+$('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; if(e.target.id==='mc') store.set('wd-mc', e.target.value); render() } });
+$('bAdd').onclick = ()=>{ cur.items.push({on:1,name:'새 순서',who:'',memo:'',script:''}); drawItems(); render() };
+$('bTpl').onclick = ()=>{ store.set('wd-tpl', cur.items.map(x=>({...x, who: x.ask?'':x.who}))); toast('기본 틀로 저장했어요. 새 예식부터 적용됩니다') };
+$('bReset').onclick = ()=>{ if(confirm('기본 틀을 처음 상태로 되돌릴까요? (저장된 예식은 그대로)')){ try{localStorage.removeItem('wd-tpl')}catch{} toast('기본 틀 초기화 완료') } };
+$('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
+  if(confirm(`"${title(cur)}" 예식을 삭제할까요? 되돌릴 수 없어요.`)){ delete L[cur.id]; store.set('wd-list',L); cur=fresh(); location.hash='board' } };
+
+function fill(s, it){
+  const i=cur.info, blank='○○○';
+  // "[옵션]문장" 줄은 그 옵션을 골랐을 때만 넣기 ("[문 뒤|계단]"처럼 여러 개 가능)
+  s = s.split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n');
+  return s.replaceAll('{신랑}', i.groom||blank).replaceAll('{신부}', i.bride||blank)
+          .replaceAll('{사회자}', i.mc||blank).replaceAll('{연회장}', i.hall||'00층')
+          .replaceAll('{담당}', it?.who||blank);
+}
+function render(){
+  const i=cur.info, on=cur.items.filter(x=>x.on);
+  let n=0;
+  const rows = on.map(it=>{
+    const no = it.star ? '★' : n++;
+    return `<tr><td class="c">${no}</td><td><div class="big">${esc(label(it))}</div>${it.memo?`<div class="sub"><mark>${esc(it.memo)}</mark></div>`:''}</td><td class="w">${esc(whoOf(it))}</td></tr>`;
+  }).join('');
+  $('sheetView').innerHTML = `
+  <table><tr><th style="width:18%">구 분</th><th>내 용</th><th style="width:14%">비 고</th></tr>
+   <tr><td class="c">식 순</td><td class="big">신랑 ${esc(i.groom||'')} ♥ 신부 ${esc(i.bride||'')}</td><td></td></tr>
+   <tr><td class="c">일 시</td><td class="sub">${esc(dateText(i))}</td><td></td></tr>
+   <tr><td class="c">장 소</td><td class="sub">${esc(i.place||'')}</td><td></td></tr>
+   <tr><td class="c">요청사항</td><td class="sub">${esc(i.req||'')}</td><td></td></tr></table>
+  <table><tr><th style="width:9%">순서</th><th>내용</th><th style="width:16%">비고</th></tr>${rows}</table>`;
+
+  const d=when(i), arr = d ? hm(new Date(d - (+i.arrive||40)*60000)) : '예식 40분 전까지';
+  const lines = s => esc(s).split('\n').map(l=>`<p class="${/^\s*\(/.test(l)?'dir':''}">${l.includes('★') ? `<mark>${l}</mark>` : (l||'&nbsp;')}</p>`).join('');
+  $('scriptView').innerHTML = `
+   <h3>확인 사항 — 신랑 ${esc(i.groom||'')} ♥ 신부 ${esc(i.bride||'')} / ${esc(dateText(i))} / ${esc(i.place||'')}</h3>
+   <div class="chk">${lines(CHECK.replace('{도착}', arr).replace('{분}', i.arrive||40))}</div>` +
+   on.map(it=>`<h3>${esc(label(it))}${whoOf(it)?` <span style="font-weight:400;font-size:15px">— ${esc(whoOf(it))}</span>`:''}</h3>
+     ${it.memo?`<p><mark>${esc(it.memo)}</mark></p>`:''}${lines(fill(it.script||'', it))}`).join('') + `<h3>끝!</h3>`;
+  save();
+}
+function tab(s){ $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
+$('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
+function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
+$('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>printIt('p-script');
+
+// ---------- 링크로 주고받기 (서버 없이 링크 안에 내용을 담음) ----------
+const enc = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0))));
+const base = () => location.href.split('#')[0];
+async function shareOrCopy(url, text){
+  if(navigator.share){ try{ await navigator.share({title:text, text, url}); return true }catch(e){ if(e.name==='AbortError') return true } }
+  try{ await navigator.clipboard.writeText(url); toast('링크를 복사했어요. 카톡에 붙여넣으세요'); return true }catch{ return false }
+}
+$('nLink').onclick=async()=>{ const u=base()+'#couple'; if(!await shareOrCopy(u,'결혼식 사회 — 예식 정보 입력')) prompt('이 링크를 복사해 예비부부에게 보내세요', u) };
+
+// 예비부부 화면 (shortcut: 예비부부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
+const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
+let cs = store.get('wd-couple2', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel})=>({name,on,ask,choice,sel:sel&&[...sel],who:''}))};
+function drawCouple(){
+  Object.entries(CF).forEach(([id,k])=>$(id).value=cs.info[k]??'');
+  $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q"><label><input type="checkbox" data-i="${i}" ${it.on?'checked':''}>${esc(it.name)}</label>
+      ${it.on&&it.choice?`<div style="margin:4px 0 0 34px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
+      ${it.on&&it.ask?`<input data-w="${i}" value="${esc(it.who)}" placeholder="${esc(it.ask)}" aria-label="${esc(it.ask)}">`:''}</div>`).join('');
+}
+$('couple').addEventListener('input', e=>{
+  const t=e.target;
+  if(CF[t.id]) cs.info[CF[t.id]]=t.value;
+  else if(t.dataset.c!==undefined) setChoice(cs.items, t);
+  else if(t.dataset.w) cs.items[t.dataset.w].who=t.value;
+  else if(t.dataset.i){ cs.items[+t.dataset.i].on=t.checked?1:0; drawCouple() }
+  store.set('wd-couple2', cs);
+});
+$('cAdd').onclick=()=>{
+  const n=$('cAddName').value.trim(); if(!n) return toast('추가할 순서 이름을 적어 주세요');
+  cs.items.push({name:n.slice(0,60), on:1, who:''}); $('cAddName').value=''; store.set('wd-couple2', cs); drawCouple(); toast('추가했어요: '+n);
+};
+$('cSend').onclick=async()=>{
+  if(!cs.info.groom || !cs.info.bride || !cs.info.date) return toast('신랑·신부 이름과 날짜를 적어 주세요');
+  const url = base()+'#d='+enc({v:1, i:cs.info, t:cs.items.map(x=>[x.name,x.on,x.who,x.sel])});
+  $('cUrl').value=url; $('sendBox').hidden=false;
+  await shareOrCopy(url, `${cs.info.groom}♥${cs.info.bride} 예식 정보`);
+};
+$('cCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('cUrl').value); toast('복사했어요! 카톡에 붙여넣어 주세요') }catch{ $('cUrl').select(); toast('길게 눌러 복사해 주세요') } };
+
+// 사회자가 받은 링크를 열면 → 예식 목록에 자동 추가
+function importCouple(code){
+  let d; try{ d=dec(code); if(!d.i || !Array.isArray(d.t)) throw 0 }catch{ toast('링크가 잘렸거나 잘못됐어요'); return show('board') }
+  const s = v => String(v ?? '').slice(0,200);
+  const info = Object.fromEntries(['groom','bride','date','time','place','hall','req'].map(k=>[k, s(d.i[k])]));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(info.date)) info.date='';
+  const L=list();
+  const old = Object.values(L).find(c=>c.info.groom===info.groom && c.info.bride===info.bride && c.info.date===info.date);
+  const pool = old ? old.items : tpl(), byName = n => pool.find(x=>x.name===n) || DEFAULT.find(x=>x.name===n);
+  const items = d.t.slice(0,60).map(([name,on,who,sel])=>{
+    const b=byName(s(name)), it={...(b?clone(b):{name:s(name),memo:'',script:'',who:''}), on:on?1:0, ...(s(who)?{who:s(who)}:{})};
+    if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>it.choice.opts.includes(o));
+    return it;
+  });
+  // 예비부부 목록에 없는 내 틀 순서는 꺼진 채로 뒤에 붙임
+  pool.forEach(x=>{ if(!items.some(y=>y.name===x.name)) items.push({...clone(x), on:0}) });
+  cur = old ? {...old, info:{...old.info, ...info}, items} : {...fresh(), info:{...fresh().info, ...info}, items};
+  cur.status = {...cur.status, info:1};
+  save(); history.replaceState(null,'',base()+'#edit');
+  toast(old ? '예비부부가 다시 보낸 내용으로 업데이트했어요' : '새 예식을 받았어요: '+title(cur));
+  show('edit');
+}
+
+// ---------- 백업 ----------
+function download(name, text, type){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+$('bExport').onclick=()=>download(`식순대본_백업_${todayStr()}.json`, JSON.stringify({list:list(), tpl:store.get('wd-tpl',null)},null,1), 'application/json');
+$('fImport').onchange=async e=>{
+  try{ const j=JSON.parse(await e.target.files[0].text()); if(!j.list) throw 0;
+    store.set('wd-list', {...list(), ...j.list}); if(j.tpl) store.set('wd-tpl', j.tpl); drawBoard(); toast('백업을 불러왔어요');
+  }catch{ toast('백업 파일이 아니에요') }
+  e.target.value='';
+};
+
+// ---------- 캘린더 ----------
+const utc = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+function evInfo(){
+  const d=when(cur.info); if(!d || !cur.info.time){ toast("날짜와 시간을 먼저 넣어 주세요"); return null }
+  const i=cur.info, end=new Date(+d + (+i.dur||60)*60000), arr=new Date(d - (+i.arrive||40)*60000);
+  cur.status={...cur.status, cal:1}; drawStatus(); save();
+  return { start:d, end, title:`[사회] ${i.groom||''}♥${i.bride||''} 결혼식`, place:i.place||'',
+    desc:`${hm(arr)}까지 도착 (예식 ${i.arrive||40}분 전)\n요청사항: ${i.req||'-'}\n식순: ${cur.items.filter(x=>x.on).map(x=>x.name).join(' > ')}` };
+}
+$('bGcal').onclick=()=>{
+  const e=evInfo(); if(!e) return;
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+utc(e.start)+'/'+utc(e.end)+
+    '&location='+encodeURIComponent(e.place)+'&details='+encodeURIComponent(e.desc)+'&ctz=Asia/Seoul','_blank');
+};
+$('bIcs').onclick=()=>{
+  const e=evInfo(); if(!e) return;
+  const t = s => s.replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const alarm = tr => `BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t(e.title)}\r\nTRIGGER:${tr}\r\nEND:VALARM\r\n`;
+  download(`${cur.info.date}_${cur.info.groom||''}_${cur.info.bride||''}.ics`,
+    'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//wedding-mc//KO\r\nBEGIN:VEVENT\r\n'+
+    `UID:${cur.id}@wedding-mc\r\nDTSTAMP:${utc(new Date())}\r\nDTSTART:${utc(e.start)}\r\nDTEND:${utc(e.end)}\r\n`+
+    `SUMMARY:${t(e.title)}\r\nLOCATION:${t(e.place)}\r\nDESCRIPTION:${t(e.desc)}\r\n`+
+    alarm('-P1D') + alarm('-PT2H') + 'END:VEVENT\r\nEND:VCALENDAR\r\n', 'text/calendar');
+};
+
+console.assert(dec(enc({a:'한글 ♥ test'})).a==='한글 ♥ test', 'link encode/decode');
+route();
+}
+</script>
+</body>
+</html>
