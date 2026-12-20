@@ -92,7 +92,12 @@ mark{background:var(--hl);color:#000;font-weight:700}
 .script{max-width:760px;margin:auto;color:#000;background:#fff}
 .script h3{font-size:15px;margin:14px 0 4px;padding:3px 8px;background:var(--soft);border-left:5px solid var(--c)}
 .script p{margin:2px 0;white-space:pre-wrap}
-.script .dir{color:#555;font-style:italic}
+.script .dir{color:#8a8f98}
+.script .info{width:100%;border-collapse:collapse;margin-bottom:10px}
+.script .info th,.script .info td{border:1px solid #000;padding:3px 8px;text-align:left}
+.script .info th{background:#e9eef7;width:16%;white-space:nowrap}
+.script .flow{color:#8a8f98;margin:0 0 4px}
+.script .no{display:inline-block;min-width:22px;color:var(--c)}
 .script .chk{border:2px solid #000;padding:10px 14px}
 @media print{
   header,#form,.tabs,.acts,#toast,#board,#couple{display:none!important}
@@ -707,14 +712,19 @@ function fill(s, it, i=cur.info){
           .replaceAll('{사회자}', i.mc||blank).replaceAll('{연회장}', i.hall||'00층')
           .replaceAll('{담당}', it?.who||blank).replaceAll('{순서}', it?.name||'');
 }
-const lines = s => esc(s).split('\n').map(l=>`<p class="${/^\s*\(/.test(l)?'dir':''}">${l.includes('★') ? `<mark>${l}</mark>` : (l||'&nbsp;')}</p>`).join('');
+const lines = s => esc(s).replace(/\n{3,}/g,'\n\n').trim().split('\n')
+  .map(l=>`<p>${l.replace(/\([^)]*\)/g, m=> m.includes('★') ? `<mark>${m}</mark>` : `<span class="dir">${m}</span>`) || '&nbsp;'}</p>`).join('');
+console.assert(lines('(박수 후) 감사합니다.\n(★음원 시작) 입장!').includes('<span class="dir">(박수 후)</span>'), 'lines dir');
 // 대본 (사회자 화면·예비부부 미리보기 공용). check=true면 맨 앞에 사회자 확인 사항
 function scriptHtml(i, items, check){
   const d=when(i), arr = d && i.time ? hm(new Date(d - (+i.arrive||40)*60000)) : '예식 40분 전까지';
-  return (check ? `<h3>확인 사항 — 신랑 ${esc(i.groom||'')} ♥ 신부 ${esc(i.bride||'')} / ${esc(dateText(i))} / ${esc(i.place||'')}</h3>
+  const row=(k,v)=>`<tr><th>${k}</th><td>${esc(v||'')}</td></tr>`;
+  let n=0;
+  return `<table class="info">${row('신랑 ♥ 신부', `${i.groom||''} ♥ ${i.bride||''}`)}${row('일시', dateText(i))}${row('장소', i.place)}${row('연회장', i.hall)}${row('사회자', i.mc)}${row('요청사항', i.req)}</table>` +
+   (check ? `<h3>확인 사항</h3>
    <div class="chk">${lines(CHECK.replace('{도착}', arr).replace('{분}', i.arrive||40))}</div>` : '') +
-   items.filter(x=>x.on).map(it=>`<h3>${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}</h3>
-     ${memoOf(it)?`<p><mark>${esc(memoOf(it))}</mark></p>`:''}${lines(fill(it.script||'', it, i))}`).join('') + `<h3>끝!</h3>`;
+   items.filter(x=>x.on).map(it=>{ const no = it.star ? '★' : n++, flow = pickLines(it.desc||'', it).trim(); return `<h3><span class="no">${no}</span> ${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}</h3>
+     ${flow?`<p class="flow">진행: ${esc(flow)}</p>`:''}${memoOf(it)?`<p><mark>${esc(memoOf(it))}</mark></p>`:''}${lines(fill(it.script||'', it, i))}` }).join('') + `<h3>끝!</h3>`;
 }
 function render(){
   $('sheetView').innerHTML = sheetHtml(cur.info, cur.items);
@@ -858,7 +868,7 @@ $('cImg').onclick=()=> $('cPreview').hidden ? saveDoc($('cScript'), cs.info) : s
 const fname = (kind, i, ext) => `${kind}_${i.date||''}_${i.groom||''}_${i.bride||''}.${ext}`;
 // 대본 → 워드 파일(.doc). 워드·한글에서 열어 고치고 인쇄할 수 있음
 function saveDoc(el, info){
-  const css = 'body{font-family:"맑은 고딕",sans-serif;font-size:11pt;line-height:1.5}h3{font-size:11pt;background:#e8f0ff;border-left:4pt solid #1f5fd1;padding:2pt 6pt;margin:12pt 0 4pt}p{margin:1pt 0}.dir{color:#555;font-style:italic}mark{background:#fff35c;font-weight:bold}.chk{border:1pt solid #000;padding:6pt}';
+  const css = 'body{font-family:"맑은 고딕",sans-serif;font-size:11pt;line-height:1.5}h3{font-size:11pt;background:#e8f0ff;border-left:4pt solid #1f5fd1;padding:2pt 6pt;margin:12pt 0 4pt}p{margin:1pt 0}.dir{color:#8a8f98}.flow{color:#8a8f98}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1pt solid #000;padding:2pt 6pt;text-align:left}.info th{background:#e9eef7}mark{background:#fff35c;font-weight:bold}.chk{border:1pt solid #000;padding:6pt}';
   const html = `<html><head><meta charset="utf-8"><style>${css}</style></head><body>${el.innerHTML}</body></html>`;
   download(fname('대본', info, 'doc'), '\ufeff'+html, 'application/msword'); toast('대본을 워드 파일로 저장했어요');
 }
