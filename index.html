@@ -139,6 +139,15 @@ mark{background:var(--hl);color:#000;font-weight:700}
 .hmark{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:640px){.doors{grid-template-columns:1fr}.logo .word{font-size:34px}}
 
+#shareBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#shareBox[hidden]{display:none}
+.sbIn{background:#fff;border-radius:14px;padding:14px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.sbIn p{margin:0}
+#sbImg{width:100%;flex:1;min-height:0;object-fit:contain;border:1px solid var(--line);border-radius:8px}
+.sbActs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.sbActs button{white-space:nowrap;padding:0 6px}
+.sbActs button[hidden]{display:none}
+
 /* ---------- 휴대폰 ---------- */
 #eJump{display:none}
 .sheet th{white-space:nowrap}
@@ -209,6 +218,13 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
   <p class="gate-foot">결혼을 진심으로 축하드립니다 · 문의는 카카오톡으로 편하게 주세요</p>
 </section>
+<div id="shareBox" hidden role="dialog" aria-modal="true" aria-label="식순지 공유">
+  <div class="sbIn">
+    <p id="sbMsg"></p>
+    <img id="sbImg" alt="식순지 이미지">
+    <div class="sbActs"><button class="main" id="sbShare">공유하기</button><button id="sbSave">이미지 저장</button><button id="sbClose">닫기</button></div>
+  </div>
+</div>
 <header>
   <h1 class="hmark"><b>MC_hoon</b> · <span id="hTitle">결혼식 식순지·대본 만들기</span></h1>
   <span id="nav" class="acts" style="margin:0">
@@ -232,6 +248,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div id="cal"></div>
   <div id="list"></div>
   <div class="acts"><button id="bDemo">예시 예식 넣어 보기</button><button id="bDemoDel">예시 지우기</button></div>
+  <h2>예비부부 참여코드</h2>
+  <div class="acts" style="flex-wrap:nowrap;max-width:420px"><input id="sCode" inputmode="numeric" maxlength="12" aria-label="참여코드" style="letter-spacing:4px;font-weight:700"><button class="main" id="bCode" style="flex:none">참여코드 저장</button></div>
+  <p class="hint">바꾼 코드는 <b>"예비부부 링크 복사"로 보내는 새 링크</b>부터 적용돼요. 이미 보낸 링크는 예전 코드 그대로예요.</p>
   <h2>백업</h2>
   <div class="acts">
     <button id="bExport">전체 백업 받기</button>
@@ -696,18 +715,24 @@ function show(v){
 // 입장 확인. shortcut: 정적 사이트라 확인은 브라우저 안에서만 함(코드를 아는 사람이 소스를 뜯으면 우회 가능). 예식 기록은 각자 브라우저에만 있어 남이 볼 수는 없음. 더 막으려면 서버 로그인 필요
 const ADMIN_H='9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0'; // 비밀번호 0000
 const CODE_H ='75992a5ac67ff644d3063976c2effd10bdd93fcc109798e3d5c1acf2e530d01a'; // 참여코드 1004
-const COUPLE_CODE='1004'; // 예비부부 링크 안내 문구용
+const coupleCode = () => store.get('wd-code','1004'); // 관리자가 바꾼 참여코드(관리자 브라우저에 저장)
+// 서버가 없어서 바꾼 코드는 예비부부 링크(?k=코드 확인값)에 담아 보냄. 링크에 k가 없으면 기본 코드(1004)로 확인
+const linkK = () => new URLSearchParams(location.search).get('k') || '';
+const expectK = () => linkK() || CODE_H;
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.trim())))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => isAdmin() || store.get('wd-guest','')===CODE_H;
+const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => isAdmin() || store.get('wd-guest','')===expectK();
 let pendingHash='';
 $('gAdmin').onsubmit=async e=>{ e.preventDefault();
   if(await sha($('gPw').value)!==ADMIN_H){ $('gPwErr').textContent='비밀번호가 맞지 않아요'; return }
   store.set('wd-admin', ADMIN_H); $('gPw').value=''; $('gPwErr').textContent='';
   const to=pendingHash||'#board'; pendingHash=''; if(location.hash===to) route(); else location.hash=to };
 $('gCouple').onsubmit=async e=>{ e.preventDefault();
-  if(await sha($('gCode').value)!==CODE_H){ $('gCodeErr').textContent='참여코드가 맞지 않아요. 사회자에게 받은 코드를 확인해 주세요'; return }
-  store.set('wd-guest', CODE_H); $('gCode').value=''; $('gCodeErr').textContent='';
+  if(await sha($('gCode').value)!==expectK()){ $('gCodeErr').textContent='참여코드가 맞지 않아요. 사회자에게 받은 코드를 확인해 주세요'; return }
+  store.set('wd-guest', expectK()); $('gCode').value=''; $('gCodeErr').textContent='';
   if(location.hash==='#couple') route(); else location.hash='couple' };
+$('sCode').value = coupleCode();
+$('bCode').onclick=()=>{ const v=$('sCode').value.trim(); if(!/^\S{2,12}$/.test(v)) return toast('참여코드는 2~12자로 적어 주세요');
+  store.set('wd-code', v); toast(`참여코드를 ${v}(으)로 바꿨어요. "예비부부 링크 복사"로 새 링크를 보내 주세요`) };
 $('nOut').onclick=()=>{ try{ localStorage.removeItem('wd-admin') }catch{} pendingHash=''; location.hash=''; show('gate') };
 function route(){
   const h=location.hash;
@@ -921,13 +946,13 @@ $('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>p
 // ---------- 링크로 주고받기 (서버 없이 링크 안에 내용을 담음) ----------
 const enc = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0))));
-const base = () => location.href.split('#')[0];
+const base = () => location.origin + location.pathname; // ?k= 등 빼고
 async function shareOrCopy(url, text){
   if(navigator.share){ try{ await navigator.share({title:text, text, url}); return true }catch(e){ if(e.name==='AbortError') return true } }
   try{ await navigator.clipboard.writeText(url); toast('링크를 복사했어요. 카톡에 붙여넣으세요'); return true }catch{ return false }
 }
-$('nLink').onclick=async()=>{ const u=base()+'#couple';
-  const msg=`안녕하세요, 웨딩 사회자 MC_hoon입니다. 결혼을 진심으로 축하드립니다!\n아래 링크에서 참여코드 ${COUPLE_CODE}을(를) 넣고 예식 정보와 원하시는 식순을 적어 주세요.\n${u}`;
+$('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base()+(k===CODE_H?'':'?k='+k)+'#couple';
+  const msg=`안녕하세요, 웨딩 사회자 MC_hoon입니다. 결혼을 진심으로 축하드립니다!\n아래 링크에서 참여코드 ${code}을(를) 넣고 예식 정보와 원하시는 식순을 적어 주세요.\n${u}`;
   if(navigator.share){ try{ await navigator.share({title:'MC_hoon 예식 정보 입력', text:msg}); return }catch(e){ if(e.name==='AbortError') return } }
   try{ await navigator.clipboard.writeText(msg); toast('안내 문구와 링크를 복사했어요. 카톡에 붙여넣으세요') }catch{ prompt('이 내용을 복사해 예비부부에게 보내세요', msg) } };
 
@@ -1032,14 +1057,33 @@ async function saveImg(el, info){
 }
 function saveDoc(el, info){ saveFile(docFile(el, info)); toast('대본을 워드 파일로 저장했어요') }
 // 공유하기: 식순지는 이미지, 대본은 워드 파일을 공유창(카톡·문자·메일 등)으로. 공유창이 없으면 파일 저장 + 글자 복사
+// 공유하기. 휴대폰은 "누른 직후"에만 공유창을 열 수 있어서, 이미지를 만드느라 늦어지면 공유 버튼이 있는 창을 한 번 더 띄움
 async function shareFile(sheet, el, info, text){
-  let f; try{ if(sheet) toast('이미지 만드는 중…'); f = sheet ? await imgFile(el, info) : docFile(el, info) }catch{ return toast('공유 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요') }
-  if(navigator.canShare?.({files:[f]})){
-    try{ await navigator.share({files:[f], title:f.name}); return }catch(e){ if(e.name==='AbortError') return }
+  const title = `${info.groom||''}♥${info.bride||''} ${sheet?'식순지':'대본'}`;
+  if(!sheet){ // 대본은 글자로 공유(카톡에 바로 붙음). 공유창이 없으면 워드 파일 저장 + 글자 복사
+    if(navigator.share){ try{ await navigator.share({title, text}); return }catch(e){ if(e.name==='AbortError') return } }
+    saveFile(docFile(el, info));
+    try{ await navigator.clipboard.writeText(text); toast('대본 파일을 저장하고 글자도 복사했어요. 카톡에 붙여넣기 하세요') }catch{ toast('대본 파일을 저장했어요') }
+    return;
   }
-  saveFile(f);
-  try{ await navigator.clipboard.writeText(text); toast('파일을 저장하고 내용도 복사했어요. 카톡에 파일을 끌어다 놓거나 붙여넣기 하세요') }catch{ toast('파일을 저장했어요. 카톡에 그 파일을 보내 주세요') }
+  let f; toast('이미지 만드는 중…');
+  try{ f = await imgFile(el, info) }catch{ return toast('이미지를 만들지 못했어요. 인터넷 연결을 확인해 주세요') }
+  if(navigator.canShare?.({files:[f]})){
+    try{ await navigator.share({files:[f], title}); return }catch(e){ if(e.name==='AbortError') return }
+    return openShareBox(f, title); // 시간이 지나 막혔으면 한 번 더 눌러서 공유
+  }
+  openShareBox(f, title, true);
 }
+function openShareBox(f, title, noShare){
+  const url = URL.createObjectURL(f);
+  $('sbImg').src = url; $('sbSave').onclick = ()=>saveFile(f);
+  $('sbShare').hidden = !!noShare;
+  $('sbShare').onclick = async()=>{ try{ await navigator.share({files:[f], title}); closeShareBox() }catch(e){ if(e.name!=='AbortError') toast('공유창을 열 수 없어요. 이미지를 길게 눌러 저장해 주세요') } };
+  $('sbMsg').textContent = noShare ? '이 기기는 공유창을 지원하지 않아요. "이미지 저장"을 누르거나 이미지를 길게 눌러 저장한 뒤 카톡으로 보내 주세요.' : '"공유하기"를 누르면 카톡·문자 등으로 바로 보낼 수 있어요.';
+  $('shareBox').hidden = false;
+}
+$('sbClose').onclick=()=>closeShareBox();
+const closeShareBox = () => { $('shareBox').hidden = true; URL.revokeObjectURL($('sbImg').src) };
 $('bImg').onclick=()=> $('sheetView').hidden ? saveDoc($('scriptView'), cur.info) : saveImg($('sheetView'), cur.info);
 $('cImg').onclick=()=> $('cPreview').hidden ? saveDoc($('cScript'), cs.info) : saveImg($('cPreview'), cs.info);
 $('cShare').onclick=()=>{ const s=!$('cPreview').hidden; shareFile(s, s?$('cPreview'):$('cScript'), cs.info, s?sheetText(cs.info, csItems()):scriptText(cs.info, csItems())) };
@@ -1113,6 +1157,7 @@ $('bIcs').onclick=()=>{
 
 console.assert(dec(enc({a:'한글 ♥ test'})).a==='한글 ♥ test', 'link encode/decode');
 route();
+loadH2C().catch(()=>{}); // 공유할 때 기다리지 않게 이미지 도구를 미리 받아 둠
 }
 </script>
 </body>
