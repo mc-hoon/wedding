@@ -302,7 +302,7 @@ const DEFAULT = [
 
 네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 어머님들 이동 간)
 결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.`},
- {on:1,music:1,name:'신랑입장',who:'신랑',desc:'',memo:'★음원 시작 후 20초에 신랑 입장 멘트! (타이밍 O)',script:
+ {on:1,music:1,name:'신랑입장',who:'신랑',desc:'',memo:'★음원 시작 후 00초에 신랑 입장 멘트!',script:
 `네 그럼 오늘의 첫 번째 주인공입니다. 모두 뒤쪽을 바라봐주시면요~
 오늘의 주인공인 신랑이 듬직하게 입장을 기다리고 있습니다.
 우리 신랑이 입장할 때, 모두 아낌없는 박수와 함성 부탁드리겠습니다.
@@ -311,7 +311,7 @@ const DEFAULT = [
 오늘부터 그는 한 가정을 이끌어갈 남편이자, 평생의 동반자로서 새로운 길을 걷게 됩니다.
 이 순간을 더욱 빛내주시기 위해, 큰 박수와 환호로 신랑의 입장을 축복해주시기 바랍니다.
 오늘의 주인공 신랑 입장!`},
- {on:1,music:1,name:'신부입장',who:'신부',desc:'',memo:'★음원 시작 후 9초 커튼 오픈! 10~23초 양쪽 인사 후, 24초에 입장',
+ {on:1,music:1,name:'신부입장',who:'신부',desc:'',memo:'★음원 시작 후 00초 커튼 오픈! 00초 양쪽 인사 후, 00초에 입장',
   choice:{q:'신부 입장 방식 (해당하는 것 모두 체크)',opts:['단독','아버님과 함께','문 뒤','계단'],multi:1},sel:['아버님과 함께'],script:
 `다음은 오늘 세상에서 가장 아름다운 주인공! 신부의 등장이 있겠습니다.
 제가 항상 드리는 말씀이 있는데요~ 모두 괜찮으시다면 신부가 등장할 때 신부의 아름다운 모습을 핸드폰으로 촬영해주시면 감사하겠습니다.
@@ -439,7 +439,7 @@ const DEFAULT = [
 
 여러분이 보내주신 박수와 함성만큼, "앞으로 행복하게 잘 살겠습니다"라는 마음으로 진심을 담아 하객 여러분께 인사하겠습니다. 하객 여러분께 인사!
 모두 뜨거운 박수 부탁드립니다.`},
- {on:1,music:1,name:'신랑신부 행진',who:'신랑/신부',desc:'',memo:'★음원 시작 후 12초에 신랑 신부 행진! (타이밍 O)',
+ {on:1,music:1,name:'신랑신부 행진',who:'신랑/신부',desc:'',memo:'★음원 시작 후 00초에 신랑 신부 행진!',
   choice:{q:'행진 방식',opts:['바로 행진','댄스 후 행진']},sel:['바로 행진'],script:
 `네 마지막으로 신랑 신부 행진만이 남아 있는데요~ 모두 큰 박수와 함성으로 신랑 신부의 앞날을 축하해주시면 감사하겠습니다.
 
@@ -807,7 +807,7 @@ function drawCouple(){
         <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button></div>
       ${it.on&&it.choice?`<div style="margin-left:34px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
       ${it.on&&it.ask?`<input data-w="${i}" value="${esc(it.who)}" placeholder="${esc(it.ask)}" aria-label="${esc(it.ask)}">`:''}
-      ${it.on&&it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 20초 후 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`).join('');
+      ${it.on&&it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`).join('');
   csSave();
 }
 $('couple').addEventListener('input', e=>{
