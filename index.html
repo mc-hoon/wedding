@@ -71,7 +71,7 @@ button.main{background:var(--c);color:#fff}
 #out{padding:12px}
 .item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:4px}
 .item.off{opacity:.45}
-.item .top{display:grid;grid-template-columns:22px 24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
+.item .top{display:grid;grid-template-columns:24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
 .item .top button{min-height:30px;padding:0}
 .item details{margin-top:2px;}
 .item summary{cursor:pointer;color:var(--mut)}
@@ -94,7 +94,11 @@ button.main{background:var(--c);color:#fff}
 #couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 #couple .q b{display:block;margin-bottom:2px}
 
-.grip{cursor:grab;touch-action:none;user-select:none;color:var(--mut);font-size:18px;line-height:1;text-align:center;padding:4px 2px}
+#items .item,#cItems .q{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#items input,#items textarea,#items select,#cItems input,#cItems textarea{user-select:text;-webkit-user-select:text;cursor:auto}
+#couple .q .line button.nm{flex:1;width:auto;text-align:left;background:none;border:0;color:var(--ink);font:inherit;min-height:30px;padding:0 4px;cursor:pointer}
+#couple .q .line button.nm:hover{color:var(--c);text-decoration:underline}
+#couple .q .edit{border-top:1px dashed var(--line);margin:4px 0;padding-top:4px}
 .dragging{opacity:.35;outline:2px dashed var(--c)}
 .ghost{position:fixed;pointer-events:none;z-index:20;opacity:.9;box-shadow:0 8px 24px #0004;margin:0}
 .mine{display:inline-block;font-size:12px;font-weight:600;color:#b35c00;background:#fff3e0;border-radius:6px;padding:0 6px;margin-left:6px}
@@ -318,6 +322,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
     <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
     <button id="bImg">식순지 이미지 저장</button>
+    <button id="bDoc">식순지 워드 저장</button>
     <button id="bKakao">공유하기</button>
     <button id="bXlsx">엑셀 다운로드</button>
     <button id="bMail">이메일로 보내기</button>
@@ -346,6 +351,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <label for="cHall">연회장(식사) 위치</label><input id="cHall">
   <label for="cReq">사회자에게 요청사항</label><input id="cReq">
   <h2>2. 원하시는 순서에 체크해 주세요</h2>
+  <p class="hint" style="margin:-4px 0 6px">순서 이름을 누르면 이름과 멘트를 고칠 수 있어요. 순서를 바꾸려면 줄을 끌어 옮기세요(휴대폰은 꾹 누른 뒤 끌기).</p>
   <div id="cItems"></div>
   <label for="cAddName">목록에 없는 순서 추가하기</label>
   <div class="acts" style="margin-top:4px;flex-wrap:nowrap"><input id="cAddName" placeholder="예: 축가 2팀, 플라워샤워"><button id="cAdd" style="flex:none">+ 추가</button></div>
@@ -362,6 +368,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="cTabSheet" aria-pressed="true">식순지</button>
     <button id="cTabScript" aria-pressed="false">대본</button>
     <button id="cImg" style="margin-left:auto">식순지 이미지 저장</button>
+    <button id="cDoc">식순지 워드 저장</button>
     <button id="cShare">공유하기</button>
   </div>
   <div id="cPreview" class="sheet"></div>
@@ -668,22 +675,37 @@ function undoBar(msg, L, before, redraw){
   $('ubUndo').onclick=()=>{ L.splice(0, L.length, ...before); redraw(); b.hidden=true; toast('되돌렸어요') };
   $('ubClose').onclick=()=>b.hidden=true;
 }
-// ⠿ 손잡이를 끌면 그 줄이 손을 따라오고, 원래 자리에는 연하게 남아 들어갈 곳을 보여 줌
+// 줄을 잡고 끌면 손을 따라오고, 원래 자리에는 연하게 남아 들어갈 곳을 보여 줌.
+// 마우스는 6px 이상 움직이면 끌기 시작(그냥 누르면 클릭). 휴대폰은 0.35초 길게 누른 뒤 끌기(바로 밀면 화면 스크롤)
+const NODRAG = 'input,textarea,select,button:not(.nm),details > :not(summary),.edit,a';
 function sortable(box, sel, getL, redraw){
+  let eat=false; // 끌고 난 직후의 클릭(이름 누르기)은 무시
+  box.addEventListener('click', e=>{ if(eat){ e.stopPropagation(); e.preventDefault(); eat=false } }, true);
   box.addEventListener('pointerdown', e=>{
-    const g=e.target.closest('.grip'); if(!g || !box.contains(g)) return; e.preventDefault();
-    const row=g.closest(sel), from=[...box.querySelectorAll(sel)].indexOf(row), r0=row.getBoundingClientRect();
-    const ghost=row.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width=r0.width+'px'; document.body.appendChild(ghost);
-    const dy=e.clientY-r0.top, put=ev=>{ ghost.style.left=r0.left+'px'; ghost.style.top=(ev.clientY-dy)+'px' }; put(e);
-    row.classList.add('dragging'); // 줄을 옮기면 손잡이가 문서에서 빠졌다 들어가므로 창 전체에서 움직임을 받음
-    const move=ev=>{ put(ev);
+    if(e.button>0 || e.target.closest(NODRAG+',.opt')) return;
+    const row=e.target.closest(sel); if(!row || row.parentNode!==box) return;
+    const x0=e.clientX, y0=e.clientY, touch=e.pointerType!=='mouse';
+    let on=false, ghost, from, r0, dy, timer;
+    const put=y=>{ ghost.style.left=r0.left+'px'; ghost.style.top=(y-dy)+'px' };
+    const start=y=>{ on=true; from=[...box.querySelectorAll(sel)].indexOf(row); r0=row.getBoundingClientRect(); dy=y0-r0.top;
+      ghost=row.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width=r0.width+'px'; document.body.appendChild(ghost);
+      row.classList.add('dragging'); put(y); navigator.vibrate?.(15) };
+    const move=ev=>{
+      if(!on){ if(Math.hypot(ev.clientX-x0, ev.clientY-y0) < 6) return; if(touch) return end(); start(ev.clientY) }
+      put(ev.clientY);
       if(ev.clientY<40) scrollBy(0,-12); else if(ev.clientY>innerHeight-40) scrollBy(0,12);
-      const over=document.elementFromPoint(r0.left+8, ev.clientY)?.closest(sel); if(!over || over===row || over.parentNode!==row.parentNode) return;
-      const r=over.getBoundingClientRect(); row.parentNode.insertBefore(row, ev.clientY < r.top+r.height/2 ? over : over.nextSibling) };
-    const up=()=>{ ['pointermove','pointerup','pointercancel'].forEach((t,k)=>removeEventListener(t, k?up:move)); ghost.remove(); row.classList.remove('dragging');
+      const over=document.elementFromPoint(r0.left+8, ev.clientY)?.closest(sel); if(!over || over===row || over.parentNode!==box) return;
+      const r=over.getBoundingClientRect(); box.insertBefore(row, ev.clientY < r.top+r.height/2 ? over : over.nextSibling) };
+    const noScroll=ev=>{ if(on) ev.preventDefault() };
+    const end=()=>{ clearTimeout(timer);
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+      removeEventListener('touchmove', noScroll); removeEventListener('contextmenu', noScroll);
+      if(!on) return; on=false; ghost.remove(); row.classList.remove('dragging'); eat=true; setTimeout(()=>eat=false, 0);
       const to=[...box.querySelectorAll(sel)].indexOf(row); if(to===from) return;
       const L=getL(), before=clone(L); L.splice(to, 0, ...L.splice(from, 1)); redraw(); undoBar(`"${L[to].name}" 순서를 옮겼어요`, L, before, redraw) };
-    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    if(touch) timer=setTimeout(()=>start(y0), 350);
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    addEventListener('touchmove', noScroll, {passive:false}); addEventListener('contextmenu', noScroll);
   });
 }
 const toast = m => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600) };
@@ -850,13 +872,12 @@ function drawItems(){
   $('items').innerHTML = cur.items.map((it,i)=>`
   <div class="item ${it.on?'':'off'}" data-i="${i}">
     <div class="top">
-      <span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span>
       <input type="checkbox" data-k="on" ${it.on?'checked':''} aria-label="포함">
       <input data-k="name" value="${esc(it.name)}" aria-label="순서 이름">
       <input data-k="who" value="${esc(it.who)}" placeholder="${esc(it.ask?'이름':'비고')}" aria-label="비고">
       <button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="del" aria-label="삭제">✕</button>
     </div>
-    ${it.mine?'<div class="mine" style="margin:2px 0 0 50px">💬 예비부부가 대본을 고쳤어요. 확인해 주세요</div>':''}
+    ${it.mine?'<div class="mine" style="margin:2px 0 0 28px">💬 예비부부가 대본을 고쳤어요. 확인해 주세요</div>':''}
     ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
     <details><summary>메모·대본 펼치기</summary>
       <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(it.desc||'')}</textarea>
@@ -970,7 +991,7 @@ $('bMail').onclick = async()=>{
   if(text.length > 1500){ try{ await navigator.clipboard.writeText(text) }catch{} text = '(내용이 길어서 복사해 두었습니다. 여기에 붙여넣기(Ctrl+V) 해 주세요.)'; toast('내용을 복사했어요. 메일 본문에 붙여넣기 하세요') }
   location.href = 'mailto:?subject='+encodeURIComponent(shareTitle())+'&body='+encodeURIComponent(text);
 };
-function tab(s){ $('bImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
+function tab(s){ $('bImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('bDoc').hidden=!s; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
 $('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
 function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
 $('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>printIt('p-script');
@@ -1000,27 +1021,28 @@ const csSave = () => {
   $('cPreview').innerHTML = sheetHtml(cs.info, items);
   $('cScript').innerHTML = scriptHtml(cs.info, items, false);
 };
-function cTab(s){ $('cImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
+function cTab(s){ $('cImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('cDoc').hidden=!s; $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
 $('cTabSheet').onclick=()=>cTab(true); $('cTabScript').onclick=()=>cTab(false);
 $('eJump').onclick=()=>$('out').scrollIntoView({behavior:'smooth'});
 $('cJump').onclick=()=>$('cSide').scrollIntoView({behavior:'smooth'});
 function drawCouple(){
   Object.entries(CF).forEach(([id,k])=>$(id).value=cs.info[k]??'');
-  const items=csItems(), open=new Set([...document.querySelectorAll('#cItems details[open]')].map(d=>+d.dataset.o));
+  const items=csItems();
   $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q">
-      <div class="line"><span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span><label><input type="checkbox" data-i="${i}" ${it.on?'checked':''}>${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</label>
+      <div class="line"><input type="checkbox" data-i="${i}" ${it.on?'checked':''} aria-label="${esc(it.name)} 넣기" style="width:20px;height:20px;flex:none"><button class="nm" data-ed="${i}" aria-expanded="${cOpen.has(it)}" title="눌러서 이름·멘트 고치기">${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</button>
         <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button><button data-del="${i}" aria-label="${esc(it.name)} 삭제">✕</button></div>
       ${it.on&&it.choice?`<div style="margin-left:34px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
       ${it.on&&it.ask?`<input data-w="${i}" value="${esc(it.who)}" placeholder="${esc(it.ask)}" aria-label="${esc(it.ask)}">`:''}
       ${it.on&&it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}
-      ${it.on?`<details data-o="${i}" ${open.has(i)?'open':''}><summary>✏️ 이름·멘트 고치기</summary>
+      ${cOpen.has(it)?`<div class="edit">
         <label for="cNm${i}">순서 이름</label><input id="cNm${i}" data-nm="${i}" value="${esc(it.name)}" maxlength="60">
         <label for="cSc${i}">대본 — 원하시는 멘트를 자유롭게 고치거나 더해 주세요. {신랑}·{신부}는 이름으로 바뀌어요</label>
         <textarea id="cSc${i}" data-sc="${i}" rows="6">${esc(it.script ?? pickLines(items[i].script||'', items[i]).trim())}</textarea>
-        ${it.script!=null?`<button data-rs="${i}">원래 대본으로</button>`:''}</details>`:''}</div>`).join('');
+        ${it.script!=null?`<button data-rs="${i}">원래 대본으로</button>`:''}</div>`:''}</div>`).join('');
   csSave();
 }
 const csRedraw = () => drawCouple();
+const cOpen = new Set(); // 이름을 눌러 고치기 칸을 연 순서들
 sortable($('cItems'), '.q', ()=>cs.items, csRedraw);
 $('couple').addEventListener('input', e=>{
   const t=e.target;
@@ -1037,6 +1059,8 @@ $('cItems').addEventListener('change', e=>{ if(e.target.dataset.nm) drawCouple()
 $('cItems').addEventListener('click', e=>{
   const t=e.target, L=cs.items, before=clone(L);
   if(t.dataset.del){ const [x]=L.splice(+t.dataset.del,1); drawCouple(); return undoBar(`"${x.name}" 순서를 지웠어요`, L, before, csRedraw) }
+  const ed=t.closest('[data-ed]');
+  if(ed){ const x=L[+ed.dataset.ed]; cOpen.has(x) ? cOpen.delete(x) : cOpen.add(x); drawCouple(); if(cOpen.has(x)) $('cNm'+ed.dataset.ed)?.focus(); return }
   if(t.dataset.rs){ const x=L[+t.dataset.rs]; delete x.script; drawCouple(); return undoBar(`"${x.name}" 대본을 원래대로 돌렸어요`, L, before, csRedraw) }
   const mv=+t.dataset.mv; if(!mv) return;
   const i=+t.dataset.n, j=i+mv; if(j<0 || j>=L.length) return;
@@ -1096,17 +1120,19 @@ async function imgFile(el, info){
     return new File([blob], fname('식순지', info, 'png'), {type:'image/png'}) } finally { el.style.width=w }
 }
 // 대본 → 워드 파일(.doc). 워드·한글에서 열어 고치고 인쇄할 수 있음
-function docFile(el, info){
-  const css = 'body{font-family:"맑은 고딕",sans-serif;font-size:11pt;line-height:1.5}h3{font-size:11pt;background:#e8f0ff;border-left:4pt solid #1f5fd1;padding:2pt 6pt;margin:12pt 0 4pt}p{margin:0}.para{margin:0 0 8pt}.dir{color:#8a8f98}.flow{color:#8a8f98}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1pt solid #000;padding:2pt 6pt;text-align:left}.info th{background:#e9eef7}mark{background:#fff35c;font-weight:bold}.chk{border:1pt solid #000;padding:6pt}';
+// kind: '대본' 또는 '식순지'. 식순지는 표 모양 그대로 워드로
+function docFile(el, info, kind='대본'){
+  const css = 'body{font-family:"맑은 고딕",sans-serif;font-size:11pt;line-height:1.5}h3{font-size:11pt;background:#e8f0ff;border-left:4pt solid #1f5fd1;padding:2pt 6pt;margin:12pt 0 4pt}p{margin:0}.para{margin:0 0 8pt}.dir{color:#8a8f98}.flow{color:#8a8f98}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1pt solid #000;padding:2pt 6pt;text-align:left}.info th{background:#e9eef7}mark{background:#fff35c;font-weight:bold}.chk{border:1pt solid #000;padding:6pt}' +
+    (kind==='식순지' ? 'table{border-collapse:collapse;width:100%}td,th{border:1pt solid #000;padding:3pt 6pt;vertical-align:middle}th{background:#d9d9d9}.c,.w{text-align:center}.c,.sub{font-weight:bold}.big{font-weight:900}' : '');
   const html = `<html><head><meta charset="utf-8"><style>${css}</style></head><body>${el.innerHTML}</body></html>`;
-  return new File(['\ufeff'+html], fname('대본', info, 'doc'), {type:'application/msword'});
+  return new File(['\ufeff'+html], fname(kind, info, 'doc'), {type:'application/msword'});
 }
 const saveFile = f => download(f.name, f, f.type);
 async function saveImg(el, info){
   toast('이미지 만드는 중…');
   try{ saveFile(await imgFile(el, info)); toast('식순지 이미지를 저장했어요') }catch{ toast('이미지 저장에 실패했어요. 인터넷 연결을 확인해 주세요') }
 }
-function saveDoc(el, info){ saveFile(docFile(el, info)); toast('대본을 워드 파일로 저장했어요') }
+function saveDoc(el, info, kind='대본'){ saveFile(docFile(el, info, kind)); toast(kind+'을(를) 워드 파일로 저장했어요') }
 // 공유하기: 식순지는 이미지, 대본은 워드 파일을 공유창(카톡·문자·메일 등)으로. 공유창이 없으면 파일 저장 + 글자 복사
 // 공유하기. 휴대폰은 "누른 직후"에만 공유창을 열 수 있어서, 이미지를 만드느라 늦어지면 공유 버튼이 있는 창을 한 번 더 띄움
 async function shareFile(sheet, el, info, text){
@@ -1137,6 +1163,8 @@ $('sbClose').onclick=()=>closeShareBox();
 const closeShareBox = () => { $('shareBox').hidden = true; URL.revokeObjectURL($('sbImg').src) };
 $('bImg').onclick=()=> $('sheetView').hidden ? saveDoc($('scriptView'), cur.info) : saveImg($('sheetView'), cur.info);
 $('cImg').onclick=()=> $('cPreview').hidden ? saveDoc($('cScript'), cs.info) : saveImg($('cPreview'), cs.info);
+$('bDoc').onclick=()=>saveDoc($('sheetView'), cur.info, '식순지');
+$('cDoc').onclick=()=>saveDoc($('cPreview'), cs.info, '식순지');
 $('cShare').onclick=()=>{ const s=!$('cPreview').hidden; shareFile(s, s?$('cPreview'):$('cScript'), cs.info, s?sheetText(cs.info, csItems()):scriptText(cs.info, csItems())) };
 // ---------- 엑셀(.xlsx) ----------
 function loadXlsx(){
