@@ -386,6 +386,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div id="cItems"></div>
   <label for="cAddName">목록에 없는 순서 추가하기</label>
   <div class="acts" style="margin-top:4px;flex-wrap:nowrap"><input id="cAddName" placeholder="예: 축가 2팀, 플라워샤워"><button id="cAdd" style="flex:none">+ 추가</button></div>
+  <div class="acts" style="margin-top:12px"><button id="cTemp" style="flex:1">💾 임시저장</button><button id="cReset" style="flex:1">↺ 처음부터 다시 쓰기</button></div>
+  <p class="hint" style="margin:4px 0 0">임시저장한 내용은 이 휴대폰(브라우저)에서 다시 열면 그대로 이어서 쓸 수 있어요.</p>
   <button class="main" id="cSend" style="width:100%;margin-top:12px">사회자에게 보내기</button>
   <div id="sendBox" hidden>
     <p><b>보내기 준비 완료!</b> 공유 창이 안 뜨면 아래 "링크 복사"를 누르고 카카오톡 사회자 대화방에 붙여넣어 주세요.</p>
@@ -1059,7 +1061,8 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
 
 // 예비부부 화면 (shortcut: 예비부부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
-let cs = store.get('wd-couple4', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))};
+const csFresh = () => ({info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))});
+let cs = store.get('wd-couple4', null) || csFresh();
 // 기본 식순에서 없앤 선택 칸(예: 행진 방식, 플라워샤워)은 예전에 저장된 작성 중 내용에서도 지움
 cs.items.forEach(x=>{ const d=DEFAULT.find(y=>y.name===x.name); if(d && !d.choice){ delete x.choice; delete x.sel } });
 const csItems = () => cs.items.map(x=>{ const b=newItem(x.name); return {...b, ...x, who: x.who || b.who || ''} });
@@ -1131,6 +1134,8 @@ $('cSend').onclick=async()=>{
   $('cUrl').value=url; $('sendBox').hidden=false;
   await shareOrCopy(url, `${cs.info.groom}♥${cs.info.bride} 예식 정보`);
 };
+$('cTemp').onclick=()=>{ csSave(); toast('임시저장했어요! 이 휴대폰에서 다시 열면 이어서 쓸 수 있어요') };
+$('cReset').onclick=()=>{ if(!confirm('적은 내용을 모두 지우고 처음부터 다시 쓸까요?\n(되돌릴 수 없어요)')) return; cs=csFresh(); cOpen.clear(); drawCouple(); scrollTo(0,0); toast('처음 상태로 돌렸어요') };
 $('cCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('cUrl').value); toast('복사했어요! 카톡에 붙여넣어 주세요') }catch{ $('cUrl').select(); toast('길게 눌러 복사해 주세요') } };
 
 // 사회자가 받은 링크를 열면 → 예식 목록에 자동 추가
