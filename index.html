@@ -77,6 +77,8 @@ button.main{background:var(--c);color:#fff}
 .item summary{cursor:pointer;color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:2px 16px}
 .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
+.opts .etc{flex-basis:100%;max-width:340px;margin-top:4px}
+.opts:not(:has(input[data-o="기타"]:checked)) .etc{display:none}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button[aria-pressed=true]{background:var(--c);color:#fff}
 
@@ -476,14 +478,15 @@ const DEFAULT = [
 이 순간을 더욱 빛내주시기 위해, 큰 박수와 환호로 신랑의 입장을 축복해주시기 바랍니다.
 오늘의 주인공 신랑 입장!`},
  {on:1,music:1,name:'신부입장',who:'신부',desc:'',memo:'★음원 시작 후 00초에 커튼 오픈! 드레스 정리 후 신부 입장!',
-  choice:{q:'신부 입장 방식 (해당하는 것 모두 체크)',opts:['단독','아버님과 함께','문 뒤','계단'],multi:1},sel:['아버님과 함께'],script:
+  choice:{q:'신부 입장 방식 (해당하는 것 모두 체크)',opts:['단독','아버님과 함께','커튼','문 뒤','기타'],multi:1},sel:['아버님과 함께'],script:
 `다음은 오늘 세상에서 가장 아름다운 주인공! 신부의 등장이 있겠습니다.
 제가 항상 드리는 말씀이 있는데요~ 모두 괜찮으시다면 신부가 등장할 때 신부의 아름다운 모습을 핸드폰으로 촬영해주시면 감사하겠습니다.
 
 (★음원 시작) 지금 이 순간, 오늘 이 자리에 가장 눈부신 장면이 펼쳐집니다.
 세상에서 가장 아름다운 주인공, 신부 등장!
-[문 뒤](★문(커튼) 오픈)
-[계단](★계단 위 신부 확인 — 천천히 내려올 때까지 기다리기)
+[커튼](★커튼 오픈)
+[문 뒤](★문 오픈)
+[기타](★{기타})
 
 (신부에게 주목되고, 천천히 인사한 후) 모두 뜨거운 박수 부탁드립니다.
 [아버님과 함께]언제나 늘 그랬듯 든든한 아버님의 손을 잡고 아름다운 신부가 입장하겠습니다.
@@ -770,11 +773,12 @@ function save(){
   const L=list(); L[cur.id]=cur; store.set('wd-list',L); store.set('wd-last',cur.id);
 }
 // 선택형 순서: 하나 고르기(드롭다운, 예: 화촉점화) / 여러 개 체크(예: 신부입장)
+const choiceOf = it => DEFAULT.find(d=>d.name===it.name)?.choice || it.choice; // 저장된 옛 선택지 대신 최신 선택지
 function choiceHtml(it, i){
-  const c=it.choice; if(!c) return '';
+  const c=choiceOf(it); if(!c) return '';
   const sel=it.sel||[];
   return c.multi
-    ? `<div class="opts">${c.opts.map(o=>`<label class="opt"><input type="checkbox" data-c="${i}" data-o="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`
+    ? `<div class="opts">${c.opts.map(o=>`<label class="opt"><input type="checkbox" data-c="${i}" data-o="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}${c.opts.includes('기타')?`<input class="etc" data-etc="${i}" value="${esc(it.etc||'')}" placeholder="기타 입장 방식을 적어 주세요">`:''}</div>`
     : `<select data-c="${i}" aria-label="${esc(c.q)}">${c.opts.map(o=>`<option ${sel.includes(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 }
 function setChoice(items, t){
@@ -782,8 +786,9 @@ function setChoice(items, t){
   if(t.tagName==='SELECT') it.sel=[t.value];
   else it.sel = t.checked ? [...new Set([...(it.sel||[]), t.dataset.o])] : (it.sel||[]).filter(x=>x!==t.dataset.o);
 }
-const label = it => it.sel?.length ? `${it.name}(${it.sel.join(', ')})` : it.name;
-const whoOf = it => it.who || (it.sel||[]).join(', ').replace(/ 입장/g,'');
+const selText = it => (it.sel||[]).map(o=>o==='기타'&&it.etc?it.etc:o);
+const label = it => it.sel?.length ? `${it.name}(${selText(it).join(', ')})` : it.name;
+const whoOf = it => it.who || selText(it).join(', ').replace(/ 입장/g,'');
 
 // ---------- 화면 전환 ----------
 function show(v){
@@ -925,6 +930,7 @@ function drawItems(){
 }
 $('items').addEventListener('input', e=>{
   if(e.target.dataset.c!==undefined){ setChoice(cur.items, e.target); return render() }
+  if(e.target.dataset.etc!==undefined){ cur.items[e.target.dataset.etc].etc=e.target.value.slice(0,100); return render() }
   const box=e.target.closest('.item'), k=e.target.dataset.k; if(!box||!k) return;
   const i=+box.dataset.i, it=cur.items[i];
   it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.value;
@@ -962,7 +968,7 @@ $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 �
 
 // "[옵션]문장" 줄은 그 옵션을 골랐을 때만 남김 ("[문 뒤|계단]"처럼 여러 개 가능)
 function pickLines(s, it){
-  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n');
+  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
 }
 const memoOf = it => it.memoC ? '★'+it.memoC : pickLines(it.memo, it).trim();
 const sub = (t, hl) => t ? t.split('\n').filter(Boolean).map(l=>`<div class="sub">${hl?`<mark>${esc(l)}</mark>`:esc(l)}</div>`).join('') : '';
@@ -1096,6 +1102,7 @@ $('couple').addEventListener('input', e=>{
   const t=e.target;
   if(CF[t.id]) cs.info[CF[t.id]]=t.value;
   else if(t.dataset.c!==undefined) setChoice(cs.items, t);
+  else if(t.dataset.etc!==undefined) cs.items[t.dataset.etc].etc=t.value.slice(0,100);
   else if(t.dataset.w) cs.items[t.dataset.w].who=t.value;
   else if(t.dataset.m) cs.items[t.dataset.m].memoC=t.value.trim().replace(/^★/,'');
   else if(t.dataset.wb) cs.items[t.dataset.wb].who=t.value;
@@ -1121,7 +1128,7 @@ $('cAdd').onclick=()=>{
 };
 $('cSend').onclick=async()=>{
   if(!cs.info.groom || !cs.info.bride || !cs.info.date) return toast('신랑·신부 이름과 날짜를 적어 주세요');
-  const url = base()+'#d='+enc({v:1, i:cs.info, t:cs.items.map(x=>[x.name,x.on,x.who,x.sel,x.memoC,x.script])});
+  const url = base()+'#d='+enc({v:1, i:cs.info, t:cs.items.map(x=>[x.name,x.on,x.who,x.sel,x.memoC,x.script,x.etc])});
   $('cUrl').value=url; $('sendBox').hidden=false;
   await shareOrCopy(url, `${cs.info.groom}♥${cs.info.bride} 예식 정보`);
 };
@@ -1136,9 +1143,10 @@ function importCouple(code){
   const L=list();
   const old = Object.values(L).find(c=>c.info.groom===info.groom && c.info.bride===info.bride && c.info.date===info.date);
   const pool = old ? old.items : tpl(), byName = n => pool.find(x=>x.name===n) || DEFAULT.find(x=>x.name===n);
-  const items = d.t.slice(0,60).map(([name,on,who,sel,memoC,script])=>{
+  const items = d.t.slice(0,60).map(([name,on,who,sel,memoC,script,etc])=>{
     const b=byName(s(name)), it={...(b?clone(b):newItem(s(name))), on:on?1:0, ...(s(who)?{who:s(who)}:{})};
-    if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>it.choice.opts.includes(o));
+    if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>choiceOf(it).opts.includes(o));
+    if(s(etc)) it.etc = s(etc).slice(0,100);
     if(s(memoC)) it.memo = '★'+s(memoC); // 예비부부가 적은 음원 타이밍이 기본 타이밍을 대신함
     if(typeof script==='string'){ it.script = script.slice(0,4000); it.mine = 1 } // 예비부부가 고친 대본(원하는 멘트) → 사회자 확인 표시
     return it;
