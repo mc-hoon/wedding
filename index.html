@@ -71,7 +71,7 @@ button.main{background:var(--c);color:#fff}
 #out{padding:12px}
 .item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:4px}
 .item.off{opacity:.45}
-.item .top{display:grid;grid-template-columns:24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
+.item .top{display:grid;grid-template-columns:22px 24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
 .item .top button{min-height:30px;padding:0}
 .item details{margin-top:2px;}
 .item summary{cursor:pointer;color:var(--mut)}
@@ -94,6 +94,14 @@ button.main{background:var(--c);color:#fff}
 #couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 #couple .q b{display:block;margin-bottom:2px}
 
+.grip{cursor:grab;touch-action:none;user-select:none;color:var(--mut);font-size:18px;line-height:1;text-align:center;padding:4px 2px}
+.dragging{opacity:.35;outline:2px dashed var(--c)}
+.ghost{position:fixed;pointer-events:none;z-index:20;opacity:.9;box-shadow:0 8px 24px #0004;margin:0}
+.mine{display:inline-block;font-size:12px;font-weight:600;color:#b35c00;background:#fff3e0;border-radius:6px;padding:0 6px;margin-left:6px}
+#couple .q details{margin:2px 0 4px}#couple .q summary{cursor:pointer;color:var(--c)}
+#couple .q textarea{min-height:120px}
+#undoBar{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;background:#14213a;color:#fff;padding:8px 10px 8px 14px;border-radius:10px;box-shadow:0 4px 16px #0004;white-space:nowrap}
+#undoBar[hidden]{display:none}#undoBar button{min-height:32px;padding:0 10px}
 #sendBox{background:var(--soft);border-radius:10px;padding:10px;margin-top:8px}
 
 /* 식순지 */
@@ -362,6 +370,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
  <button class="main" id="cJump">미리보기 ↓</button>
 </section>
 <div id="toast"></div>
+<div id="undoBar" role="status" hidden><span id="ubMsg"></span><button id="ubUndo">되돌리기</button><button id="ubClose">닫기</button></div>
 
 <script>
 {
@@ -565,14 +574,8 @@ const DEFAULT = [
 이 아름다운 순간에 여러분의 마음을 담아 따뜻한 박수로 함께해 주시기 바랍니다.
 신랑 신부 행진!
 마지막 순간까지 모두 뜨거운 박수 부탁드립니다.`},
- {on:1,name:'마무리',who:'사회자',desc:'연회장 안내 및 사진촬영 안내',memo:'',
-  choice:{q:'추가 진행',opts:['플라워샤워'],multi:1},sel:[],script:
-`[플라워샤워](버진로드 끝까지 도착하면)
-[플라워샤워]네, 아직 예식이 끝나지 않았습니다. 잠시 뒤 신랑 신부의 플라워샤워 포토타임이 진행될 예정입니다. 잠시만 자리에 앉아서 기다려 주시면 감사하겠습니다.
-[플라워샤워]플라워샤워 포토타임을 마치는 대로 연회장 위치와 안내 사항을 전해 드리겠습니다.
-[플라워샤워](위에서 꽃이 내려올 때) 모두 뜨거운 박수 부탁드립니다. 감사합니다.
-[플라워샤워]
-이것으로 신랑 {신랑}군과 신부 {신부}양의 행복한 예식을 모두 마치겠습니다.
+ {on:1,name:'마무리',who:'사회자',desc:'연회장 안내 및 사진촬영 안내',memo:'',script:
+`이것으로 신랑 {신랑}군과 신부 {신부}양의 행복한 예식을 모두 마치겠습니다.
 잠시 후 사진 촬영이 있겠습니다. 가족·친지분들께서는 잠시 자리에 남아 주시기 바랍니다.
 연회장은 {연회장}에 준비되어 있습니다. 식권을 소지하시어 {연회장} 연회장으로 이동해주시면 되겠습니다.
 
@@ -659,6 +662,30 @@ const store = {
 };
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 바꾼 뒤 5초 동안 "되돌리기·닫기". L은 바뀐 목록, before는 바뀌기 전 복사본
+function undoBar(msg, L, before, redraw){
+  const b=$('undoBar'); $('ubMsg').textContent=msg; b.hidden=false; clearTimeout(b._h); b._h=setTimeout(()=>b.hidden=true, 5000);
+  $('ubUndo').onclick=()=>{ L.splice(0, L.length, ...before); redraw(); b.hidden=true; toast('되돌렸어요') };
+  $('ubClose').onclick=()=>b.hidden=true;
+}
+// ⠿ 손잡이를 끌면 그 줄이 손을 따라오고, 원래 자리에는 연하게 남아 들어갈 곳을 보여 줌
+function sortable(box, sel, getL, redraw){
+  box.addEventListener('pointerdown', e=>{
+    const g=e.target.closest('.grip'); if(!g || !box.contains(g)) return; e.preventDefault();
+    const row=g.closest(sel), from=[...box.querySelectorAll(sel)].indexOf(row), r0=row.getBoundingClientRect();
+    const ghost=row.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width=r0.width+'px'; document.body.appendChild(ghost);
+    const dy=e.clientY-r0.top, put=ev=>{ ghost.style.left=r0.left+'px'; ghost.style.top=(ev.clientY-dy)+'px' }; put(e);
+    row.classList.add('dragging'); // 줄을 옮기면 손잡이가 문서에서 빠졌다 들어가므로 창 전체에서 움직임을 받음
+    const move=ev=>{ put(ev);
+      if(ev.clientY<40) scrollBy(0,-12); else if(ev.clientY>innerHeight-40) scrollBy(0,12);
+      const over=document.elementFromPoint(r0.left+8, ev.clientY)?.closest(sel); if(!over || over===row || over.parentNode!==row.parentNode) return;
+      const r=over.getBoundingClientRect(); row.parentNode.insertBefore(row, ev.clientY < r.top+r.height/2 ? over : over.nextSibling) };
+    const up=()=>{ ['pointermove','pointerup','pointercancel'].forEach((t,k)=>removeEventListener(t, k?up:move)); ghost.remove(); row.classList.remove('dragging');
+      const to=[...box.querySelectorAll(sel)].indexOf(row); if(to===from) return;
+      const L=getL(), before=clone(L); L.splice(to, 0, ...L.splice(from, 1)); redraw(); undoBar(`"${L[to].name}" 순서를 옮겼어요`, L, before, redraw) };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+}
 const toast = m => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600) };
 const tpl = () => clone(store.get('wd-tpl', DEFAULT));
 const pad = n => String(n).padStart(2,'0');
@@ -823,11 +850,13 @@ function drawItems(){
   $('items').innerHTML = cur.items.map((it,i)=>`
   <div class="item ${it.on?'':'off'}" data-i="${i}">
     <div class="top">
+      <span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span>
       <input type="checkbox" data-k="on" ${it.on?'checked':''} aria-label="포함">
       <input data-k="name" value="${esc(it.name)}" aria-label="순서 이름">
       <input data-k="who" value="${esc(it.who)}" placeholder="${esc(it.ask?'이름':'비고')}" aria-label="비고">
       <button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="del" aria-label="삭제">✕</button>
     </div>
+    ${it.mine?'<div class="mine" style="margin:2px 0 0 50px">💬 예비부부가 대본을 고쳤어요. 확인해 주세요</div>':''}
     ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
     <details><summary>메모·대본 펼치기</summary>
       <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(it.desc||'')}</textarea>
@@ -852,14 +881,17 @@ $('items').addEventListener('change', e=>{
 });
 $('items').addEventListener('click', e=>{
   const a=e.target.dataset.a; if(!a) return;
-  const i=+e.target.closest('.item').dataset.i, L=cur.items;
+  const i=+e.target.closest('.item').dataset.i, L=cur.items, before=clone(L), name=L[i].name;
   if(a==='up' && i>0) [L[i-1],L[i]]=[L[i],L[i-1]];
   if(a==='down' && i<L.length-1) [L[i+1],L[i]]=[L[i],L[i+1]];
-  if(a==='del' && confirm(`"${L[i].name}" 순서를 지울까요?`)) L.splice(i,1);
-  drawItems(); render();
+  if(a==='del') L.splice(i,1);
+  const redraw=()=>{ drawItems(); render() }; redraw();
+  if(JSON.stringify(L)!==JSON.stringify(before)) undoBar(a==='del' ? `"${name}" 순서를 지웠어요` : `"${name}" 순서를 옮겼어요`, L, before, redraw);
 });
+sortable($('items'), '.item', ()=>cur.items, ()=>{ drawItems(); render() });
 $('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; if(e.target.id==='mc') store.set('wd-mc', e.target.value); render() } });
-$('bAdd').onclick = ()=>{ cur.items.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); drawItems(); render(); toast('새 순서 이름을 바꾸면 대본이 자동으로 채워져요') };
+$('bAdd').onclick = ()=>{ const before=clone(cur.items); cur.items.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); const redraw=()=>{ drawItems(); render() }; redraw();
+  undoBar('새 순서를 추가했어요. 이름을 바꾸면 대본이 자동으로 채워져요', cur.items, before, redraw) };
 $('bTpl').onclick = ()=>{ store.set('wd-tpl', cur.items.map(x=>({...x, who: x.ask?'':x.who}))); toast('기본 틀로 저장했어요. 새 예식부터 적용됩니다') };
 $('bReset').onclick = ()=>{ if(confirm('기본 틀을 처음 상태로 되돌릴까요? (저장된 예식은 그대로)')){ try{localStorage.removeItem('wd-tpl')}catch{} toast('기본 틀 초기화 완료') } };
 $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
@@ -909,7 +941,7 @@ function scriptHtml(i, items, check){
   return `<table class="info">${row('신랑 ♥ 신부', `${i.groom||''} ♥ ${i.bride||''}`)}${row('일시', dateText(i))}${row('장소', i.place)}${row('연회장', i.hall)}${row('사회자', i.mc)}${row('요청사항', i.req)}</table>` +
    (check ? `<h3>확인 사항</h3>
    <div class="chk">${lines(CHECK.replace('{도착}', arr).replace('{분}', i.arrive||40))}</div>` : '') +
-   items.filter(x=>x.on).map(it=>{ const no = it.star ? '★' : n++, flow = pickLines(it.desc||'', it).trim(); return `<h3><span class="no">${no}</span> ${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}</h3>
+   items.filter(x=>x.on).map(it=>{ const no = it.star ? '★' : n++, flow = pickLines(it.desc||'', it).trim(); return `<h3><span class="no">${no}</span> ${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}${check&&it.mine?'<span class="mine">💬 예비부부 수정</span>':''}</h3>
      ${flow?`<p class="flow">진행: ${esc(flow)}</p>`:''}${memoOf(it)?`<p><mark>${esc(memoOf(it))}</mark></p>`:''}${lines(fill(it.script||'', it, i))}` }).join('') + `<h3>끝!</h3>`;
 }
 function render(){
@@ -959,6 +991,8 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
 // 예비부부 화면 (shortcut: 예비부부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
 let cs = store.get('wd-couple4', null) || {info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))};
+// 기본 식순에서 없앤 선택 칸(예: 행진 방식, 플라워샤워)은 예전에 저장된 작성 중 내용에서도 지움
+cs.items.forEach(x=>{ const d=DEFAULT.find(y=>y.name===x.name); if(d && !d.choice){ delete x.choice; delete x.sel } });
 const csItems = () => cs.items.map(x=>{ const b=newItem(x.name); return {...b, ...x, who: x.who || b.who || ''} });
 const csSave = () => {
   store.set('wd-couple4', cs);
@@ -972,36 +1006,51 @@ $('eJump').onclick=()=>$('out').scrollIntoView({behavior:'smooth'});
 $('cJump').onclick=()=>$('cSide').scrollIntoView({behavior:'smooth'});
 function drawCouple(){
   Object.entries(CF).forEach(([id,k])=>$(id).value=cs.info[k]??'');
+  const items=csItems(), open=new Set([...document.querySelectorAll('#cItems details[open]')].map(d=>+d.dataset.o));
   $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q">
-      <div class="line"><label><input type="checkbox" data-i="${i}" ${it.on?'checked':''}>${esc(it.name)}</label>
-        <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button></div>
+      <div class="line"><span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span><label><input type="checkbox" data-i="${i}" ${it.on?'checked':''}>${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</label>
+        <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button><button data-del="${i}" aria-label="${esc(it.name)} 삭제">✕</button></div>
       ${it.on&&it.choice?`<div style="margin-left:34px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
       ${it.on&&it.ask?`<input data-w="${i}" value="${esc(it.who)}" placeholder="${esc(it.ask)}" aria-label="${esc(it.ask)}">`:''}
-      ${it.on&&it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`).join('');
+      ${it.on&&it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}
+      ${it.on?`<details data-o="${i}" ${open.has(i)?'open':''}><summary>✏️ 이름·멘트 고치기</summary>
+        <label for="cNm${i}">순서 이름</label><input id="cNm${i}" data-nm="${i}" value="${esc(it.name)}" maxlength="60">
+        <label for="cSc${i}">대본 — 원하시는 멘트를 자유롭게 고치거나 더해 주세요. {신랑}·{신부}는 이름으로 바뀌어요</label>
+        <textarea id="cSc${i}" data-sc="${i}" rows="6">${esc(it.script ?? pickLines(items[i].script||'', items[i]).trim())}</textarea>
+        ${it.script!=null?`<button data-rs="${i}">원래 대본으로</button>`:''}</details>`:''}</div>`).join('');
   csSave();
 }
+const csRedraw = () => drawCouple();
+sortable($('cItems'), '.q', ()=>cs.items, csRedraw);
 $('couple').addEventListener('input', e=>{
   const t=e.target;
   if(CF[t.id]) cs.info[CF[t.id]]=t.value;
   else if(t.dataset.c!==undefined) setChoice(cs.items, t);
   else if(t.dataset.w) cs.items[t.dataset.w].who=t.value;
   else if(t.dataset.m) cs.items[t.dataset.m].memoC=t.value.trim().replace(/^★/,'');
+  else if(t.dataset.sc) cs.items[t.dataset.sc].script=t.value;
+  else if(t.dataset.nm){ if(t.value.trim()) cs.items[t.dataset.nm].name=t.value.trim() }
   else if(t.dataset.i){ cs.items[+t.dataset.i].on=t.checked?1:0; return drawCouple() }
   csSave();
 });
+$('cItems').addEventListener('change', e=>{ if(e.target.dataset.nm) drawCouple() });
 $('cItems').addEventListener('click', e=>{
-  const mv=+e.target.dataset.mv; if(!mv) return;
-  const i=+e.target.dataset.n, j=i+mv, L=cs.items; if(j<0 || j>=L.length) return;
-  [L[i],L[j]]=[L[j],L[i]]; drawCouple();
+  const t=e.target, L=cs.items, before=clone(L);
+  if(t.dataset.del){ const [x]=L.splice(+t.dataset.del,1); drawCouple(); return undoBar(`"${x.name}" 순서를 지웠어요`, L, before, csRedraw) }
+  if(t.dataset.rs){ const x=L[+t.dataset.rs]; delete x.script; drawCouple(); return undoBar(`"${x.name}" 대본을 원래대로 돌렸어요`, L, before, csRedraw) }
+  const mv=+t.dataset.mv; if(!mv) return;
+  const i=+t.dataset.n, j=i+mv; if(j<0 || j>=L.length) return;
+  [L[i],L[j]]=[L[j],L[i]]; drawCouple(); undoBar(`"${L[j].name}" 순서를 옮겼어요`, L, before, csRedraw);
   document.querySelector(`#cItems [data-mv="${mv}"][data-n="${j}"]`)?.focus();
 });
 $('cAdd').onclick=()=>{
   const n=$('cAddName').value.trim(); if(!n) return toast('추가할 순서 이름을 적어 주세요');
-  { const it=newItem(n.slice(0,60)); cs.items.push({name:it.name, on:1, who:'', ask:it.ask}) } $('cAddName').value=''; drawCouple(); toast('추가했어요: '+n);
+  const before=clone(cs.items); { const it=newItem(n.slice(0,60)); cs.items.push({name:it.name, on:1, who:'', ask:it.ask}) } $('cAddName').value=''; drawCouple();
+  undoBar('추가했어요: '+n, cs.items, before, csRedraw);
 };
 $('cSend').onclick=async()=>{
   if(!cs.info.groom || !cs.info.bride || !cs.info.date) return toast('신랑·신부 이름과 날짜를 적어 주세요');
-  const url = base()+'#d='+enc({v:1, i:cs.info, t:cs.items.map(x=>[x.name,x.on,x.who,x.sel,x.memoC])});
+  const url = base()+'#d='+enc({v:1, i:cs.info, t:cs.items.map(x=>[x.name,x.on,x.who,x.sel,x.memoC,x.script])});
   $('cUrl').value=url; $('sendBox').hidden=false;
   await shareOrCopy(url, `${cs.info.groom}♥${cs.info.bride} 예식 정보`);
 };
@@ -1016,10 +1065,11 @@ function importCouple(code){
   const L=list();
   const old = Object.values(L).find(c=>c.info.groom===info.groom && c.info.bride===info.bride && c.info.date===info.date);
   const pool = old ? old.items : tpl(), byName = n => pool.find(x=>x.name===n) || DEFAULT.find(x=>x.name===n);
-  const items = d.t.slice(0,60).map(([name,on,who,sel,memoC])=>{
+  const items = d.t.slice(0,60).map(([name,on,who,sel,memoC,script])=>{
     const b=byName(s(name)), it={...(b?clone(b):newItem(s(name))), on:on?1:0, ...(s(who)?{who:s(who)}:{})};
     if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>it.choice.opts.includes(o));
     if(s(memoC)) it.memo = '★'+s(memoC); // 예비부부가 적은 음원 타이밍이 기본 타이밍을 대신함
+    if(typeof script==='string'){ it.script = script.slice(0,4000); it.mine = 1 } // 예비부부가 고친 대본(원하는 멘트) → 사회자 확인 표시
     return it;
   });
   // 예비부부 목록에 없는 내 틀 순서는 꺼진 채로 뒤에 붙임
@@ -1027,7 +1077,8 @@ function importCouple(code){
   cur = old ? {...old, info:{...old.info, ...info}, items} : {...fresh(), info:{...fresh().info, ...info}, items};
   cur.status = {...cur.status, info:1};
   save(); history.replaceState(null,'',base()+'#edit');
-  toast(old ? '예비부부가 다시 보낸 내용으로 업데이트했어요' : '새 예식을 받았어요: '+title(cur));
+  const mine = items.filter(x=>x.mine&&x.on).map(x=>x.name);
+  toast((old ? '예비부부가 다시 보낸 내용으로 업데이트했어요' : '새 예식을 받았어요: '+title(cur)) + (mine.length ? ` · 멘트 수정: ${mine.join(', ')}` : ''));
   show('edit');
 }
 
