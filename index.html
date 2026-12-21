@@ -127,7 +127,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 .logo .word i{font-style:normal;color:#ffd84d}
 .tag{margin:14px 0 4px;font-size:19px;font-weight:700}
 .gsub{margin:0 0 22px;opacity:.85}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:14px;justify-content:center;width:100%}
+.doors{display:grid;grid-template-columns:minmax(0,340px);gap:14px;justify-content:center;width:100%}
 .door{background:#fff;color:var(--ink);border-radius:16px;padding:18px;text-align:left;box-shadow:0 10px 30px #0003}
 .door h2{margin:0 0 2px;font-size:17px}
 .door p{margin:0 0 10px;color:var(--mut)}
@@ -137,7 +137,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 .door .err{color:#d9480f;min-height:20px;margin:6px 0 0;font-size:14px}
 .gate-foot{margin-top:22px;opacity:.75;font-size:13px}
 .hmark{display:inline-flex;align-items:center;gap:6px}
-@media (max-width:640px){.doors{grid-template-columns:1fr}.logo .word{font-size:34px}}
+@media (max-width:640px){.logo .word{font-size:34px}}
 
 #shareBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #shareBox[hidden]{display:none}
@@ -733,10 +733,13 @@ $('gCouple').onsubmit=async e=>{ e.preventDefault();
 $('sCode').value = coupleCode();
 $('bCode').onclick=()=>{ const v=$('sCode').value.trim(); if(!/^\S{2,12}$/.test(v)) return toast('참여코드는 2~12자로 적어 주세요');
   store.set('wd-code', v); toast(`참여코드를 ${v}(으)로 바꿨어요. "예비부부 링크 복사"로 새 링크를 보내 주세요`) };
-$('nOut').onclick=()=>{ try{ localStorage.removeItem('wd-admin') }catch{} pendingHash=''; location.hash=''; show('gate') };
+$('nOut').onclick=()=>{ try{ localStorage.removeItem('wd-admin') }catch{} pendingHash=''; if(location.hash==='#admin') route(); else location.hash='admin' };
 function route(){
   const h=location.hash;
-  if(h==='#couple' ? !isGuest() : !isAdmin()){ if(h && h!=='#couple') pendingHash=h; return show('gate') }
+  // 사회자 로그인은 관리자 주소(#admin 등)로 들어올 때만 보임. 첫 화면·예비부부 주소엔 참여코드만
+  const adm = !!h && h!=='#couple'; $('gAdmin').hidden=!adm; $('gCouple').hidden=adm;
+  if(adm ? !isAdmin() : !isGuest()){ if(adm) pendingHash=h; return show('gate') }
+  if(!h && !isAdmin()) return location.replace('#couple');
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
   if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
