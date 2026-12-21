@@ -1079,13 +1079,12 @@ function drawCouple(){
   $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q${it.on?'':' off'}">
       <div class="line"><input type="checkbox" data-i="${i}" ${it.on?'checked':''} aria-label="${esc(it.name)} 넣기" style="width:20px;height:20px;flex:none"><button class="nm" data-ed="${i}" aria-expanded="${cOpen.has(it)}" title="눌러서 이름·비고 수정">${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</button>
         <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button><button data-del="${i}" aria-label="${esc(it.name)} 삭제">✕</button></div>
-      ${it.on&&(it.choice||it.ask||it.music)?`<div class="sub2">
+      ${it.on&&(it.choice||it.music)?`<div class="sub2">
         ${it.choice?`<span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}`:''}
-        ${it.ask?`<input data-w="${i}" value="${esc(it.who)}" placeholder="${esc(it.ask)}" aria-label="${esc(it.ask)}">`:''}
-        ${it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장) · 모르면 비워 두세요" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`:''}
+        ${it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장)" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`:''}
       ${cOpen.has(it)?`<div class="edit sub2">
         <label for="cNm${i}">순서 이름</label><input id="cNm${i}" data-nm="${i}" value="${esc(it.name)}" maxlength="60">
-        ${it.ask?'':`<label for="cWb${i}">비고 (식순지 오른쪽 칸)</label><input id="cWb${i}" data-wb="${i}" value="${esc(items[i].who||'')}" maxlength="40" placeholder="예: 신랑/신부">`}</div>`:''}</div>`).join('');
+        ${`<label for="cWb${i}">비고 (식순지 오른쪽 칸)</label><input id="cWb${i}" data-wb="${i}" value="${esc(items[i].who||'')}" maxlength="40" placeholder="예: 신랑/신부">`}</div>`:''}</div>`).join('');
   csSave();
 }
 const csRedraw = () => drawCouple();
