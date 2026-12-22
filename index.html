@@ -41,7 +41,7 @@ button.main{background:var(--c);color:#fff}
 .card.ok{border-left-color:#2b8a3e}.card.go{border-left-color:var(--c)}.card.past{opacity:.55}
 .card .t{font-weight:900;color:var(--deep);text-align:center;line-height:1.2}
 .card .t small{display:block;font-weight:700;color:var(--mut)}
-.card .who{font-weight:900}
+.card .who{font-weight:900;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .card .side{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .badge{border-radius:20px;padding:1px 10px;white-space:nowrap;background:#eef1f6;color:var(--mut)}
 .badge.ok{background:#e6f4ea;color:#2b8a3e;font-weight:700}.badge.go{background:var(--soft);color:var(--deep);font-weight:700}
@@ -892,9 +892,9 @@ function drawBoard(){
 }
 $('cal').addEventListener('click', e=>{ const id=e.target.closest('[data-open]')?.dataset.open; if(!id) return; cur=list()[id]; store.set('wd-last',id); location.hash='edit' });
 $('list').addEventListener('click', e=>{
-  const b=e.target.closest('button'), id=e.target.closest('.card')?.dataset.id; if(!b||!id) return;
+  const b=e.target.closest('button,.who'), id=e.target.closest('.card')?.dataset.id; if(!b||!id) return;
   const L=list(), c=L[id];
-  if(b.dataset.a==='open'){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
+  if(b.dataset.a==='open' || b.classList.contains('who')){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
   c.status={...c.status, [b.dataset.s]: c.status?.[b.dataset.s]?0:1}; store.set('wd-list',L);
   if(cur.id===id) cur=c; drawBoard();
 });
