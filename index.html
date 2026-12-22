@@ -694,7 +694,7 @@ function newItem(name){
   const e=extraFor(name);
   return {name, on:1, who:e.who||'', ask:e.ask, desc:'', memo:'', script:e.script};
 }
-const STATUS = [['info','정보 받음'],['music','음원 받음'],['sheet','식순지 전달'],['script','대본 완성'],['final','최종 확인 통화'],['cal','캘린더 등록']];
+const STATUS = [['info','정보'],['music','음원'],['sheet','식순/대본'],['final','전달완료']];
 const CHECK = `{도착} 도착하기 (예식 {분}분 전)
 도착해서, 신랑·신부 인사드리기
  - 신랑: 식순 보여드리면서 잘 진행하겠다고 말씀드리기
@@ -905,8 +905,8 @@ $('bDemo').onclick=()=>{
   const L=list(), sats=[], now=new Date(), t=new Date(now.getFullYear(), now.getMonth()+1, 0); // 다음 달 토요일들(한 화면에 모두 보이게)
   while(sats.length<3){ t.setDate(t.getDate()+1); if(t.getDay()===6) sats.push(`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`) }
   const S=(...k)=>Object.fromEntries(k.map(x=>[x,1]));
-  [ ['김민준','이서연','11:00','더채플 앳 청담',S('info','music','sheet','script','final','cal')],
-    ['박도윤','최하은','13:30','아펠가모 광화문',S('info','music','sheet','script')],
+  [ ['김민준','이서연','11:00','더채플 앳 청담',S('info','music','sheet','final')],
+    ['박도윤','최하은','13:30','아펠가모 광화문',S('info','music','sheet')],
     ['정우진','한지민','12:00','더라움 웨딩홀',S('info','music')],
     ['이준호','강예린','15:00','루벨 강남',S('info')],
     ['오성민','윤소희','17:30','그랜드 힐튼 서울',{}] ].forEach(([g,b,t,pl,st],k)=>{
