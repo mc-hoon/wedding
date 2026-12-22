@@ -169,11 +169,13 @@ mark{background:var(--hl);color:#000;font-weight:700}
 @media (max-width:640px){.logo .word{font-size:34px}}
 
 .se{float:right;min-height:26px;padding:0 8px;font-size:13px;font-weight:600;margin-top:-2px}
-#seBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#seBox,#ibBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #seBox[hidden]{display:none}
-#seBox .panel{background:#fff;border-radius:12px;padding:14px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
+#seBox .panel,#ibBox .panel{background:#fff;border-radius:12px;padding:14px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
 #seBox h3{margin:0 0 4px}#seBox textarea{width:100%;min-height:45vh}
-#seBox .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
+#ibBox[hidden]{display:none}
+#ibList .card{grid-template-columns:1fr auto}
+#seBox .acts,#ibBox .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
 #shareBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #shareBox[hidden]{display:none}
 .sbIn{background:#fff;border-radius:14px;padding:14px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}
@@ -419,6 +421,14 @@ mark{background:var(--hl);color:#000;font-weight:700}
  </aside>
  <button class="main" id="cJump">미리보기 ↓</button>
 </section>
+<div id="ibBox" hidden role="dialog" aria-modal="true" aria-labelledby="ibTitle">
+  <div class="panel">
+    <h3 id="ibTitle"></h3>
+    <p class="hint">달력과 목록에 넣고 '정보'를 체크해 두었어요. 이름을 누르면 식순·대본을 확인·수정할 수 있어요.</p>
+    <div id="ibList"></div>
+    <div class="acts"><button class="main" id="ibClose">확인</button></div>
+  </div>
+</div>
 <div id="toast"></div>
 <div id="undoBar" role="status" hidden><span id="ubMsg"></span><button id="ubUndo">되돌리기</button><button id="ubClose">닫기</button></div>
 
@@ -1196,12 +1206,12 @@ async function pullInbox(){
   if(r.error==='password'){ localStorage.removeItem('wd-skey'); ibDraw(); return toast('받은 예식함 비밀번호가 달라요. 다시 연결해 주세요') }
   if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요');
   // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
-  const got=new Set(store.get('wd-got',[])), L=list(), names=[];
+  const got=new Set(store.get('wd-got',[])), L=list(), names=[], news=[];
   r.items.slice().reverse().forEach(x=>{ if(got.has(x.k)) return; got.add(x.k);
-    try{ if(!x.d?.i || !Array.isArray(x.d.t)) return; const [c]=mergeCouple(x.d); L[c.id]=c; store.set('wd-list',L); if(cur.id===c.id) cur=c; names.push(title(c)) }catch{} });
+    try{ if(!x.d?.i || !Array.isArray(x.d.t)) return; const [c]=mergeCouple(x.d); L[c.id]=c; store.set('wd-list',L); if(cur.id===c.id) cur=c; names.push(title(c)); news.push(c) }catch{} });
   store.set('wd-got',[...got]);
   ibDraw(`받은 예식함 · ${hm(new Date())} 확인 · ${names.length?'새로 받음: '+names.join(', '):'새로 온 예식 없음'}`);
-  if(names.length){ toast(`새 예식 ${names.length}건을 받았어요!`); drawBoard() }
+  if(news.length){ drawBoard(); ibPop(news) }
 }
 $('ibOn').onclick=async()=>{
   const pw=$('ibPw').value; if(pw.length<6) return toast('비밀번호는 6자리 이상으로 정해 주세요');
@@ -1210,6 +1220,16 @@ $('ibOn').onclick=async()=>{
 };
 $('ibPw').onkeydown=e=>{ if(e.key==='Enter') $('ibOn').click() };
 $('ibNow').onclick=pullInbox;
+// 새로 받은 예식 팝업
+function ibPop(news){
+  $('ibTitle').textContent=`📥 새 예식 ${news.length}건이 도착했어요!`;
+  $('ibList').innerHTML=news.map(c=>`<div class="card" data-id="${esc(c.id)}"><div><button class="who nm" style="all:unset;cursor:pointer;font-weight:900;text-decoration:underline">${esc(title(c))}</button><br><span class="hint">${esc(dateText(c.info)||'날짜 미정')} · ${esc(c.info.place||'장소 미정')}</span></div><div class="side"><button data-a="open">열기</button></div></div>`).join('');
+  $('ibBox').hidden=false; $('ibClose').focus();
+}
+$('ibClose').onclick=()=>$('ibBox').hidden=true;
+$('ibBox').addEventListener('keydown', e=>{ if(e.key==='Escape') $('ibBox').hidden=true });
+$('ibList').onclick=e=>{ const id=e.target.closest('button')&&e.target.closest('.card')?.dataset.id; if(!id) return;
+  $('ibBox').hidden=true; cur=list()[id]; store.set('wd-last',id); location.hash='edit' };
 setInterval(()=>{ if(!$('board').hidden && !document.hidden) pullInbox() }, 60000); // 현황판을 켜 두면 1분마다 새 예식 확인
 $('ibOut').onclick=()=>{ localStorage.removeItem('wd-skey'); ibDraw() };
 
