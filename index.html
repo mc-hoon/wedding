@@ -37,20 +37,22 @@ button.main{background:var(--c);color:#fff}
 .card.ok{border-left-color:#2b8a3e}.card.go{border-left-color:var(--c)}
 .card .who{font-weight:900;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .card .side{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.tb{border-collapse:collapse;width:100%;background:#fff}
+.tb{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}
+.tb .m0{background:#eaf2ff}.tb .m1{background:#f7faff}
+.tb td.l>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb th{background:#f4f7fc;color:var(--deep);padding:8px 6px;white-space:nowrap}
 .tb td{border-top:1px solid var(--line);padding:9px 6px;text-align:center}
 .tb .l{text-align:left}.tb .nw{white-space:nowrap}.tb .sat{color:var(--c)}.tb .sun{color:#d9480f}
-.tb .dd{display:inline-block;text-align:center;min-width:58px;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--deep);font-weight:700}
+.tb .dd{display:inline-block;text-align:center;min-width:58px;padding:2px 8px;border-radius:8px;background:#d5e4ff;color:var(--deep);font-weight:700}
 .tb .dd.hot{background:#d9480f;color:#fff}
-.tb .who{all:unset;cursor:pointer;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.tb .who{all:unset;box-sizing:border-box;max-width:100%;cursor:pointer;font-weight:900;text-decoration:underline;text-underline-offset:3px}
 .tb .who:focus-visible{outline:2px solid var(--c)}
 .tb .ck{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:2px dashed #b4c2d8;background:#fff;color:#fff;font-weight:900}
 .tb .ck[aria-pressed=true]{background:var(--c);border:2px solid var(--c)}
 .tb .ck::before{content:"✓"}.tb .ck i{display:none}
-@media (min-width:641px){.tb th:nth-child(n+4){width:92px}}
+@media (min-width:761px){.tb{table-layout:fixed}.tb tr:not(.hd){height:66px}.tb th{width:84px}.tb th:nth-child(2){width:190px}.tb th:nth-child(3){width:auto}}
 .old .tb{opacity:.6}
-@media (max-width:640px){.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}
+@media (max-width:760px){.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}
   .tb,.tb tbody{display:block}.tb .hd{display:none}
   .tb tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
   .tb td{border:0;padding:0}.tb td:nth-child(1){text-align:left}.tb td:nth-child(2){grid-column:2/5;text-align:left}.tb td:nth-child(3){grid-column:1/5}
@@ -843,16 +845,17 @@ function drawBoard(){
   const all=Object.values(list()).sort(byDate), old=all.filter(c=>c.info.date && c.info.date<todayStr()).reverse(), rows=all.filter(c=>!old.includes(c));
   const full=c=>STATUS.every(([k])=>c.status?.[k]), miss=rows.filter(c=>!c.status?.music).length;
   $('stats').innerHTML = `앞으로 <b>${rows.length}건</b> · 준비 완료 <b>${rows.filter(full).length}</b>${miss?` · <span class="warn">음원 미수신 <b>${miss}</b></span>`:''}`;
-  const today=new Date(todayStr()), year=todayStr().slice(0,4);
-  const row = c => {
+  const today=new Date(todayStr());
+  const row = (c,shade) => {
     const ds=c.info.date, d=ds&&new Date(ds), n=ds?Math.round((d-today)/864e5):null, w=ds?d.getUTCDay():1;
     const [y,m,day]=(ds||'').split('-');
-    return `<tr data-id="${esc(c.id)}"><td><span class="dd ${n!==null&&n>=0&&n<=7?'hot':''}">${n===null?'미정':n===0?'D-DAY':n>0?'D-'+n:'끝남'}</span></td>
-      <td class="nw">${ds?`${y!==year?y+'. ':''}${+m}/${+day} <b class="${w===6?'sat':w===0?'sun':''}">${'일월화수목금토'[w]}</b> `:''}<b>${esc(c.info.time||'')}</b></td>
-      <td class="l"><button class="who">${esc(title(c))}</button><br><span class="hint">${esc(c.info.place||'장소 미정')}</span></td>
+    return `<tr class="${shade}" data-id="${esc(c.id)}"><td><span class="dd ${n!==null&&n>=0&&n<=7?'hot':''}">${n===null?'미정':n===0?'D-DAY':n>0?'D-'+n:'끝남'}</span></td>
+      <td class="nw">${ds?`${y}.${m}.${day} <b class="${w===6?'sat':w===0?'sun':''}">${'일월화수목금토'[w]}</b> `:''}<b>${esc(c.info.time||'')}</b></td>
+      <td class="l"><button class="who">${esc(title(c))}</button><span class="hint">${esc(c.info.place||'장소 미정')}</span></td>
       ${STATUS.map(([k,l])=>`<td><button class="ck" data-s="${k}" aria-pressed="${!!c.status?.[k]}" aria-label="${esc(title(c))} ${l}"><i>${l}</i></button></td>`).join('')}</tr>`;
   };
-  const table = r => `<table class="tb"><tr class="hd"><th>디데이</th><th>날짜 · 시간</th><th class="l">신랑신부</th>${STATUS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${r.map(row).join('')}</table>`;
+  const table = r => { const ms=[...new Set(r.map(c=>(c.info.date||'').slice(0,7)))]; // 같은 달은 같은 음영, 달이 바뀌면 번갈아
+    return `<table class="tb"><tr class="hd"><th>디데이</th><th>날짜 · 시간</th><th class="l">신랑신부</th>${STATUS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${r.map(c=>row(c, c.info.date?'m'+ms.indexOf(c.info.date.slice(0,7))%2:'')).join('')}</table>` };
   const open=$('list').querySelector('.old')?.open; // 체크할 때 접히지 않게
   $('list').innerHTML = (rows.length ? table(rows) : '<p class="hint">앞으로 예정된 예식이 없어요. "+ 새 예식"을 누르거나, 신랑신부에게 링크를 보내세요.</p>')
     + (old.length ? `<details class="more old" ${open?'open':''}><summary>지난 예식 ${old.length}건</summary>${table(old)}</details>` : '');
