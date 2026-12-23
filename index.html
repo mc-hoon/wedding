@@ -363,8 +363,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div class="acts">
     <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
     <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
-    <button id="bImg">식순지 이미지 저장</button>
-    <button id="bDoc">식순지 워드 저장</button>
+    <button id="bImg">이미지저장</button>
+    <button id="bDoc">워드저장</button>
     <button id="bKakao">공유하기</button>
     <button id="bXlsx">엑셀 다운로드</button>
     <button id="bMail">이메일로 보내기</button>
@@ -412,8 +412,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div class="tabs">
     <button id="cTabSheet" aria-pressed="true">식순지</button>
     <button id="cTabScript" aria-pressed="false">대본</button>
-    <button id="cImg" style="margin-left:auto">식순지 이미지 저장</button>
-    <button id="cDoc">식순지 워드 저장</button>
+    <button id="cImg" style="margin-left:auto">이미지저장</button>
+    <button id="cDoc">워드저장</button>
     <button id="cShare">공유하기</button>
   </div>
   <div id="cPreview" class="sheet"></div>
@@ -808,6 +808,9 @@ function setChoice(items, t){
   if(t.tagName==='SELECT') it.sel=[t.value];
   else it.sel = t.checked ? [...new Set([...(it.sel||[]), t.dataset.o])] : (it.sel||[]).filter(x=>x!==t.dataset.o);
 }
+// 비고 칸에 흐리게 보이는 예시
+const WHO_EX = [['화동','예시: 000어린이 (0살)'],['축사','예시: 신부아버님'],['축가','예시: 신랑친구 0년지기 친구']];
+const whoEx = (name, other) => WHO_EX.find(([k])=>name.includes(k))?.[1] || other;
 const selText = it => (it.sel||[]).map(o=>o==='기타'&&it.etc?it.etc:o);
 const label = it => it.sel?.length ? `${it.name}(${selText(it).join(', ')})` : it.name;
 const whoOf = it => it.who || selText(it).join(', ').replace(/ 입장/g,'');
@@ -939,7 +942,7 @@ function drawItems(){
     <div class="top">
       <input type="checkbox" data-k="on" ${it.on?'checked':''} aria-label="포함">
       <input data-k="name" value="${esc(it.name)}" aria-label="순서 이름">
-      <input data-k="who" value="${esc(it.who)}" placeholder="${esc(it.ask?'이름':'비고')}" aria-label="비고">
+      <input data-k="who" value="${esc(it.who)}" placeholder="${esc(whoEx(it.name, it.ask?'이름':'비고'))}" aria-label="비고">
       <button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="del" aria-label="삭제">✕</button>
     </div>
     ${it.mine?'<div class="mine" style="margin:2px 0 0 28px">💬 신랑신부가 대본을 고쳤어요. 확인해 주세요</div>':''}
@@ -1062,7 +1065,7 @@ $('bMail').onclick = async()=>{
   if(text.length > 1500){ try{ await navigator.clipboard.writeText(text) }catch{} text = '(내용이 길어서 복사해 두었습니다. 여기에 붙여넣기(Ctrl+V) 해 주세요.)'; toast('내용을 복사했어요. 메일 본문에 붙여넣기 하세요') }
   location.href = 'mailto:?subject='+encodeURIComponent(shareTitle())+'&body='+encodeURIComponent(text);
 };
-function tab(s){ $('bImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('bDoc').hidden=!s; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
+function tab(s){ $('bImg').textContent = s ? '이미지저장' : '다운로드(워드)'; $('bDoc').hidden=!s; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
 $('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
 function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
 $('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>printIt('p-script');
@@ -1095,7 +1098,7 @@ const csSave = () => {
   $('cPreview').innerHTML = sheetHtml(cs.info, items);
   $('cScript').innerHTML = scriptHtml(cs.info, items, false, true);
 };
-function cTab(s){ $('cImg').textContent = s ? '식순지 이미지 저장' : '대본 다운로드(워드)'; $('cDoc').hidden=!s; $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
+function cTab(s){ $('cImg').textContent = s ? '이미지저장' : '다운로드(워드)'; $('cDoc').hidden=!s; $('cTabSheet').setAttribute('aria-pressed', s); $('cTabScript').setAttribute('aria-pressed', !s); $('cPreview').hidden=!s; $('cScript').hidden=s }
 $('cTabSheet').onclick=()=>cTab(true); $('cTabScript').onclick=()=>cTab(false);
 $('eJump').onclick=()=>$('out').scrollIntoView({behavior:'smooth'});
 $('cJump').onclick=()=>$('cSide').scrollIntoView({behavior:'smooth'});
@@ -1111,7 +1114,7 @@ function drawCouple(){
         ${it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장)" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`:''}
       ${cOpen.has(it)?`<div class="edit sub2">
         <label for="cNm${i}">순서 이름</label><input id="cNm${i}" data-nm="${i}" value="${esc(it.name)}" maxlength="60">
-        ${`<label for="cWb${i}">비고 (식순지 오른쪽 칸)</label><input id="cWb${i}" data-wb="${i}" value="${esc(items[i].who||'')}" maxlength="40" placeholder="예: 신랑/신부">`}</div>`:''}</div>`).join('');
+        ${`<label for="cWb${i}">비고 (식순지 오른쪽 칸)</label><input id="cWb${i}" data-wb="${i}" value="${esc(items[i].who||'')}" maxlength="40" placeholder="${esc(whoEx(it.name, '예: 신랑/신부'))}">`}</div>`:''}</div>`).join('');
   csSave();
 }
 const csRedraw = () => drawCouple();
