@@ -286,9 +286,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 <!-- ===== 현황판 ===== -->
 <section id="board" class="wrap">
   <div id="inbox">
-    <div id="ibOff" hidden><b>📥 이 기기도 연결해 주세요</b> <span class="hint">이미 연결된 기기의 ⚙️ 설정에서 "다른 기기 연결 링크 복사"를 눌러 그 링크를 여기서 여세요. 전에 정한 비밀번호가 있으면 적어도 돼요.</span>
-      <div class="acts" style="flex-wrap:nowrap;max-width:420px;margin-top:6px"><input id="ibPw" type="password" placeholder="받은 예식함 비밀번호" aria-label="받은 예식함 비밀번호"><button class="main" id="ibOn" style="flex:none">연결</button></div></div>
-    <div id="ibOnBox" hidden style="display:flex;align-items:center;gap:8px"><b>📥</b> <span id="ibMsg" class="hint" style="flex:1"></span><button id="ibNow">새로고침</button></div>
+    <div id="ibOnBox" style="display:flex;align-items:center;gap:8px"><b>📥</b> <span id="ibMsg" class="hint" style="flex:1"></span><button id="ibNow">새로고침</button></div>
   </div>
   <div class="month">
     <button id="mPrev" aria-label="이전 달">◀</button>
@@ -831,7 +829,7 @@ const linkK = () => new URLSearchParams(location.search).get('k') || '';
 const expectK = () => linkK() || CODE_H;
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.trim())))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => isAdmin() || store.get('wd-guest','')===expectK();
-let pendingHash='', ibNo=false; // ibNo: 다른 기기가 먼저 연결해서 자동 연결이 안 되는 상태
+let pendingHash='', ibOk=false; // ibOk: 이 기기가 받은 예식함에 연결됨
 $('gAdmin').onsubmit=async e=>{ e.preventDefault();
   if(await sha($('gPw').value)!==ADMIN_H){ $('gPwErr').textContent='비밀번호가 맞지 않아요'; return }
   store.set('wd-admin', ADMIN_H); $('gPw').value=''; $('gPwErr').textContent='';
@@ -851,7 +849,7 @@ function route(){
   if(adm ? !isAdmin() : !isGuest()){ if(adm) pendingHash=h; return show('gate') }
   if(!h && !isAdmin()) return location.replace('#couple');
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
-  if(h.startsWith('#link=')){ try{ store.set('wd-skey', decodeURIComponent(h.slice(6))) }catch{} ibNo=false; history.replaceState(null,'','#board') }
+  if(h.startsWith('#link=')){ try{ store.set('wd-skey', decodeURIComponent(h.slice(6))) }catch{} history.replaceState(null,'','#board') }
   if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
 }
@@ -1193,16 +1191,14 @@ function mergeCouple(d){
 const API = 'https://script.google.com/macros/s/AKfycbwHiOeIWYGmjtjdy0Qa4Iqs9d9vUxbv6RrfYY5gZ2L0nyM81nPmiXIEUPHlKokF5yMXwQ/exec';
 // text/plain이라 브라우저 사전 확인(CORS) 없이 보냄
 const api = b => fetch(API, {method:'POST', body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({error:'net'}));
-function ibDraw(msg){
-  $('ibOff').hidden=!ibNo; $('ibOnBox').hidden=ibNo; if(msg) $('ibMsg').textContent=msg;
-}
+const ibDraw = msg => { $('ibMsg').textContent=msg };
 let ibBusy=false;
 async function pullInbox(){
-  if(ibBusy || ibNo) return ibDraw(); ibBusy=true; ibDraw('확인 중…');
+  if(ibBusy) return; ibBusy=true; ibDraw('확인 중…');
   // 비밀번호를 적지 않게: 첫 기기가 추측할 수 없는 열쇠를 만들어 서버에 등록. 응답을 못 받아도 잃지 않게 먼저 저장
   if(!store.get('wd-skey','')) store.set('wd-skey', crypto.randomUUID());
   const r=await api({a:'list', pw:store.get('wd-skey','')}); ibBusy=false;
-  if(r.error==='password'){ ibNo=true; return ibDraw() }
+  ibOk=!!r.items; if(r.error==='password') return ibDraw('받은 예식함: 구글 시트에서 초기화를 한 번 해 주세요');
   if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요');
   // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
   const was=new Set(store.get('wd-got',[])), got=new Set(store.get('wd-got2',[])), L=list(), names=[], news=[];
@@ -1213,12 +1209,6 @@ async function pullInbox(){
   ibDraw(`받은 예식함 · ${hm(new Date())} 확인 · ${names.length?'새로 받음: '+names.join(', '):'새로 온 예식 없음'}`);
   if(news.length){ drawBoard(); ibPop(news) }
 }
-$('ibOn').onclick=async()=>{
-  const pw=$('ibPw').value; if(pw.length<6) return toast('비밀번호는 6자리 이상으로 정해 주세요');
-  const r=await api({a:'login', pw}); if(!r.ok) return toast(r.error==='password'?'비밀번호가 달라요':'연결이 안 돼요. 인터넷을 확인해 주세요');
-  store.set('wd-skey', pw); ibNo=false; $('ibPw').value=''; toast('연결됐어요!'); pullInbox();
-};
-$('ibPw').onkeydown=e=>{ if(e.key==='Enter') $('ibOn').click() };
 $('ibNow').onclick=pullInbox;
 // 새로 받은 예식 팝업
 function ibPop(news){
@@ -1233,7 +1223,7 @@ $('ibList').onclick=e=>{ const id=e.target.closest('button')&&e.target.closest('
 const ibTick=()=>{ if(!$('board').hidden && !document.hidden) pullInbox() };
 setInterval(ibTick, 30000); document.addEventListener('visibilitychange', ibTick); // 현황판을 켜 두면 30초마다, 다시 돌아오면 바로 확인
 $('ibLink').onclick=async()=>{ const u=base()+'#link='+encodeURIComponent(store.get('wd-skey',''));
-  if(ibNo || !store.get('wd-skey','')) return toast('먼저 이 기기를 연결해 주세요');
+  if(!ibOk) return toast('먼저 이 기기를 연결해 주세요');
   try{ await navigator.clipboard.writeText(u); toast('복사했어요! 내 휴대폰·PC에서만 여세요. 다른 사람에게 보내면 안 돼요') }catch{ prompt('이 링크를 복사하세요 (다른 사람에게 보내지 마세요)', u) } };
 
 // ---------- 식순지 이미지(PNG) 저장 ----------
