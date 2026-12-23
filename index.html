@@ -361,15 +361,12 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="tScript" aria-pressed="false">대본</button>
   </div>
   <div class="acts">
-    <button class="main" id="bPrintSheet">식순지 인쇄/PDF</button>
-    <button class="main" id="bPrintScript">대본 인쇄/PDF</button>
+    <button class="main" id="bPrint">인쇄/PDF</button>
     <button id="bImg">이미지저장</button>
     <button id="bDoc">워드저장</button>
     <button id="bKakao">공유하기</button>
-    <button id="bXlsx">엑셀 다운로드</button>
-    <button id="bMail">이메일로 보내기</button>
   </div>
-  <p class="hint">공유하기: 식순지 탭이면 식순지 이미지, 대본 탭이면 대본 파일을 카톡 등으로 보냅니다. 이메일은 글자로 보냅니다.</p>
+  <p class="hint">위에서 고른 탭(식순지 또는 대본)이 인쇄·저장·공유됩니다.</p>
   <div id="sheetView" class="sheet"></div>
   <div id="scriptView" class="script" hidden></div>
  <button class="main" id="eJump">식순지·대본 보기 ↓</button>
@@ -809,7 +806,7 @@ function setChoice(items, t){
   else it.sel = t.checked ? [...new Set([...(it.sel||[]), t.dataset.o])] : (it.sel||[]).filter(x=>x!==t.dataset.o);
 }
 // 비고 칸에 흐리게 보이는 예시
-const WHO_EX = [['화동','예시: 000어린이 (0살)'],['축사','예시: 신부아버님'],['축가','예시: 신랑친구 0년지기 친구']];
+const WHO_EX = [['화동','예시: 000어린이 (0살)'],['축사','예시: 신부아버님'],['덕담','예시: 신랑아버님'],['축가','예시: 신랑친구 0년지기 친구']];
 const whoEx = (name, other) => WHO_EX.find(([k])=>name.includes(k))?.[1] || other;
 const selText = it => (it.sel||[]).map(o=>o==='기타'&&it.etc?it.etc:o);
 const label = it => it.sel?.length ? `${it.name}(${selText(it).join(', ')})` : it.name;
@@ -1044,7 +1041,7 @@ function render(){
   $('scriptView').innerHTML = scriptHtml(cur.info, cur.items, true, true);
   save();
 }
-// ---------- 카톡·이메일 공유 (글자로 보냄) ----------
+// ---------- 카톡 공유용 글자 ----------
 function sheetText(i, items){
   let n=0;
   return `[식순지] 신랑 ${i.groom||''} ♥ 신부 ${i.bride||''}\n일시: ${dateText(i)}\n장소: ${i.place||''}\n요청사항: ${i.req||''}\n\n` +
@@ -1057,18 +1054,11 @@ function scriptText(i, items){
     items.filter(x=>x.on).map(it=>`■ ${label(it)}${whoOf(it)?` — ${whoOf(it)}`:''}\n${memoOf(it)?memoOf(it)+'\n':''}${fill(it.script||'', it)}`).join('\n\n') + '\n\n끝!';
 }
 const shareBody = () => $('sheetView').hidden ? scriptText(cur.info, cur.items) : sheetText(cur.info, cur.items);
-const shareTitle = () => `${title(cur)} ${$('sheetView').hidden?'대본':'식순지'}`;
 $('bKakao').onclick = ()=>{ const s=!$('sheetView').hidden; shareFile(s, s?$('sheetView'):$('scriptView'), cur.info, shareBody()) };
-$('bMail').onclick = async()=>{
-  let text = shareBody();
-  // 메일 앱은 아주 긴 내용을 잘라서, 길면 복사해 두고 붙여넣게 함
-  if(text.length > 1500){ try{ await navigator.clipboard.writeText(text) }catch{} text = '(내용이 길어서 복사해 두었습니다. 여기에 붙여넣기(Ctrl+V) 해 주세요.)'; toast('내용을 복사했어요. 메일 본문에 붙여넣기 하세요') }
-  location.href = 'mailto:?subject='+encodeURIComponent(shareTitle())+'&body='+encodeURIComponent(text);
-};
 function tab(s){ $('bImg').textContent = s ? '이미지저장' : '다운로드(워드)'; $('bDoc').hidden=!s; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
 $('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
 function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
-$('bPrintSheet').onclick=()=>printIt('p-sheet'); $('bPrintScript').onclick=()=>printIt('p-script');
+$('bPrint').onclick=()=>printIt($('sheetView').hidden ? 'p-script' : 'p-sheet');
 
 // ---------- 링크로 주고받기 (서버 없이 링크 안에 내용을 담음) ----------
 const enc = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1326,15 +1316,6 @@ async function saveXlsx(name, sheets){ // sheets: [[시트이름, 행 배열, �
     XLSX.writeFile(wb, name); toast('엑셀 파일을 저장했어요');
   }catch{ toast('엑셀 저장에 실패했어요. 인터넷 연결을 확인해 주세요') }
 }
-function weddingSheets(i, items){
-  let n=0; const on=items.filter(x=>x.on);
-  const sheet = [['구분','내용'],['식순',`신랑 ${i.groom||''} ♥ 신부 ${i.bride||''}`],['일시',dateText(i)],['장소',i.place||''],['요청사항',i.req||''],[],
-    ['순서','내용','설명','음원 타이밍','비고'],
-    ...on.map(it=>[it.star?'★':n++, label(it), pickLines(it.desc,it).trim(), memoOf(it), whoOf(it)])];
-  const script = [['순서','대본'], ...on.flatMap(it=>[[label(it), memoOf(it)], ...fill(it.script||'', it, i).split('\n').map(l=>['', l])])];
-  return [['식순지', sheet, [8,30,40,40,14]], ['대본', script, [24,110]]];
-}
-$('bXlsx').onclick=()=>saveXlsx(fname('식순지대본', cur.info, 'xlsx'), weddingSheets(cur.info, cur.items));
 $('bBoardXlsx').onclick=()=>{
   const rows = Object.values(list()).filter(c=>(c.info.date||'').startsWith(month)).sort((a,b)=>((a.info.date||'')+(a.info.time||'')).localeCompare((b.info.date||'')+(b.info.time||'')));
   saveXlsx(`예식현황_${month}.xlsx`, [['예식 현황', [['날짜','시간','신랑','신부','장소','진행', ...STATUS.map(s=>s[1])],
