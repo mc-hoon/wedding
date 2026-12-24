@@ -845,7 +845,7 @@ const coupleCode = () => store.get('wd-code','1004'); // 관리자가 바꾼 참
 const linkK = () => new URLSearchParams(location.search).get('k') || '';
 const expectK = () => linkK() || CODE_H;
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.trim())))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => isAdmin() || store.get('wd-guest','')===expectK();
+const isAdmin = () => store.get('wd-admin','')===ADMIN_H, isGuest = () => store.get('wd-guest','')===expectK();
 let pendingHash='', ibOk=false; // ibOk: 이 기기가 받은 예식함에 연결됨
 $('gAdmin').onsubmit=async e=>{ e.preventDefault();
   if(await sha($('gPw').value)!==ADMIN_H){ $('gPwErr').textContent='비밀번호가 맞지 않아요'; return }
@@ -864,7 +864,7 @@ function route(){
   // 사회자 로그인은 관리자 주소(#admin 등)로 들어올 때만 보임. 첫 화면·신랑신부 주소엔 참여코드만
   const adm = !!h && h!=='#couple'; $('gAdmin').hidden=!adm; $('gCouple').hidden=adm;
   if(adm ? !isAdmin() : !isGuest()){ if(adm) pendingHash=h; return show('gate') }
-  if(!h && !isAdmin()) return location.replace('#couple');
+  if(!h) return location.replace('#couple');
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
   if(h.startsWith('#link=')){ try{ store.set('wd-skey', decodeURIComponent(h.slice(6))) }catch{} history.replaceState(null,'','#board') }
   if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
