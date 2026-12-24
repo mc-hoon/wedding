@@ -874,6 +874,9 @@ function route(){
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
 }
 addEventListener('hashchange', route);
+// GitHub Pages는 고친 뒤에도 10분쯤 예전 화면이 남을 수 있음 → 새 버전이 있으면 한 번만 다시 엶
+fetch(location.pathname, {method:'HEAD', cache:'no-store'}).then(r=>{ const t=Date.parse(r.headers.get('last-modified'));
+  if(t>Date.parse(document.lastModified)+1000 && sessionStorage.getItem('wd-ver')!==String(t)){ sessionStorage.setItem('wd-ver', t); location.reload() } }).catch(()=>{});
 $('nBoard').onclick=()=>location.hash='board';
 $('nEdit').onclick=()=>location.hash='edit';
 
@@ -1205,7 +1208,7 @@ async function pullInbox(){
   // 비밀번호를 적지 않게: 첫 기기가 추측할 수 없는 열쇠를 만들어 서버에 등록. 응답을 못 받아도 잃지 않게 먼저 저장
   if(!store.get('wd-skey','')) store.set('wd-skey', crypto.randomUUID());
   const r=await api({a:'list', pw:store.get('wd-skey','')}); ibBusy=false;
-  ibOk=!!r.items; if(r.error==='password') return ibDraw('받은 예식함: 구글 시트에서 초기화를 한 번 해 주세요');
+  ibOk=!!r.items; if(r.error==='password') return ibDraw('이 브라우저는 받은 예식함에 연결되지 않았어요. 연결된 브라우저에서 설정 → "다른 기기 연결 링크 복사"를 누르고, 그 링크를 여기서 열어 주세요');
   if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요');
   // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
   const was=new Set(store.get('wd-got',[])), got=new Set(store.get('wd-got2',[])), L=list(), names=[], news=[];
