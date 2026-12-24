@@ -65,6 +65,7 @@ button.main:hover{background:#132c59}
 .tb .grp th{text-align:left;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.025em;padding:26px 2px 10px}.tb .grp small{font-size:14px;letter-spacing:0;color:var(--mut);font-weight:400}
 @media (max-width:760px){.tb .grp{display:block;border:0;padding:0;margin:0}.tb .grp th{display:block;padding:10px 2px 8px}}
 .old .tb{opacity:.6}
+.tb tr.just{outline:2px solid var(--c);outline-offset:-2px}
 @media (max-width:760px){.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}
   .tb,.tb tbody{display:block}.tb .hd{display:none}
   .tb tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
@@ -311,7 +312,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
   <div class="month">
     <div class="stats" id="stats"></div>
-    <button class="main" id="bNew" style="margin-left:auto;white-space:nowrap;flex:none">+ 새 예식</button>
+    <button class="main" id="bNew" style="margin-left:auto;white-space:nowrap;flex:none">+ 직접 작성</button>
   </div>
   <div id="list"></div>
   <details class="more"><summary>설정 · 백업 · 엑셀</summary>
@@ -352,6 +353,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div><label for="arrive">사회자 도착(분 전)</label><input id="arrive" type="number"></div>
     <div><label for="dur">예식 길이(분)</label><input id="dur" type="number"></div>
   </div>
+  <button class="main" data-done style="width:100%;min-height:46px;margin-top:14px">저장하고 예식 현황에 넣기</button>
 
   <h2>2. 식순 체크</h2>
   <p class="hint">체크한 순서만 들어갑니다. 화촉점화는 드롭다운, 신부입장은 체크로 고르면 대본이 맞춰 바뀝니다. 대본에서 "[옵션]문장" 줄은 그 옵션을 골랐을 때만 들어가요. ▲▼로 순서 변경, 오른쪽 칸은 비고(담당). "메모·대본 펼치기"에서 식순지 설명, 음원 타이밍(노란 음영), 대본을 고칩니다. 대본의 {신랑} {신부} {사회자} {담당} {연회장} {날짜}는 자동으로 바뀝니다.</p>
@@ -368,6 +370,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="bIcs">네이버 캘린더용 파일(.ics)</button>
   </div>
   <p class="hint">.ics 파일에는 알림(하루 전, 2시간 전)이 들어 있어 휴대폰 캘린더 알림으로 받습니다.</p>
+  <button class="main" data-done style="width:100%;min-height:46px;margin-top:14px">저장하고 예식 현황에 넣기</button>
   <div class="acts"><button id="bDel">이 예식 삭제</button></div>
 </section>
 <section id="out">
@@ -893,7 +896,7 @@ function drawBoard(){
   const table = (r, groups=[['',r]]) => { const ms=[...new Set(r.map(c=>(c.info.date||'').slice(0,7)))]; // 같은 달은 같은 음영, 달이 바뀌면 번갈아
     return `<table class="tb"><tr class="hd"><th>디데이</th><th>날짜 · 시간</th><th class="l">신랑신부</th>${STATUS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${groups.filter(([,g])=>g.length).map(([name,g])=>(name?`<tr class="grp"><th colspan="7">${name} <small>${g.length}건</small></th></tr>`:'')+g.map(c=>row(c, c.info.date?'m'+ms.indexOf(c.info.date.slice(0,7))%2:'')).join('')).join('')}</table>` };
   const open=$('list').querySelector('.old')?.open; // 체크할 때 접히지 않게
-  $('list').innerHTML = (rows.length ? table(rows, [['이번 주 예식', rows.filter(inWk)], ['그다음 예식', rows.filter(c=>!inWk(c))]]) : '<p class="hint">앞으로 예정된 예식이 없어요. "+ 새 예식"을 누르거나, 신랑신부에게 링크를 보내세요.</p>')
+  $('list').innerHTML = (rows.length ? table(rows, [['이번 주 예식', rows.filter(inWk)], ['그다음 예식', rows.filter(c=>!inWk(c))]]) : '<p class="hint">앞으로 예정된 예식이 없어요. "+ 직접 작성"을 누르거나, 신랑신부에게 링크를 보내세요.</p>')
     + (old.length ? `<details class="more old" ${open?'open':''}><summary>지난 예식 ${old.length}건</summary>${table(old)}</details>` : '');
 }
 $('list').addEventListener('click', e=>{
@@ -980,6 +983,14 @@ $('bAdd').onclick = ()=>{ const before=clone(cur.items); cur.items.push({on:1,na
   undoBar('새 순서를 추가했어요. 이름을 바꾸면 대본이 자동으로 채워져요', cur.items, before, redraw) };
 $('bTpl').onclick = ()=>{ store.set('wd-tpl', cur.items.map(x=>({...x, who: x.ask?'':x.who}))); toast('기본 틀로 저장했어요. 새 예식부터 적용됩니다') };
 $('bReset').onclick = ()=>{ if(confirm('기본 틀을 처음 상태로 되돌릴까요? (저장된 예식은 그대로)')){ try{localStorage.removeItem('wd-tpl')}catch{} toast('기본 틀 초기화 완료') } };
+// 신랑신부가 안 보낸 예식을 사회자가 직접 적어 현황에 넣기
+$('form').addEventListener('click', e=>{ if(!e.target.closest('[data-done]')) return;
+  const i=cur.info, id=cur.id; if(!i.groom?.trim() && !i.bride?.trim()){ toast('신랑 또는 신부 이름을 적어 주세요'); return $('groom').focus() }
+  if(i.groom && i.bride && i.date && i.time && i.place) cur.status={info:1, ...cur.status}; // 다 채웠으면 '정보' 체크. 사회자가 직접 끈 것은 그대로
+  save();
+  addEventListener('hashchange', ()=>{ const tr=[...document.querySelectorAll('#list tr[data-id]')].find(r=>r.dataset.id===id); if(!tr) return;
+    const d=tr.closest('details'); if(d) d.open=true; tr.classList.add('just'); tr.scrollIntoView({block:'center'}) }, {once:true});
+  location.hash='board'; toast(`${title(cur)} 예식을 현황에 넣었어요`) });
 $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
   if(confirm(`"${title(cur)}" 예식을 삭제할까요? 되돌릴 수 없어요.`)){ delete L[cur.id]; store.set('wd-list',L); cur=fresh(); location.hash='board' } };
 
