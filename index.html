@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- 홈 화면에 추가할 때. 앱 모드는 일부러 안 켬: 아이폰은 앱 모드의 저장 공간이 따로라 기록이 안 보임 -->
+<!-- 홈 화면에 추가할 때. 앱 모드(admin.webmanifest)는 안드로이드 사회자 화면에서만 켬: 아이폰은 앱 모드의 저장 공간이 따로라 기록이 안 보임 -->
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="MC_hoon">
@@ -229,9 +229,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
   #gate>*{padding-left:16px;padding-right:16px}#gate .doors{padding:0 16px}}
 
 .se{float:right;min-height:26px;padding:0 8px;font-size:13px;font-weight:600;margin-top:-2px}
-#seBox,#ibBox,#tplBox,#spBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#seBox,#ibBox,#tplBox,#spBox,#hsBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #seBox[hidden]{display:none}
-#seBox .panel,#ibBox .panel,#tplBox .panel,#spBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
+#seBox .panel,#ibBox .panel,#tplBox .panel,#spBox .panel,#hsBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
 #seBox h3{margin:0 0 4px}#seBox textarea{width:100%;min-height:45vh}
 #ibBox[hidden]{display:none}
 #tplBox .panel,#spBox .panel{padding-bottom:0}#tplBox h3,#spBox h3{font-size:19px;margin:0 0 4px}#tplBox .hint{margin:0 0 8px}#tplItems{margin-top:14px}
@@ -285,7 +285,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
 }
 @media (max-width:350px){#nav button,.three button,.savebar button,#cActs button{font-size:12px!important;letter-spacing:-.04em}.tb .ck{font-size:11.5px}}
 @supports (-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:42px}} /* 아이폰: 날짜 칸이 비면 납작해지거나 옆으로 넘치는 것 방지 */
-@supports (height:1dvh){#seBox .panel,#ibBox .panel,#tplBox .panel,#spBox .panel,.sbIn{max-height:92dvh}} /* 휴대폰 주소창에 팝업 아래 버튼이 가리지 않게 */
+@supports (height:1dvh){#hsBox .panel,#seBox .panel,#ibBox .panel,#tplBox .panel,#spBox .panel,.sbIn{max-height:92dvh}} /* 휴대폰 주소창에 팝업 아래 버튼이 가리지 않게 */
+#bHome{width:100%;margin-top:10px}#hsBox h3{font-size:19px;margin:0 0 10px}#hsBox ol{margin:0;padding-left:22px;line-height:1.7}#hsBox li{margin-bottom:8px}#hsBox .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 @media print{
   .se{display:none!important}
   header,#form,.outbar,.tabs,.acts,#toast,#board,#couple{display:none!important}
@@ -342,6 +343,13 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div class="acts"><button id="seReset" style="margin-right:auto">원래 대본으로</button><button id="seCancel">취소</button><button class="main" id="seSave">저장</button></div>
   </div>
 </div>
+<div id="hsBox" hidden role="dialog" aria-modal="true" aria-labelledby="hsTitle">
+  <div class="panel" style="max-width:440px">
+    <h3 id="hsTitle">홈 화면에 추가</h3>
+    <div id="hsHow"></div>
+    <div class="acts"><button id="hsClose">닫기</button><button class="main" id="hsDone">추가했어요</button></div>
+  </div>
+</div>
 <div id="spBox" hidden role="dialog" aria-modal="true" aria-labelledby="spTitle">
   <div class="panel">
     <h3 id="spTitle">맞춤법 확인</h3>
@@ -380,6 +388,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 <section id="board" class="wrap">
   <div id="inbox">
     <div id="ibOnBox" style="display:flex;align-items:center;gap:8px"><span class="dot"></span><span id="ibMsg" class="hint" style="flex:1"></span><button id="ibNow">새로고침</button></div>
+    <button id="bHome" hidden>홈 화면에 추가</button>
   </div>
   <div class="month">
     <div class="stats" id="stats"></div>
@@ -387,7 +396,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
   <div id="list"></div>
   <details class="more"><summary>설정 · 백업 · 엑셀</summary>
-  <div class="acts" style="margin-top:10px"><button id="bBoardXlsx">예식 현황 엑셀</button><button id="bDemo">예시 예식 넣어 보기</button><button id="bDemoDel">예시 지우기</button><button id="ibLink">다른 기기 연결 링크 복사</button><button id="nOut">로그아웃</button></div>
+  <div class="acts" style="margin-top:10px"><button id="bBoardXlsx">예식 현황 엑셀</button><button id="bDemo">예시 예식 넣어 보기</button><button id="bDemoDel">예시 지우기</button><button id="bHome2">홈 화면에 추가</button><button id="ibLink">다른 기기 연결 링크 복사</button><button id="nOut">로그아웃</button></div>
   <h2>신랑신부 참여코드</h2>
   <div class="acts" style="flex-wrap:nowrap;max-width:420px"><input id="sCode" inputmode="numeric" maxlength="12" aria-label="참여코드" style="letter-spacing:4px;font-weight:700"><button class="main" id="bCode" style="flex:none">참여코드 저장</button></div>
   <p class="hint">바꾼 코드는 <b>"신랑신부 링크 복사"로 보내는 새 링크</b>부터 적용돼요. 이미 보낸 링크는 예전 코드 그대로예요.</p>
@@ -907,7 +916,7 @@ function show(v){
   $('nav').hidden = v==='couple';
   $('hTitle').textContent = v==='couple' ? '예식 정보 입력' : '결혼식 식순지·대본 만들기';
   $('nBoard').setAttribute('aria-pressed', v==='board'); $('nEdit').setAttribute('aria-pressed', v==='edit');
-  if(v==='board'){ drawBoard(); pullInbox() } if(v==='edit'){ loadForm(); if(!ibOk) pullInbox() } if(v==='couple') drawCouple();
+  homeBtn(); if(v==='board'){ drawBoard(); pullInbox() } if(v==='edit'){ loadForm(); if(!ibOk) pullInbox() } if(v==='couple') drawCouple();
   scrollTo(0,0);
 }
 // 입장 확인. shortcut: 정적 사이트라 확인은 브라우저 안에서만 함(코드를 아는 사람이 소스를 뜯으면 우회 가능). 예식 기록은 각자 브라우저에만 있어 남이 볼 수는 없음. 더 막으려면 서버 로그인 필요
@@ -944,6 +953,29 @@ function route(){
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : 'board');
 }
 addEventListener('hashchange', route);
+// ---------- 홈 화면에 추가 (사회자 휴대폰) ----------
+// 안드로이드: 버튼 한 번에 설치창. 아이폰·카톡 안: 웹이 직접 추가할 수 없어 방법을 보여 줌
+let askInstall=null;
+const UA=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints>1, isPhone=isIOS || /Android/.test(UA), inKakao=/KAKAOTALK/i.test(UA);
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); askInstall=e });
+addEventListener('appinstalled', ()=>{ store.set('wd-home',1); homeBtn(); $('hsBox').hidden=true; toast('홈 화면에 추가했어요') });
+function homeBtn(){
+  $('bHome').hidden = !isPhone || !!store.get('wd-home',0) || matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+  if(isAdmin() && !isIOS && !document.querySelector('link[rel=manifest]')) document.head.append(Object.assign(document.createElement('link'), {rel:'manifest', href:'admin.webmanifest'}));
+}
+$('bHome').onclick = $('bHome2').onclick = async()=>{
+  if(askInstall){ const p=askInstall; askInstall=null; return p.prompt() }
+  const steps = inKakao ? ['아래 <b>인터넷 앱으로 열기</b>를 누르세요. 카톡 안에서는 추가할 수 없어요','비밀번호를 넣고, 그 화면에서 <b>홈 화면에 추가</b>를 다시 누르세요']
+    : isIOS ? ['사파리의 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 누르세요','목록을 내려 <b>홈 화면에 추가</b>를 누르세요','<b>웹 앱으로 열기</b>가 보이면 <b>꺼 주세요</b>. 켜면 예식이 안 보일 수 있어요','오른쪽 위 <b>추가</b>를 누르세요']
+    : isPhone ? ['브라우저 <b>메뉴</b>(크롬은 오른쪽 위 점 세 개, 삼성 인터넷은 오른쪽 아래 줄 세 개)를 누르세요','<b>홈 화면에 추가</b>를 누르세요. 삼성 인터넷은 <b>현재 페이지 추가 → 홈 화면</b>이에요','<b>추가</b>나 <b>설치</b>를 누르세요']
+    : ['휴대폰에서 사회자 화면을 열고 이 버튼을 누르세요'];
+  $('hsHow').innerHTML = `<ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>` + (inKakao ? `<button class="main" id="hsOut" style="width:100%;margin-top:6px">인터넷 앱으로 열기</button>` : '');
+  if(inKakao) $('hsOut').onclick=()=>location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(base()+'#board');
+  $('hsDone').hidden = inKakao || !isPhone; $('hsBox').hidden=false; $('hsClose').focus();
+};
+$('hsClose').onclick=()=>$('hsBox').hidden=true;
+$('hsDone').onclick=()=>{ store.set('wd-home',1); $('hsBox').hidden=true; homeBtn() };
+$('hsBox').onkeydown=e=>{ if(e.key==='Escape') $('hsBox').hidden=true };
 // GitHub Pages는 고친 뒤에도 10분쯤 예전 화면이 남을 수 있음 → 새 버전이 있으면 한 번만 다시 엶
 fetch(location.pathname, {method:'HEAD', cache:'no-store'}).then(r=>{ const t=Date.parse(r.headers.get('last-modified'));
   if(t>Date.parse(document.lastModified)+1000 && sessionStorage.getItem('wd-ver')!==String(t)){ sessionStorage.setItem('wd-ver', t); location.reload() } }).catch(()=>{});

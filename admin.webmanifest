@@ -1,0 +1,23 @@
+{
+ "id": "./admin",
+ "name": "MC_hoon 예식 현황",
+ "short_name": "MC_hoon",
+ "lang": "ko",
+ "start_url": "./#board",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f4ef",
+ "theme_color": "#f6f4ef",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
