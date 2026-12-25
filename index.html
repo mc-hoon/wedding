@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>MC_hoon · 웨딩 식순지·대본</title>
+<meta name="description" content="예식 정보와 원하시는 식순을 적으면 식순지와 대본이 완성돼요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MC_hoon">
+<meta property="og:title" content="MC_hoon · 웨딩 사회자">
+<meta property="og:description" content="예식 정보와 원하시는 식순을 적으면 식순지와 대본이 완성돼요.">
+<meta property="og:url" content="https://mc-hoon.github.io/wedding/">
+<meta property="og:image" content="https://mc-hoon.github.io/wedding/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 홈 화면에 추가할 때. 앱 모드는 일부러 안 켬: 아이폰은 앱 모드의 저장 공간이 따로라 기록이 안 보임 -->
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="MC_hoon">
+<meta name="application-name" content="MC_hoon">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#f6f4ef;--card:#fffdf9;--ink:#1c1d1b;--c:#1a3a73;--deep:#1c1d1b;--soft:#e7ecf5;--pale:#f6f4ef;--sub:#f0ede4;--line:#e3dfd5;--line2:#d3cec1;--mut:#66675f;--brand:#1d4ed8;--red:#b5431a;--hl:#fff35c;--ok:#1a3a73}
@@ -97,7 +112,7 @@ button.gray{background:#dedbd1;border-color:#dedbd1}button.gray:hover{background
 #form h2{margin:28px 0 8px}#form label,#tplBox label{font-size:13.5px}#form .hint{margin:0 0 10px;font-size:13.5px}
 #eStatus{display:grid;grid-template-columns:repeat(4,1fr)}#eStatus button{padding:0 2px;white-space:nowrap}
 #bDel{border:0;background:none;color:var(--red);padding:0;margin-top:14px;font-weight:500}#bDel:hover{text-decoration:underline}
-.savebar{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px -28px -40px;padding:12px 28px;background:var(--pale);border-top:1px solid var(--line)}
+.savebar{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin:14px -28px -40px;padding:12px 28px;background:var(--pale);border-top:1px solid var(--line)}
 .savebar button{min-height:46px;font-size:15px}
 .outbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;max-width:794px;margin:0 auto 14px}
 .outbar .tabs,.outbar .acts{margin:0}
@@ -168,7 +183,12 @@ mark{background:var(--hl);color:#000;font-weight:700}
 /* 대본 */
 .script{max-width:760px;margin:auto;color:#000;background:#fff;padding:6px}
 #out .sheet,#out .script{border:1px solid var(--line);border-radius:14px;padding:20px}
-#out .sheet.a4{border:0;border-radius:0;padding:6px}
+#out .sheet.a4{border:0;border-radius:0}
+/* A4 한 장을 꽉 채울 때: --k는 글자 크기 배율(fitA4가 정함) */
+.sheet.a4 table{font-size:calc(18px*var(--k));margin-bottom:8px}.sheet.a4 table:last-child{margin-bottom:0}
+.sheet.a4 td,.sheet.a4 th{padding:calc(5px*var(--k)) 10px}.sheet.a4 th{font-size:calc(19px*var(--k))}
+.sheet.a4 .c{font-size:calc(17px*var(--k))}.sheet.a4 .big{font-size:calc(22px*var(--k))}.sheet.a4 .title{font-size:calc(25px*var(--k))}
+.sheet.a4 .sub{font-size:calc(17px*var(--k))}.sheet.a4 td.sub{font-size:calc(19px*var(--k))}.sheet.a4 .w{font-size:calc(15px*var(--k))}
 .script h3{font-size:15px;margin:14px 0 4px;padding:3px 8px;background:var(--soft);border-left:4px solid var(--c)}
 .script p{margin:0;white-space:pre-wrap}
 .script .para{margin:0 0 10px}
@@ -207,15 +227,18 @@ mark{background:var(--hl);color:#000;font-weight:700}
   #gate>*{padding-left:16px;padding-right:16px}#gate .doors{padding:0 16px}}
 
 .se{float:right;min-height:26px;padding:0 8px;font-size:13px;font-weight:600;margin-top:-2px}
-#seBox,#ibBox,#tplBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#seBox,#ibBox,#tplBox,#spBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #seBox[hidden]{display:none}
-#seBox .panel,#ibBox .panel,#tplBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
+#seBox .panel,#ibBox .panel,#tplBox .panel,#spBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
 #seBox h3{margin:0 0 4px}#seBox textarea{width:100%;min-height:45vh}
 #ibBox[hidden]{display:none}
-#tplBox .panel{padding-bottom:0}#tplBox h3{font-size:19px;margin:0 0 4px}#tplBox .hint{margin:0 0 8px}#tplItems{margin-top:14px}
-#tplBox .acts{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:12px -20px 0;padding:12px 20px}
+#tplBox .panel,#spBox .panel{padding-bottom:0}#tplBox h3,#spBox h3{font-size:19px;margin:0 0 4px}#tplBox .hint{margin:0 0 8px}#tplItems{margin-top:14px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}.sp small{color:var(--mut)}.sp p{margin:2px 0 6px}.sp .acts{margin:0}
+.sp input{width:104px;padding:6px 9px;font-size:14px}.sp .keep{border:0;background:none;color:var(--mut);padding:0 6px;font-weight:500}.sp button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#spFix:disabled{opacity:.45;cursor:default}#cActs{flex-wrap:nowrap;margin-top:12px}#cActs button{flex:auto;padding:0 4px;white-space:nowrap}
+#tplBox .acts,#spBox .panel>.acts{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:12px -20px 0;padding:12px 20px}
 #ibList .card{grid-template-columns:1fr auto}
-#seBox .acts,#ibBox .acts,#tplBox .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
+#seBox .acts,#ibBox .acts,#tplBox .acts,#spBox .panel>.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
 #shareBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #shareBox[hidden]{display:none}
 .sbIn{background:#fff;border-radius:14px;padding:14px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}
@@ -242,7 +265,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   .card .side{grid-column:1/3;justify-content:space-between}
   #out .acts{display:grid;grid-template-columns:1fr 1fr}
   #out .acts button{padding:0 4px;font-size:13.5px}
-  #eJump{display:block}.savebar{grid-template-columns:1fr 1fr 1.4fr}.savebar button{padding:0 4px;white-space:nowrap}
+  #eJump{display:block}.savebar{grid-template-columns:repeat(4,1fr);gap:5px}.savebar button{padding:0 2px;white-space:nowrap;font-size:13.5px}#cActs button{font-size:13px}
   .item .top{grid-template-columns:24px minmax(0,1fr) 28px 28px 28px}.item .top input[data-k=who]{grid-row:2;grid-column:2/-1;padding-top:0}
   .sheet:not(.a4) table{font-size:14px;margin-bottom:8px}
   .sheet:not(.a4) td,.sheet:not(.a4) th{padding:5px 5px;border-width:1px}
@@ -262,11 +285,13 @@ mark{background:var(--hl);color:#000;font-weight:700}
   .script h3{font-size:15px;break-after:avoid}
   #sheetView{max-width:none;padding:0}
   body.p-sheet .sheet{max-width:none}
+  .sheet,.script{-webkit-print-color-adjust:exact;print-color-adjust:exact}#undoBar{display:none!important}#edit,#out{max-width:none!important;margin:0!important}
   body{background:#fff}#out .sheet,#out .script{border:0;padding:0}
   @page{size:A4;margin:10mm}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="pgCss"></style>
 </head>
 <body>
 <!-- ===== 첫 화면: 사회자 비밀번호 / 신랑신부 참여코드 ===== -->
@@ -307,10 +332,18 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div class="acts"><button id="seReset" style="margin-right:auto">원래 대본으로</button><button id="seCancel">취소</button><button class="main" id="seSave">저장</button></div>
   </div>
 </div>
+<div id="spBox" hidden role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <div class="panel">
+    <h3 id="spTitle">맞춤법 확인</h3>
+    <p class="hint" id="spMsg" role="status"></p>
+    <div id="spList"></div>
+    <div class="acts"><button id="spClose">닫기</button><button class="main" id="spFix">고치기</button></div>
+  </div>
+</div>
 <div id="tplBox" hidden role="dialog" aria-modal="true" aria-labelledby="tplTitle">
   <div class="panel">
     <h3 id="tplTitle">기본틀 수정하기</h3>
-    <p class="hint">새 예식을 만들거나 "식순 초기화"를 누르면 이 틀이 들어가요. 이미 저장한 예식은 바뀌지 않아요.</p>
+    <p class="hint">새 예식, "식순 초기화", 신랑신부 작성 화면에 이 틀이 나와요. 이미 저장한 예식은 바뀌지 않아요.</p>
     <label for="tplMc">대본에 넣을 사회자 이름</label><input id="tplMc" maxlength="20">
     <div id="tplItems"></div>
     <button id="tplAdd">+ 순서 추가</button>
@@ -388,7 +421,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="bIcs">네이버 캘린더(.ics)</button>
   </div>
   <button id="bDel">이 예식 삭제</button>
-  <div class="savebar"><button id="eJump">미리보기 ↓</button><button id="bTemp">임시저장</button><button class="main" id="bSave">저장</button></div>
+  <div class="savebar"><button id="eJump">미리보기 ↓</button><button id="bSpell">맞춤법 확인</button><button id="bTemp">임시저장</button><button class="main" id="bSave">저장</button></div>
 </section>
 <section id="out">
   <div class="outbar">
@@ -429,7 +462,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div id="cItems"></div>
   <label for="cAddName">목록에 없는 순서 추가하기</label>
   <div class="acts" style="margin-top:4px;flex-wrap:nowrap"><input id="cAddName" placeholder="예: 축가 2팀, 플라워샤워"><button id="cAdd" style="flex:none">+ 추가</button></div>
-  <div class="acts" style="margin-top:12px"><button id="cTemp" style="flex:1">임시저장</button><button id="cReset" style="flex:1">처음부터 다시 쓰기</button></div>
+  <div class="acts" id="cActs"><button id="cTemp">임시저장</button><button id="cSpell">맞춤법 확인</button><button id="cReset">처음부터 다시 쓰기</button></div>
   <p class="hint" style="margin:4px 0 0">임시저장한 내용은 이 휴대폰(브라우저)에서 다시 열면 그대로 이어서 쓸 수 있어요.</p>
   <button class="main" id="cSend" style="width:100%;margin-top:12px">사회자에게 보내기</button>
   <p id="sendOk" hidden style="background:var(--soft);border-radius:10px;padding:10px;margin-top:8px"><b>사회자에게 전송됐어요!</b> 내용을 고치면 다시 "사회자에게 보내기"를 눌러 주세요.</p>
@@ -1024,7 +1057,8 @@ $('tplFirst').onclick = ()=>{ const before=clone(tplL); tplL.splice(0, tplL.leng
 $('tplCancel').onclick = tplCancel;
 $('tplBox').addEventListener('keydown', e=>{ if(e.key==='Escape') tplCancel() });
 $('tplSave').onclick = ()=>{ if(!tplL.length) return toast('순서를 하나 이상 넣어 주세요');
-  store.set('wd-tpl', tplL); store.set('wd-mc', $('tplMc').value.trim()); tplClose(); render(); toast('기본틀을 저장했어요') };
+  store.set('wd-tpl', tplL); store.set('wd-mc', $('tplMc').value.trim()); store.set('wd-tplDirty',1); tplClose(); render(); toast('기본틀을 저장하는 중…');
+  syncTpl().then(x=>toast(x==='ok' ? '기본틀을 저장했어요. 신랑신부 화면에도 나옵니다' : '이 기기에만 저장했어요. 신랑신부 화면에는 아직 안 나와요' + (x==='password' ? ' (받은 예식함 연결 필요)' : x==='net' ? ' (인터넷 연결 확인)' : x==='unknown' ? ' (구글 시트 코드 업데이트 필요)' : ' (내용이 너무 길어요)'))) };
 
 // 신랑신부가 안 보낸 예식을 사회자가 직접 적어 현황에 넣기
 $('bTemp').onclick=()=>{ const i=cur.info; if(!i.groom?.trim() && !i.bride?.trim()){ toast('신랑 또는 신부 이름을 적어 주세요'); return $('groom').focus() } save(); toast('임시저장했어요. 이어서 작성하세요') };
@@ -1042,7 +1076,7 @@ $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 �
 function pickLines(s, it){
   return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
 }
-const mcOf = i => store.get('wd-mc','') || i.mc || ''; // 사회자 이름은 기본틀 팝업에서 한 번만 적음
+const mcOf = i => store.get('wd-mc','') || i.mc || store.get('wd-ctpl',null)?.mc || ''; // 사회자 이름은 기본틀 팝업에서 한 번만 적음
 const memoOf = it => it.memoC ? '★'+it.memoC : pickLines(it.memo, it).trim();
 const sub = (t, hl) => t ? t.split('\n').filter(Boolean).map(l=>`<div class="sub">${hl?`<mark>${esc(l)}</mark>`:esc(l)}</div>`).join('') : '';
 // 식순지 표 (사회자 화면·신랑신부 미리보기 공용). 설명은 검정, 음원 타이밍만 노란 음영
@@ -1107,7 +1141,12 @@ const shareBody = () => $('sheetView').hidden ? scriptText(cur.info, cur.items) 
 $('bKakao').onclick = ()=>{ const s=!$('sheetView').hidden; shareFile(s, s?$('sheetView'):$('scriptView'), cur.info, shareBody()) };
 function tab(s){ $('bImg').textContent = s ? '이미지저장' : '다운로드(워드)'; $('bDoc').hidden=!s; $('tSheet').setAttribute('aria-pressed', s); $('tScript').setAttribute('aria-pressed', !s); $('sheetView').hidden=!s; $('scriptView').hidden=s }
 $('tSheet').onclick=()=>tab(true); $('tScript').onclick=()=>tab(false);
-function printIt(cls){ document.body.className=cls; window.print(); document.body.className='' }
+function printIt(cls){
+  document.body.className=cls; const undo = cls==='p-sheet' ? fitA4($('sheetView'), 19, 1120) : ()=>{}; // 여백 5mm: 가정용 프린터가 찍을 수 있는 끝
+  $('pgCss').textContent = cls==='p-sheet' ? '@page{size:A4 portrait;margin:0}' : '';
+  let end=()=>{ end=()=>{}; undo(); $('pgCss').textContent=''; document.body.className='' };
+  addEventListener('afterprint', ()=>end(), {once:true}); addEventListener('pointerdown', ()=>end(), {once:true}); // 휴대폰은 인쇄창이 뜨기 전에 다음 줄로 넘어가서 닫힌 뒤에 되돌림
+  window.print() }
 $('bPrint').onclick=()=>printIt($('sheetView').hidden ? 'p-script' : 'p-sheet');
 
 // ---------- 링크로 주고받기 (서버 없이 링크 안에 내용을 담음) ----------
@@ -1123,15 +1162,17 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
   if(navigator.share){ try{ await navigator.share({title:'MC_hoon 예식 정보 입력', text:msg}); return }catch(e){ if(e.name==='AbortError') return } }
   try{ await navigator.clipboard.writeText(msg); toast('안내 문구와 링크를 복사했어요. 카톡에 붙여넣으세요') }catch{ prompt('이 내용을 복사해 신랑신부에게 보내세요', msg) } };
 
-// 신랑신부 화면 (shortcut: 신랑신부 화면은 기본 식순 목록을 씀. 내가 바꾼 기본 틀은 반영 안 됨 — 필요하면 링크에 틀 이름을 담도록 확장)
+// 신랑신부 화면. 사회자가 저장한 기본틀(서버)을 받아 두고 씀. 아직 못 받았으면 처음 틀
+const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? t : DEFAULT };
+const cItem = name => { const b=cBase().find(x=>x.name===name); return b ? clone(b) : newItem(name) };
 $('cTime').innerHTML = '<option value="">시간 선택</option>' + Array.from({length:66}, (_,i)=>{ const h=9+(i/6|0), m=i%6*10, v=`${pad(h)}:${pad(m)}`;
   return `<option value="${v}">${h<12?'오전':'오후'} ${h>12?h-12:h}:${pad(m)}</option>` }).join('');
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
-const csFresh = () => ({info:{}, items: DEFAULT.map(({name,on,ask,choice,sel,music})=>({name,on,ask,choice,sel:sel&&[...sel],music,who:''}))});
+const csFresh = () => ({info:{}, items: cBase().map(({name,on,ask,choice,sel,music,etc})=>({name,on,ask,choice,sel:sel&&[...sel],music,etc,who:''}))});
 let cs = store.get('wd-couple4', null) || csFresh();
 // 기본 식순에서 없앤 선택 칸(예: 행진 방식, 플라워샤워)은 예전에 저장된 작성 중 내용에서도 지움
 cs.items.forEach(x=>{ const d=DEFAULT.find(y=>y.name===x.name); if(d && !d.choice){ delete x.choice; delete x.sel } });
-const csItems = () => cs.items.map(x=>{ const b=newItem(x.name); return {...b, ...x, who: x.who || b.who || ''} });
+const csItems = () => cs.items.map(x=>{ const b=cItem(x.name); return {...b, ...x, who: x.who || b.who || ''} });
 const csSave = () => {
   store.set('wd-couple4', cs);
   const items = csItems();
@@ -1192,7 +1233,7 @@ $('cItems').addEventListener('click', e=>{
 });
 $('cAdd').onclick=()=>{
   const n=$('cAddName').value.trim(); if(!n) return toast('추가할 순서 이름을 적어 주세요');
-  const before=clone(cs.items); { const it=newItem(n.slice(0,60)); cs.items.push({name:it.name, on:1, who:'', ask:it.ask}) } $('cAddName').value=''; drawCouple();
+  const before=clone(cs.items); { const it=cItem(n.slice(0,60)); cs.items.push({name:it.name, on:1, who:'', ask:it.ask}) } $('cAddName').value=''; drawCouple();
   undoBar('추가했어요: '+n, cs.items, before, csRedraw);
 };
 $('cSend').onclick=async()=>{
@@ -1252,6 +1293,7 @@ async function pullInbox(){
   const r=await api({a:'list', pw:store.get('wd-skey','')}); ibBusy=false;
   ibOk=!!r.items; if(r.error==='password') return ibDraw('이 브라우저는 받은 예식함에 연결되지 않았어요. 연결된 브라우저에서 설정 → "다른 기기 연결 링크 복사"를 누르고, 그 링크를 여기서 열어 주세요');
   if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요');
+  if(!tplSynced || store.get('wd-tplDirty',0)) syncTpl().then(x=>tplSynced=x!=='net');
   // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
   const was=new Set(store.get('wd-got',[])), got=new Set(store.get('wd-got2',[])), L=list(), names=[], news=[];
   r.items.slice().reverse().forEach(x=>{ if(got.has(x.k)) return; got.add(x.k);
@@ -1262,6 +1304,25 @@ async function pullInbox(){
   if(news.length){ drawBoard(); ibPop(news) }
 }
 $('ibNow').onclick=pullInbox;
+// 기본틀을 서버에 두어 신랑신부 화면과 내 다른 기기에서 같이 씀. wd-tplDirty: 고쳤지만 아직 서버에 못 보냄
+async function syncTpl(){
+  if(!store.get('wd-tplDirty',0)){
+    const r=await api({a:'tpl'}); if(store.get('wd-tplDirty',0)) return syncTpl(); // 받는 사이에 고쳤으면 보내기
+    if(r.tpl?.items?.length){ store.set('wd-tpl', r.tpl.items); if(r.tpl.mc) store.set('wd-mc', r.tpl.mc); return 'ok' }
+    if(!r.ok || !store.get('wd-tpl',null)) return r.error;
+  }
+  const d={mc:store.get('wd-mc',''), items:tpl()}, sent=JSON.stringify(d), r=await api({a:'settpl', pw:store.get('wd-skey',''), d});
+  if(r.ok && sent===JSON.stringify({mc:store.get('wd-mc',''), items:tpl()})) store.set('wd-tplDirty',0);
+  return r.ok ? 'ok' : r.error;
+}
+let tplSynced=false;
+// 신랑신부: 기본틀을 받아 옴. 식순을 아직 안 건드렸을 때만 목록을 바꾸고, 적던 내용은 그대로 둠
+async function pullCoupleTpl(){
+  const r=await api({a:'tpl'}); if(!r.ok) return;
+  const plain=JSON.stringify(cs.items)===JSON.stringify(csFresh().items);
+  store.set('wd-ctpl', r.tpl); if(plain) cs.items=csFresh().items;
+  if(!$('couple').hidden) drawCouple();
+}
 // 새로 받은 예식 팝업
 function ibPop(news){
   $('ibTitle').textContent=`새 예식 ${news.length}건이 도착했어요!`;
@@ -1278,23 +1339,99 @@ $('ibLink').onclick=async()=>{ const u=base()+'#link='+encodeURIComponent(store.
   if(!ibOk) return toast('먼저 이 기기를 연결해 주세요');
   try{ await navigator.clipboard.writeText(u); toast('복사했어요! 내 휴대폰·PC에서만 여세요. 다른 사람에게 보내면 안 돼요') }catch{ prompt('이 링크를 복사하세요 (다른 사람에게 보내지 마세요)', u) } };
 
+// ---------- 맞춤법 확인 ----------
+// 한국어 맞춤법 사전(hunspell-dict-ko)을 버튼을 누를 때 내려받아 이 브라우저 안에서만 검사. 적은 내용은 밖으로 보내지 않음
+// shortcut: 낱말 단위 검사라 문맥(로서/로써 등)은 못 잡음 — 필요하면 유료 맞춤법 서비스 연결
+function spellWorker(){
+  importScripts('https://cdn.jsdelivr.net/npm/hunspell-asm@4.0.2/dist/cjs/lib/browser/hunspell.js');
+  const get=x=>fetch('https://cdn.jsdelivr.net/npm/dictionary-ko@2.0.0/index.'+x).then(r=>{ if(!r.ok) throw Error(r.status); return r.arrayBuffer() });
+  const boot=new Promise((ok,no)=>{ const files=Promise.all([get('aff'),get('dic')]); files.catch(no);
+    const M=Module({onAbort:no, onRuntimeInitialized(){ files.then(([a,d])=>{ M.FS.writeFile('/k.aff',new Uint8Array(a)); M.FS.writeFile('/k.dic',new Uint8Array(d));
+      const n='number', p=s=>M.allocateUTF8(s), h=M.cwrap('Hunspell_create',n,[n,n])(p('/k.aff'),p('/k.dic')), sp=M.cwrap('Hunspell_spell',n,[n,n]), su=M.cwrap('Hunspell_suggest',n,[n,n,n]);
+      ok({spell:w=>{ const q=p(w), r=sp(h,q); M._free(q); return !!r },
+        suggest:w=>{ const q=p(w), o=M._malloc(4), c=su(h,o,q), l=M.getValue(o,'*'); M._free(q); return Array.from({length:c},(_,i)=>M.UTF8ToString(M.getValue(l+i*4,'*')).normalize('NFC')) }}) }).catch(no) }}) });
+  // 사전에 없는 예식 낱말은 받침이 같은 아는 낱말로 바꿔서 조사까지 검사
+  const KNOWN=[[/신랑신부|양가어머님|양가부모님|양가아버님/g,'부모님'],[/화촉점화|축무/g,'점화'],[/성혼선언문/g,'선언문'],[/혼인서약서/g,'서약서'],[/(예물)?교환식/g,'결혼식'],[/플라워샤워|버진로드|포토타임|멘트/g,'노트'],[/화동/g,'활동'],[/무음/g,'물음'],[/(친지|직원|하객|가족)분/g,'친구'],[/면요$/,'면'],[/이끌어갈/,'이끌'],[/^그랬듯이?$/,'그렇듯이'],[/^혹시라도$/,'혹시'],[/^(축가|축사|덕담)자/,'가수']];
+  const split=w=>w.split(/(?=드[리립릴린려렸]|주[시세셔셨신실십]|받[은는])/).filter(Boolean); // "앉아주시면"처럼 붙여 써도 되는 말
+  const jamo=s=>[...s.replace(/ /g,'').normalize('NFD')];
+  const dist=(a,b)=>{ a=jamo(a); b=jamo(b); let r=b.map((_,i)=>i+1); r.unshift(0); a.forEach((x,i)=>{ let d=r[0]; r[0]=i+1; b.forEach((y,j)=>{ const t=r[j+1]; r[j+1]=Math.min(r[j+1]+1, r[j]+1, d+(x!==y)); d=t }) }); return r[b.length] };
+  onmessage=async e=>{ try{ const h=await boot, out={};
+    const good=w=>{ w=KNOWN.reduce((s,[a,b])=>s.replace(a,b), w); return h.spell(w) || (split(w).length>1 && split(w).every(h.spell)) };
+    e.data.forEach(w=>{ if(good(w)) return;
+      const two=[]; for(let i=1;i<w.length;i++) if(w.length>3||i>1||w.length===2) if(good(w.slice(0,i)) && good(w.slice(i))) two.push(w.slice(0,i)+' '+w.slice(i));
+      const p=split(w), near=x=>dist(w,x)<=Math.max(2, jamo(w).length/5), sug=h.suggest(w).filter(near);
+      if(p.length>1){ const tail=p.slice(1).join(''); sug.unshift(...h.suggest(p[0]).map(x=>x+tail).filter(near)) }
+      two.sort((a,b)=>Math.min(...b.split(' ').map(x=>x.length))-Math.min(...a.split(' ').map(x=>x.length))); const sure=two[0]?.split(' ').every(x=>x.length>1); // 두 글자 이상씩 나뉘면 띄어쓰기 문제로 봄
+      const typo=sug.filter(x=>!x.includes(' ')).sort((a,b)=>dist(w,a)-dist(w,b));
+      out[w]=[...new Set(sure ? [two[0], ...typo.slice(0,1)] : [...typo.slice(0,2), ...two.slice(0,1)])] });
+    postMessage(out) }catch(x){ postMessage(null) } };
+}
+// 사전에는 있지만 거의 늘 틀리게 쓴 말
+const SP_RULE = [[/되요/,'돼요'],[/되서/,'돼서'],[/됬/,'됐'],[/몇 일/,'며칠'],[/않(?=하|되|돼|됩|된)/,'안 '],[/ㄹ ?께요|할 께요/,'할게요'],[/어떻해/,'어떡해'],[/금새/,'금세'],[/설레임/,'설렘'],[/왠(?=만|일)/,'웬'],[/바램/,'바람'],[/역활/,'역할'],[/희안/,'희한']];
+const spMask = s => String(s||'').replace(/^\[[^\]]+\]/gm,' ').replace(/[가-힣]*\{[^}]*\}[가-힣]*/g,' '); // {신랑}군 같은 자동 칸과 [옵션]은 건너뜀
+let spW=null;
+function spellAsk(words){
+  return new Promise(ok=>{ const end=r=>{ clearTimeout(h); if(!r){ spW?.terminate(); spW=null } ok(r) }, h=setTimeout(()=>end(null), 60000);
+    try{ spW ||= new Worker(URL.createObjectURL(new Blob([`(${spellWorker})()`],{type:'text/javascript'}))) }catch{ return end(null) }
+    spW.onmessage=e=>end(e.data); spW.onerror=()=>end(null); spW.postMessage(words) });
+}
+// parts: [[보여 줄 이름, 객체, 칸]] · names: 검사하지 않을 이름들 · done(고친 개수)
+let spRun=0;
+async function spellCheck(parts, names, L, info, redraw){
+  const run=++spRun, foc=document.activeElement, close=()=>{ spRun++; $('spBox').hidden=true; foc?.focus() };
+  $('spList').innerHTML=''; $('spFix').hidden=true; $('spMsg').textContent='맞춤법을 확인하는 중이에요… 처음 한 번은 사전을 받느라 조금 걸려요'; $('spBox').hidden=false; $('spClose').focus();
+  $('spClose').onclick=close; $('spBox').onkeydown=e=>{ if(e.key==='Escape') close() };
+  const skip=new Set([...names.flatMap(n=>String(n||'').match(/[가-힣]+/g)||[]), ...store.get('wd-spok',[])]), found=new Map(), words=new Set();
+  const nm=[...skip].filter(n=>n.length>1), isName=w=>skip.has(w) || nm.some(n=>w.startsWith(n) && w.length-n.length<=3 && names.some(x=>String(x||'').includes(n)));
+  parts.forEach(([,o,k])=>{ const t=spMask(o[k]);
+    (t.match(/[가-힣]+/g)||[]).forEach(w=>{ if(w.length>1 && !isName(w)) words.add(w) });
+    SP_RULE.forEach(([a,b])=>(t.match(new RegExp(`[가-힣]*(?:${a.source})[가-힣]*`,'g'))||[]).forEach(m=>{ if(!skip.has(m)){ found.set(m,[m.replace(a,b).trim()]); words.delete(m) } })) });
+  const r=await spellAsk([...words]); if(run!==spRun) return;
+  if(!r) return $('spMsg').textContent='맞춤법 사전을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요';
+  Object.entries(r).forEach(([w,s])=>found.has(w)||found.set(w,s));
+  const reg=w=>new RegExp(`(?<![가-힣}])${w}(?![가-힣{])`,'g'), pick=new Map();
+  const rows=[...found].map(([w,s])=>{ const p=parts.find(([,o,k])=>reg(w).test(spMask(o[k]))); if(!p) return ''; const t=spMask(p[1][p[2]]).replace(/\s+/g,' '), i=t.search(reg(w));
+    return `<div class="sp" data-w="${esc(w)}"><small>${esc(p[0])}</small><p>${i>14?'…':''}${esc(t.slice(Math.max(0,i-14),i))}<mark>${esc(w)}</mark>${esc(t.slice(i+w.length,i+w.length+16))}…</p><div class="acts">${s.map(x=>`<button data-to="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')}<input aria-label="${esc(w)} 직접 고치기" placeholder="직접 입력"><button class="keep">그대로 두기</button></div></div>` }).filter(Boolean);
+  $('spList').innerHTML=rows.join('');
+  const draw=()=>{ const n=$('spList').children.length; $('spMsg').textContent = n ? `확인이 필요한 말 ${n}개예요. 알맞은 말을 고른 뒤 "고치기"를 눌러 주세요. 맞게 쓴 말도 나올 수 있어요` : '틀린 맞춤법을 찾지 못했어요 👍';
+    $('spFix').hidden=!n; $('spFix').disabled=!pick.size; $('spFix').textContent=`고치기${pick.size?` (${pick.size})`:''}` };
+  const set=(row,v)=>{ v ? pick.set(row.dataset.w,v) : pick.delete(row.dataset.w); row.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.to===v)); draw() };
+  $('spList').onclick=e=>{ const row=e.target.closest('.sp'), b=e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('keep')){ store.set('wd-spok',[...new Set([...store.get('wd-spok',[]), row.dataset.w])]); pick.delete(row.dataset.w); row.remove(); return draw() }
+    row.querySelector('input').value=''; set(row, b.getAttribute('aria-pressed')==='true' ? '' : b.dataset.to) };
+  $('spList').oninput=e=>set(e.target.closest('.sp'), e.target.value.trim());
+  $('spFix').onclick=()=>{ const before=clone(L), req=info.req;
+    parts.forEach(([,o,k])=>{ if(!o[k]) return; pick.forEach((v,w)=>o[k]=o[k].replace(reg(w), ()=>v)) });
+    close(); redraw(); undoBar(`맞춤법 ${pick.size}개를 고쳤어요`, L, before, ()=>{ info.req=req; redraw() }) };
+  draw();
+}
+$('bSpell').onclick=()=>{ const on=cur.items.filter(x=>x.on);
+  spellCheck([['요청사항',cur.info,'req'], ...on.flatMap(x=>[[`${x.name} · 식순지`,x,'name'],[`${x.name} · 식순지`,x,'desc'],[`${x.name} · 음원 타이밍`,x,'memo'],[`${x.name} · 음원 타이밍`,x,'memoC'],[`${x.name} · 대본`,x,'script']])],
+    [cur.info.groom,cur.info.bride,cur.info.place,mcOf(cur.info),...cur.items.map(x=>x.who),...DEFAULT.map(x=>x.name)], cur.items, cur.info, ()=>loadForm()) };
+// 신랑신부는 직접 적은 내용만 검사(기본 대본은 사회자 몫)
+$('cSpell').onclick=()=>{ const own=n=>!cBase().some(b=>b.name===n);
+  spellCheck([['요청사항',cs.info,'req'], ...cs.items.filter(x=>x.on).flatMap(x=>[...(own(x.name)?[[`${x.name} · 순서 이름`,x,'name']]:[]),[`${x.name} · 음원 타이밍`,x,'memoC'],[`${x.name} · 입장 방식`,x,'etc'],[`${x.name} · 대본`,x,'script']])],
+    [cs.info.groom,cs.info.bride,cs.info.place,...csItems().map(x=>x.who),...cBase().map(x=>x.name)], cs.items, cs.info, drawCouple) };
+
 // ---------- 식순지 이미지(PNG) 저장 ----------
 function loadH2C(){
   return window.html2canvas ? Promise.resolve() : new Promise((ok,no)=>{ const s=document.createElement('script');
     s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s) });
 }
 const fname = (kind, i, ext) => `${kind}_${i.date||''}_${i.groom||''}_${i.bride||''}.${ext}`;
+// 식순지를 A4 한 장(794×1123px)에 꽉 채움: 들어가는 가장 큰 글자로 키우고, 남는 높이는 줄마다 나눔. 돌려주는 함수를 부르면 원래대로
+function fitA4(el, pad, h=1123){
+  const old=el.getAttribute('style'), [a,b]=el.querySelectorAll('table'), room=h-pad*2-8;
+  el.classList.add('a4'); el.style.cssText+=`;width:794px;max-width:none;height:${h}px;padding:${pad}px;margin:0;box-sizing:border-box;overflow:hidden`;
+  let lo=.4, hi=1.35; for(let i=0;i<9;i++){ const k=(lo+hi)/2; el.style.setProperty('--k',k); a.offsetHeight+b.offsetHeight<=room ? lo=k : hi=k }
+  el.style.setProperty('--k',lo); b.style.height=(room-a.offsetHeight)+'px';
+  return ()=>{ el.classList.remove('a4'); b.style.height=''; old==null ? el.removeAttribute('style') : el.setAttribute('style', old) };
+}
 async function imgFile(el, info){
-  await loadH2C();
-  // 화면 크기와 상관없이 A4 세로(794×1123px, 인쇄용 2배 해상도) 모양으로
-  const old=el.getAttribute('style'); el.style.cssText+=';width:794px;max-width:none;min-height:1123px;padding:38px 34px;box-sizing:border-box';
-  el.classList.add('a4');
-  try{ let canvas = await html2canvas(el, {scale:2, backgroundColor:'#fff', windowWidth:1200});
-    if(canvas.height > 2246){ // 순서가 많아 A4보다 길면 A4 한 장 안에 들어가게 줄임
-      const a4=document.createElement('canvas'); a4.width=1588; a4.height=2246; const g=a4.getContext('2d'), k=2246/canvas.height;
-      g.fillStyle='#fff'; g.fillRect(0,0,1588,2246); g.drawImage(canvas, (1588-canvas.width*k)/2, 0, canvas.width*k, 2246); canvas=a4 }
+  await loadH2C(); const undo=fitA4(el, 12);
+  try{ const canvas = await html2canvas(el, {scale:2, backgroundColor:'#fff', windowWidth:1200});
     const blob = await new Promise(r=>canvas.toBlob(r,'image/png'));
-    return new File([blob], fname('식순지', info, 'png'), {type:'image/png'}) } finally { el.classList.remove('a4'); old==null ? el.removeAttribute('style') : el.setAttribute('style', old) }
+    return new File([blob], fname('식순지', info, 'png'), {type:'image/png'}) } finally { undo() }
 }
 // 대본 → 워드 파일(.doc). 워드·한글에서 열어 고치고 인쇄할 수 있음
 // kind: '대본' 또는 '식순지'. 식순지는 표 모양 그대로 워드로
@@ -1405,6 +1542,7 @@ $('bIcs').onclick=()=>{
 
 console.assert(dec(enc({a:'한글 ♥ test'})).a==='한글 ♥ test', 'link encode/decode');
 route();
+if($('gAdmin').hidden) pullCoupleTpl();
 loadH2C().catch(()=>{}); // 공유할 때 기다리지 않게 이미지 도구를 미리 받아 둠
 }
 </script>
