@@ -74,17 +74,18 @@ button.main:hover{background:#132c59}
 .tb .ck{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:1.5px solid #b3ad9d;background:var(--card);color:transparent;font-weight:800}
 .tb .ck[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .tb .ck::before{content:"✓"}.tb .ck i{display:none}
-@media (min-width:761px){.tb{table-layout:fixed}.tb tr[data-id]{height:66px}.tb th{width:84px}.tb th:nth-child(2){width:190px}.tb th:nth-child(3){width:auto}}
+@media (min-width:761px){.tb{table-layout:fixed}.tb tr[data-id]{height:66px}.tb .k1{width:84px}.tb .k2{width:190px}.tb .k3{width:60px}}
+.tb .rm{width:36px;min-height:36px;padding:0;border:0;background:none;color:#8b8c84;display:inline-grid;place-items:center}.tb .rm:hover{background:#f7e6dc;color:var(--red)}
 .tb .wk{font-size:1.12em}.tb .wk .who{font-size:1.15em}
 @media (min-width:761px){.tb tr.wk[data-id]{height:84px}.tb .wk .ck{width:44px;height:44px}}
-.tb .grp th{text-align:left;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.025em;padding:26px 2px 10px}.tb .grp small{font-size:14px;letter-spacing:0;color:var(--mut);font-weight:400}
+.tb .grp th{text-align:left;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.025em;padding:26px 2px 4px}.tb .grp small{font-size:14px;letter-spacing:0;color:var(--mut);font-weight:400}
 @media (max-width:760px){.tb .grp{display:block;border:0;padding:0;margin:0}.tb .grp th{display:block;padding:10px 2px 8px}}
 .old .tb{opacity:.6}
 .tb tr.just{outline:2px solid var(--c);outline-offset:-2px}
 @media (max-width:760px){.card{grid-template-columns:52px 1fr}.card .side{grid-column:1/3;justify-content:space-between}
   .tb,.tb tbody{display:block}.tb .hd{display:none}
   .tb tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
-  .tb td{border:0;padding:0}.tb td:nth-child(1){text-align:left}.tb td:nth-child(2){grid-column:2/5;text-align:left}.tb td:nth-child(3){grid-column:1/5}
+  .tb td{border:0;padding:0}.tb td:nth-child(1){text-align:left}.tb td:nth-child(2){grid-column:2/4;text-align:left}.tb td:nth-child(3){grid-column:1/5}.tb td:nth-child(8){grid-row:1;grid-column:4;text-align:right;margin:-6px -6px -6px 0}
   .tb .ck{width:100%;height:auto;min-height:38px;border-radius:9px;border:1px solid var(--line2);color:var(--mut);font-size:12.5px;font-weight:700;white-space:nowrap}
   .tb .ck::before{content:none}.tb .ck i{display:inline;font-style:normal}
   .tb .ck[aria-pressed=true]{color:#fff}.tb .ck[aria-pressed=true]::before{content:"✓ "}
@@ -95,6 +96,7 @@ button.main:hover{background:#132c59}
 @media(max-width:900px){#edit{grid-template-columns:minmax(0,1fr)}}
 #form{padding:16px 28px 40px;border-right:1px solid var(--line);background:var(--pale)}
 #out{padding:20px 24px}
+.tp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px}.dt{grid-template-columns:1fr;gap:0}
 .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px 7px 10px;margin-bottom:6px}
 .item.off{opacity:.5}
 .item .top{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,116px) 28px 28px 28px;gap:2px;align-items:center}
@@ -394,7 +396,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <button id="bExport">전체 백업 받기</button>
     <label style="margin:0"><span class="hint">백업 불러오기</span><input id="fImport" type="file" accept=".json"></label>
   </div>
-  <p class="hint">예식 기록은 이 휴대폰/PC의 브라우저에만 저장됩니다. 한 달에 한 번 백업을 받아 두세요.</p>
+  <p class="hint">예식 기록은 이 기기와 내 구글 시트에 저장되고, 연결한 기기끼리 자동으로 맞춰져요. 한 달에 한 번 백업을 받아 두세요.</p>
   </details>
 </section>
 
@@ -407,9 +409,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div><label for="groom">신랑 이름</label><input id="groom"></div>
     <div><label for="bride">신부 이름</label><input id="bride"></div>
   </div>
-  <div class="row">
+  <div class="row dt">
     <div><label for="date">날짜</label><input id="date" type="date" onclick="try{this.showPicker()}catch{}"></div>
-    <div><label for="time">시간</label><input id="time" type="time"></div>
+    <div><label>시간</label><div class="tp" role="group" aria-label="시간"><select data-tp="a" aria-label="오전 오후"></select><select data-tp="h" aria-label="시"></select><select data-tp="m" aria-label="분"></select><input type="hidden" id="time"></div></div>
   </div>
   <label for="place">장소</label><input id="place">
   <label for="req">요청사항</label><input id="req">
@@ -458,9 +460,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div><label for="cGroom">신랑 이름</label><input id="cGroom"></div>
     <div><label for="cBride">신부 이름</label><input id="cBride"></div>
   </div>
-  <div class="row">
+  <div class="row dt">
     <div><label for="cDate">예식 날짜</label><input id="cDate" type="date" onclick="try{this.showPicker()}catch{}"></div>
-    <div><label for="cTime">예식 시간</label><select id="cTime"></select></div>
+    <div><label>예식 시간</label><div class="tp" role="group" aria-label="예식 시간"><select data-tp="a" aria-label="오전 오후"></select><select data-tp="h" aria-label="시"></select><select data-tp="m" aria-label="분"></select><input type="hidden" id="cTime"></div></div>
   </div>
   <label for="cPlace">예식장 이름</label><input id="cPlace">
   <label for="cHall">연회장(식사) 위치</label><input id="cHall">
@@ -792,13 +794,23 @@ const $ = id => document.getElementById(id);
 const FIELDS = ['groom','bride','date','time','place','req'];
 const store = {
   get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{ toast('브라우저 저장 실패') } }
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{ toast('브라우저 저장 실패') } if(k==='wd-list') store.onList?.() }
 };
+// 시간 고르기: 오전·오후 / 시 / 분(10분 단위) → 숨은 칸에 "13:30"으로 넣음
+const tpOpts = (n, a) => `<option value="">${n}</option>` + a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+document.querySelectorAll('.tp').forEach(p=>{ const [a,h,m]=p.querySelectorAll('select'), out=p.querySelector('input');
+  a.innerHTML=tpOpts('오전/오후',[['0','오전'],['12','오후']]); h.innerHTML=tpOpts('시',Array.from({length:12},(_,i)=>[i+1,i+1+'시'])); m.innerHTML=tpOpts('분',[0,10,20,30,40,50].map(x=>[String(x).padStart(2,'0'),String(x).padStart(2,'0')+'분']));
+  p.addEventListener('input', e=>{ if(e.target===out) return; e.stopPropagation(); // 시만 고르면 예식이 많은 시간대로 오전·오후를 채움(9~11시 오전)
+    if(e.target===h && h.value){ if(!a.value) a.value=h.value>=9&&h.value<=11?'0':'12'; if(!m.value) m.value='00' }
+    out.value = a.value && h.value && m.value ? String(h.value%12 + +a.value).padStart(2,'0')+':'+m.value : ''; out.dispatchEvent(new Event('input',{bubbles:true})) }) });
+function tpDraw(id){ const out=$(id), [a,h,m]=out.parentNode.querySelectorAll('select'), [H,M]=(out.value||'').split(':'); if(!M){ if(!(a.value&&h.value&&m.value)) return; a.value=h.value=m.value=''; return }
+  if(![...m.options].some(o=>o.value===M)) m.add(new Option(M+'분',M)); // 예전에 적은 10분 단위가 아닌 시간
+  a.value=+H<12?'0':'12'; h.value=(+H%12)||12; m.value=M }
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 바꾼 뒤 5초 동안 "되돌리기·닫기". L은 바뀐 목록, before는 바뀌기 전 복사본
-function undoBar(msg, L, before, redraw){
-  const b=$('undoBar'); $('ubMsg').textContent=msg; b.hidden=false; clearTimeout(b._h); b._h=setTimeout(()=>b.hidden=true, 5000);
+function undoBar(msg, L, before, redraw, ms=5000){
+  const b=$('undoBar'); $('ubMsg').textContent=msg; b.hidden=false; clearTimeout(b._h); b._h=setTimeout(()=>b.hidden=true, ms);
   $('ubUndo').onclick=()=>{ L.splice(0, L.length, ...before); redraw(); b.hidden=true; toast('되돌렸어요') };
   $('ubClose').onclick=()=>b.hidden=true;
 }
@@ -895,7 +907,7 @@ function show(v){
   $('nav').hidden = v==='couple';
   $('hTitle').textContent = v==='couple' ? '예식 정보 입력' : '결혼식 식순지·대본 만들기';
   $('nBoard').setAttribute('aria-pressed', v==='board'); $('nEdit').setAttribute('aria-pressed', v==='edit');
-  if(v==='board'){ drawBoard(); pullInbox() } if(v==='edit') loadForm(); if(v==='couple') drawCouple();
+  if(v==='board'){ drawBoard(); pullInbox() } if(v==='edit'){ loadForm(); if(!ibOk) pullInbox() } if(v==='couple') drawCouple();
   scrollTo(0,0);
 }
 // 입장 확인. shortcut: 정적 사이트라 확인은 브라우저 안에서만 함(코드를 아는 사람이 소스를 뜯으면 우회 가능). 예식 기록은 각자 브라우저에만 있어 남이 볼 수는 없음. 더 막으려면 서버 로그인 필요
@@ -952,16 +964,18 @@ function drawBoard(){
     return `<tr class="${shade} ${inWk(c)?'wk':''}" data-id="${esc(c.id)}"><td><span class="dd ${n!==null&&n>=0&&n<=7?'hot':''}">${n===null?'미정':n===0?'D-DAY':n>0?'D-'+n:'끝남'}</span></td>
       <td class="nw">${ds?`${y}.${m}.${day} <b class="${w===6?'sat':w===0?'sun':''}">${'일월화수목금토'[w]}</b> `:''}<b>${esc(c.info.time||'')}</b></td>
       <td class="l"><button class="who">${esc(title(c))}</button><span class="hint">${esc(c.info.place||'장소 미정')}</span></td>
-      ${STATUS.map(([k,l])=>`<td><button class="ck" data-s="${k}" aria-pressed="${!!c.status?.[k]}" aria-label="${esc(title(c))} ${l}"><i>${l}</i></button></td>`).join('')}</tr>`;
+      ${STATUS.map(([k,l])=>`<td><button class="ck" data-s="${k}" aria-pressed="${!!c.status?.[k]}" aria-label="${esc(title(c))} ${l}"><i>${l}</i></button></td>`).join('')}<td><button class="rm" aria-label="${esc(title(c))} 예식 삭제" title="예식 삭제"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>`;
   };
   const table = (r, groups=[['',r]]) => { const ms=[...new Set(r.map(c=>(c.info.date||'').slice(0,7)))]; // 같은 달은 같은 음영, 달이 바뀌면 번갈아
-    return `<table class="tb"><tr class="hd"><th>디데이</th><th>날짜 · 시간</th><th class="l">신랑신부</th>${STATUS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${groups.filter(([,g])=>g.length).map(([name,g])=>(name?`<tr class="grp"><th colspan="7">${name} <small>${g.length}건</small></th></tr>`:'')+g.map(c=>row(c, c.info.date?'m'+ms.indexOf(c.info.date.slice(0,7))%2:'')).join('')).join('')}</table>` };
+    const hd=`<tr class="hd"><th>디데이</th><th>날짜 · 시간</th><th class="l">신랑신부</th>${STATUS.map(([,l])=>`<th>${l}</th>`).join('')}<th>삭제</th></tr>`;
+    return `<table class="tb"><colgroup><col class="k1"><col class="k2"><col>${'<col class="k1">'.repeat(STATUS.length)}<col class="k3"></colgroup>${groups.filter(([,g])=>g.length).map(([name,g])=>(name?`<tr class="grp"><th colspan="8">${name} <small>${g.length}건</small></th></tr>`:'')+hd+g.map(c=>row(c, c.info.date?'m'+ms.indexOf(c.info.date.slice(0,7))%2:'')).join('')).join('')}</table>` };
   const open=$('list').querySelector('.old')?.open; // 체크할 때 접히지 않게
   $('list').innerHTML = (rows.length ? table(rows, [['이번 주 예식', rows.filter(inWk)], ['그다음 예식', rows.filter(c=>!inWk(c))]]) : '<p class="hint">앞으로 예정된 예식이 없어요. "+ 직접 작성"을 누르거나, 신랑신부에게 링크를 보내세요.</p>')
     + (old.length ? `<details class="more old" ${open?'open':''}><summary>지난 예식 ${old.length}건</summary>${table(old)}</details>` : '');
 }
 $('list').addEventListener('click', e=>{
   const b=e.target.closest('button'), id=e.target.closest('tr')?.dataset.id; if(!b||!id) return;
+  if(b.classList.contains('rm')) return delWed(id);
   const L=list(), c=L[id];
   if(b.classList.contains('who')){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
   c.status={...c.status, [b.dataset.s]: c.status?.[b.dataset.s]?0:1}; store.set('wd-list',L);
@@ -986,7 +1000,7 @@ $('bDemoDel').onclick=()=>{ const L=list(); Object.keys(L).filter(k=>k.startsWit
 
 // ---------- 작성 화면 ----------
 function loadForm(){
-  FIELDS.forEach(f => $(f).value = cur.info[f] ?? '');
+  FIELDS.forEach(f => $(f).value = cur.info[f] ?? ''); tpDraw('time');
   drawStatus(); drawItems(); render();
 }
 function drawStatus(){ $('eStatus').innerHTML = STATUS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${!!cur.status?.[k]}">${l}</button>`).join('') }
@@ -1077,8 +1091,7 @@ $('bSave').onclick=()=>{
   addEventListener('hashchange', ()=>{ const tr=[...document.querySelectorAll('#list tr[data-id]')].find(r=>r.dataset.id===id); if(!tr) return;
     const d=tr.closest('details'); if(d) d.open=true; tr.classList.add('just'); tr.scrollIntoView({block:'center'}) }, {once:true});
   location.hash='board'; toast(`${title(cur)} 예식을 저장했어요`) };
-$('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
-  if(confirm(`"${title(cur)}" 예식을 삭제할까요? 되돌릴 수 없어요.`)){ delete L[cur.id]; store.set('wd-list',L); cur=fresh(); location.hash='board' } };
+$('bDel').onclick=()=>delWed(cur.id);
 
 // "[옵션]문장" 줄은 그 옵션을 골랐을 때만 남김 ("[문 뒤|계단]"처럼 여러 개 가능)
 function pickLines(s, it){
@@ -1173,8 +1186,6 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
 // 신랑신부 화면. 사회자가 저장한 기본틀(서버)을 받아 두고 씀. 아직 못 받았으면 처음 틀
 const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? t : DEFAULT };
 const cItem = name => { const b=cBase().find(x=>x.name===name); return b ? clone(b) : newItem(name) };
-$('cTime').innerHTML = '<option value="">시간 선택</option>' + Array.from({length:66}, (_,i)=>{ const h=9+(i/6|0), m=i%6*10, v=`${pad(h)}:${pad(m)}`;
-  return `<option value="${v}">${h<12?'오전':'오후'} ${h>12?h-12:h}:${pad(m)}</option>` }).join('');
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
 const csFresh = () => ({info:{}, items: cBase().map(({name,on,ask,choice,sel,music,etc})=>({name,on,ask,choice,sel:sel&&[...sel],music,etc,who:''}))});
 let cs = store.get('wd-couple4', null) || csFresh();
@@ -1192,8 +1203,7 @@ $('cTabSheet').onclick=()=>cTab(true); $('cTabScript').onclick=()=>cTab(false);
 $('eJump').onclick=()=>$('out').scrollIntoView({behavior:'smooth'});
 $('cJump').onclick=()=>$('cSide').scrollIntoView({behavior:'smooth'});
 function drawCouple(){
-  const t0=cs.info.time; if(t0 && ![...$('cTime').options].some(o=>o.value===t0)) $('cTime').add(new Option(t0, t0)); // 예전에 적은 10분 단위가 아닌 시간
-  Object.entries(CF).forEach(([id,k])=>$(id).value=cs.info[k]??'');
+  Object.entries(CF).forEach(([id,k])=>$(id).value=cs.info[k]??''); tpDraw('cTime');
   const items=csItems();
   $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q${it.on?'':' off'}">
       <div class="line"><input type="checkbox" data-i="${i}" ${it.on?'checked':''} aria-label="${esc(it.name)} 넣기" style="width:20px;height:20px;flex:none"><button class="nm" data-ed="${i}" aria-expanded="${cOpen.has(it)}" title="눌러서 이름·비고 수정">${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</button>
@@ -1288,28 +1298,97 @@ function mergeCouple(d){
   return [c, old, items.filter(x=>x.mine&&x.on).map(x=>x.name)];
 }
 
-// ---------- 받은 예식함 (구글 시트) ----------
+// ---------- 받은 예식 + PC·휴대폰 맞추기 (구글 시트) ----------
+// 기기마다 마지막으로 맞춘 모습(wd-base)을 기억해 두고, 그 뒤 이 기기에서 바뀐 칸만 보냄. 두 기기가 같은 예식을 고쳐도 서로 다른 칸이면 둘 다 남음
+const hashOf = o => { let a=5381, b=52711; for(const ch of JSON.stringify(o)){ const n=ch.charCodeAt(0); a=Math.imul(a,33)^n; b=Math.imul(b,31)^n } return (a>>>0).toString(36)+(b>>>0).toString(36) };
+const baseOf = (c,v) => ({v, info:c.info, status:c.status||{}, items:hashOf(c.items), rx:c.rx||''});
+const keysOf = (...o) => [...new Set(o.flatMap(x=>Object.keys(x||{})))];
+const isDemo = c => c.id.startsWith('demo');
+const isDirty = (c,b) => !b || c.rx!==undefined && c.rx!==b.rx || hashOf(c.items)!==b.items || keysOf(c.info,b.info).some(k=>(c.info[k]??'')!==(b.info[k]??'')) || keysOf(c.status,b.status).some(k=>!!c.status?.[k]!==!!b.status[k]);
+// 내 것(l)과 서버 것(r) 합치기. b: 마지막으로 맞춘 모습. 한 번도 맞춘 적 없으면 서버 것을 쓰고 빈칸만 내 것으로 채움(체크는 어느 쪽이든 되어 있으면 유지)
+function mergeSync(l, b, r){
+  const pick = (k, f) => Object.fromEntries(keysOf(l[k],r[k]).map(x=>[x, f(l[k]?.[x], b?.[k]?.[x], r[k]?.[x])]));
+  const ticks = c => Object.values(c.status||{}).filter(Boolean).length;
+  return {...r, info: pick('info', (x,y,z)=> b ? ((x??'')!==(y??'') ? x : z) : (z||x)), status: pick('status', (x,y,z)=> b ? (!!x!==!!y ? x : z) : (x||z)),
+    items: (b ? hashOf(l.items)!==b.items : ticks(l)>ticks(r)) ? l.items : r.items};
+}
+const sameWed = (a,b) => ['groom','bride','date'].every(k=>(a.info[k]||'')===(b.info[k]||'')) && !!(a.info.groom||a.info.bride);
 const API = 'https://script.google.com/macros/s/AKfycbwHiOeIWYGmjtjdy0Qa4Iqs9d9vUxbv6RrfYY5gZ2L0nyM81nPmiXIEUPHlKokF5yMXwQ/exec';
 // text/plain이라 브라우저 사전 확인(CORS) 없이 보냄
 const api = b => fetch(API, {method:'POST', body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({error:'net'}));
 const ibDraw = msg => { $('ibMsg').textContent=msg };
-let ibBusy=false;
+const tooBig = new Set(); // 너무 길어 서버에 못 넣은 예식
+const unsynced = () => { const B=store.get('wd-base',{}); return Object.values(list()).filter(c=>!isDemo(c) && !tooBig.has(c.id) && isDirty(c,B[c.id])) };
+const pendingSync = () => unsynced().length || store.get('wd-del',[]).length || store.get('wd-gotNew',[]).length;
+// 서버에서 온 바뀐 예식을 이 기기에 넣음. 다른 기기가 새로 받은 예식은 돌려주어 팝업으로 알림
+function applySync(r, sent){
+  const L=list(), B=store.get('wd-base',{}), news=[], first=!store.get('wd-v',0); let goneCur=false;
+  if(first) store.set('wd-before', L); // 처음 맞추기 전 모습을 한 번 남겨 둠
+  Object.entries(r.ok).forEach(([id,v])=>{ if(sent[id]) B[id]=baseOf(sent[id],v); else delete B[id] });
+  const del=store.get('wd-del',[]).filter(id=>!(id in r.ok)); store.set('wd-del', del);
+  r.changes.forEach(({id,v,d})=>{
+    if(!d){ if(L[id]){ delete L[id]; if(cur.id===id) goneCur=true } delete B[id]; return }
+    if(del.includes(id)) return;
+    let l=L[id];
+    if(!l){ l=Object.values(L).find(c=>!B[c.id] && !isDemo(c) && sameWed(c,d)); if(l){ delete L[l.id]; if(cur.id===l.id) cur.id=id } } // 두 기기에 따로 있던 같은 예식은 하나로
+    if(!first && d.rx && d.rx!==l?.rx) news.push(id);
+    L[id]={...(l ? mergeSync(l,B[id],d) : d), id}; B[id]=baseOf(d,v) });
+  store.set('wd-base',B); store.set('wd-list',L); store.set('wd-v', r.v);
+  if(goneCur){ cur=fresh(); store.set('wd-last',''); if(!$('edit').hidden){ toast('다른 기기에서 삭제한 예식이에요'); location.hash='board' } }
+  const m=L[cur.id]; if(m && JSON.stringify([m.info,m.items,m.status])!==JSON.stringify([cur.info,cur.items,cur.status])){
+    cur.info=m.info; cur.status=m.status; cur.rx=m.rx; cur.items.splice(0, cur.items.length, ...m.items); if(!$('edit').hidden) loadForm() }
+  return news.map(id=>L[id]);
+}
+// 신랑신부가 새로 보낸 예식을 목록에 넣음
+function takeInbox(items){
+  // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
+  const was=new Set(store.get('wd-got',[])), got=new Set(store.get('wd-got2',[])), L=list(), news=[], fromNow=[];
+  items.slice().reverse().forEach(x=>{ if(got.has(x.k)){ fromNow.push(x.k); return } got.add(x.k); fromNow.push(x.k);
+    try{ if(!x.d?.i || !Array.isArray(x.d.t)) return; const [c,old]=mergeCouple(x.d); if(old && was.has(x.k)) return; // 번호가 겹쳐 사라졌던 예식만 다시 받음
+      if(!old) c.id='r'+x.k; c.rx=x.k; // 두 기기가 동시에 받아도 같은 예식이 되게
+      L[c.id]=c; store.set('wd-list',L); if(cur.id===c.id){ cur=c; if(!$('edit').hidden) loadForm() } news.push(c) }catch{} });
+  store.set('wd-got2',[...got]); store.set('wd-gotNew',[...new Set([...store.get('wd-gotNew',[]), ...fromNow])]);
+  return news;
+}
+const popupOpen = () => ['seBox','tplBox','spBox'].some(id=>!$(id).hidden); // 팝업에서 고치는 중에는 내용을 바꾸지 않음
+let ibBusy=false, ibAgain=false, syncT=0;
 async function pullInbox(){
-  if(ibBusy) return; ibBusy=true; ibDraw('확인 중…');
+  if(ibBusy){ ibAgain=true; return } ibBusy=true; ibAgain=false; tooBig.clear(); ibDraw('확인 중…');
   // 비밀번호를 적지 않게: 첫 기기가 추측할 수 없는 열쇠를 만들어 서버에 등록. 응답을 못 받아도 잃지 않게 먼저 저장
   if(!store.get('wd-skey','')) store.set('wd-skey', crypto.randomUUID());
-  const r=await api({a:'list', pw:store.get('wd-skey','')}); ibBusy=false;
+  const pw=store.get('wd-skey',''), news=[]; let r, old=false;
+  try{ for(let n=0;n<8;n++){
+    const v=store.get('wd-v',0), B=store.get('wd-base',{}), sent={}, got=store.get('wd-gotNew',[]);
+    // 처음에는 받기만 해서 같은 예식을 하나로 합친 뒤 보냄
+    const put = n===0 && !v ? [] : unsynced().slice(0,40).map(c=>{ const d=clone({info:c.info, items:c.items, status:c.status||{}, rx:c.rx||''}); sent[c.id]=d; return {id:c.id, b:B[c.id]?.v||0, d} });
+    r = await api({a:'sync', pw, v, put, del:store.get('wd-del',[]), got});
+    if(r.error==='unknown'){ old=true; r=await api({a:'list', pw}); if(r.items) news.push(...takeInbox(r.items)); break } // 구글 시트가 아직 예전 코드
+    if(!r.changes) break;
+    while(popupOpen()) await new Promise(ok=>setTimeout(ok,500));
+    if(r.v<v){ store.set('wd-v',0); store.set('wd-base',{}); continue } // 시트를 비웠으면 처음부터 다시
+    r.big.forEach(id=>tooBig.add(id));
+    store.set('wd-gotNew', store.get('wd-gotNew',[]).filter(k=>!got.includes(k)));
+    news.push(...applySync(r, sent), ...takeInbox(r.items));
+    if(!pendingSync()) break;
+  } }finally{ ibBusy=false }
   ibOk=!!r.items; if(r.error==='password') return ibDraw('이 브라우저는 받은 예식함에 연결되지 않았어요. 연결된 브라우저에서 설정 → "다른 기기 연결 링크 복사"를 누르고, 그 링크를 여기서 열어 주세요');
-  if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요');
+  if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요. 고친 내용은 이 기기에 저장돼 있어요');
   if(!tplSynced || store.get('wd-tplDirty',0)) syncTpl().then(x=>tplSynced=x!=='net');
-  // shortcut: 받은 번호를 기기마다 기억(시트는 지우지 않음) — 시트가 수백 건 넘으면 오래된 줄 정리
-  const was=new Set(store.get('wd-got',[])), got=new Set(store.get('wd-got2',[])), L=list(), names=[], news=[];
-  r.items.slice().reverse().forEach(x=>{ if(got.has(x.k)) return; got.add(x.k);
-    try{ if(!x.d?.i || !Array.isArray(x.d.t)) return; const [c,old]=mergeCouple(x.d); if(old && was.has(x.k)) return; // 번호가 겹쳐 사라졌던 예식만 다시 받음
-      L[c.id]=c; store.set('wd-list',L); if(cur.id===c.id) cur=c; names.push(title(c)); news.push(c) }catch{} });
-  store.set('wd-got2',[...got]);
-  ibDraw(`받은 예식함 · ${hm(new Date())} 확인 · ${names.length?'새로 받음: '+names.join(', '):'새로 온 예식 없음'}`);
-  if(news.length){ drawBoard(); ibPop(news) }
+  const L=list(), fresh_=[...new Map(news.map(c=>[c.id,L[c.id]])).values()].filter(Boolean);
+  ibDraw(`${old ? '받은 예식함' : 'PC·휴대폰 맞춤'} · ${hm(new Date())} 확인${fresh_.length?' · 새로 받음: '+fresh_.map(title).join(', '):''}${old?' · 기기 맞춤은 구글 시트 코드를 바꾸면 켜져요':''}${tooBig.size?' · 대본이 너무 길어 이 기기에만 있는 예식 '+tooBig.size+'건':''}`);
+  if(!$('board').hidden){ drawBoard(); if(fresh_.length) ibPop(fresh_) } else if(fresh_.length) toast('새 예식이 도착했어요: '+fresh_.map(title).join(', '));
+  if(ibAgain || !old && pendingSync()) syncSoon();
+}
+// 고치면 2초 뒤에 보냄 (글자를 치는 동안에는 기다림)
+const syncSoon = () => { clearTimeout(syncT); syncT=setTimeout(()=>{ if(ibOk && isAdmin() && pendingSync()) pullInbox() }, 2000) };
+store.onList = syncSoon;
+// 예식 삭제: 바로 지우고 7초 동안 되돌릴 수 있음. 다른 기기에서도 지워짐
+function delWed(id){
+  const L=list(), c=L[id]; if(!c) return toast('저장된 예식이 아니에요');
+  const wasCur=cur.id===id; delete L[id]; if(!isDemo(c)) store.set('wd-del',[...new Set([...store.get('wd-del',[]), id])]);
+  if(wasCur){ cur=fresh(); store.set('wd-last','') }
+  store.set('wd-list',L); if($('board').hidden) location.hash='board'; else drawBoard();
+  undoBar(`"${title(c)}" 예식을 삭제했어요`, [], [], ()=>{ store.set('wd-del', store.get('wd-del',[]).filter(x=>x!==id)); store.set('wd-list',{...list(), [id]:c}); if(!$('board').hidden) drawBoard() }, 7000);
 }
 $('ibNow').onclick=pullInbox;
 // 기본틀을 서버에 두어 신랑신부 화면과 내 다른 기기에서 같이 씀. wd-tplDirty: 고쳤지만 아직 서버에 못 보냄
@@ -1341,7 +1420,7 @@ $('ibClose').onclick=()=>$('ibBox').hidden=true;
 $('ibBox').addEventListener('keydown', e=>{ if(e.key==='Escape') $('ibBox').hidden=true });
 $('ibList').onclick=e=>{ const id=e.target.closest('button')&&e.target.closest('.card')?.dataset.id; if(!id) return;
   $('ibBox').hidden=true; cur=list()[id]; store.set('wd-last',id); location.hash='edit' };
-const ibTick=()=>{ if(!$('board').hidden && !document.hidden) pullInbox() };
+const ibTick=()=>{ if((!$('board').hidden || !$('edit').hidden && ibOk) && !document.hidden) pullInbox() };
 setInterval(ibTick, 30000); document.addEventListener('visibilitychange', ibTick); // 현황판을 켜 두면 30초마다, 다시 돌아오면 바로 확인
 $('ibLink').onclick=async()=>{ const u=base()+'#link='+encodeURIComponent(store.get('wd-skey',''));
   if(!ibOk) return toast('먼저 이 기기를 연결해 주세요');
