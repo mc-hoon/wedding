@@ -36,7 +36,7 @@ button.main:hover{background:#132c59}
 .wrap{max-width:1240px;margin:auto;padding:24px 28px 60px}
 [hidden]{display:none!important}
 #board,#edit,#couple{scroll-margin-top:200px} /* 주소의 #board로 열 때 메뉴가 가려지지 않게 */
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:30}
 
 /* 현황판 */
 .month{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -80,12 +80,27 @@ button.main:hover{background:#132c59}
 @media(max-width:900px){#edit{grid-template-columns:minmax(0,1fr)}}
 #form{padding:16px 28px 40px;border-right:1px solid var(--line);background:var(--pale)}
 #out{padding:20px 24px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:4px}
-.item.off{opacity:.45}
-.item .top{display:grid;grid-template-columns:24px 1fr 90px 30px 30px 30px;gap:4px;align-items:center}
-.item .top button{min-height:30px;padding:0}
-.item details{margin-top:2px;}
-.item summary{cursor:pointer;color:var(--mut)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px 7px 10px;margin-bottom:6px}
+.item.off{opacity:.5}
+.item .top{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,116px) 28px 28px 28px;gap:2px;align-items:center}
+.item .top input:not([type=checkbox]){border-color:transparent;background:none;padding:5px 6px}
+.item .top input[data-k=name]{font-weight:600}.item .top input[data-k=who]{font-size:13px}
+@media screen and (min-width:901px){#out{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}} /* 왼쪽을 길게 내려도 미리보기가 따라옴 */
+.item .top input:not([type=checkbox]):hover,.item .top input:not([type=checkbox]):focus{border-color:var(--line2);background:#fff}
+.item .top button{min-height:30px;padding:0;border:0;background:none;color:#8b8c84;font-size:12px}
+.item .top button:hover{background:var(--soft);color:var(--c)}.item .top button[data-a=del]:hover{background:#f7e6dc;color:var(--red)}
+.item details{margin:0 0 0 32px}
+.item summary{cursor:pointer;color:var(--mut);font-size:13px}
+button.gray{background:#dedbd1;border-color:#dedbd1}button.gray:hover{background:#d0ccc0}
+.three{display:grid;grid-template-columns:repeat(3,1fr)}.two{display:grid;grid-template-columns:1fr 1fr}
+.three button{padding:0 4px;white-space:nowrap}
+#form h2{margin:28px 0 8px}#form label,#tplBox label{font-size:13.5px}#form .hint{margin:0 0 10px;font-size:13.5px}
+#eStatus{display:grid;grid-template-columns:repeat(4,1fr)}#eStatus button{padding:0 2px;white-space:nowrap}
+#bDel{border:0;background:none;color:var(--red);padding:0;margin-top:14px;font-weight:500}#bDel:hover{text-decoration:underline}
+.savebar{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px -28px -40px;padding:12px 28px;background:var(--pale);border-top:1px solid var(--line)}
+.savebar button{min-height:46px;font-size:15px}
+.outbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;max-width:794px;margin:0 auto 14px}
+.outbar .tabs,.outbar .acts{margin:0}
 .opts{display:flex;flex-wrap:wrap;gap:2px 16px}
 .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 .opts .etc{flex-basis:100%;max-width:340px;margin-top:4px}
@@ -93,7 +108,6 @@ button.main:hover{background:#132c59}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.item .top input{padding:5px 8px}
 
 /* 신랑신부 화면 */
 #couple{max-width:1400px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:32px;align-items:start}
@@ -117,8 +131,8 @@ button.main:hover{background:#132c59}
 #couple .q .opt{display:flex;gap:6px;align-items:center;color:var(--ink);margin:2px 0 0;min-height:28px}
 #couple .q b{display:block;margin-bottom:2px}
 
-#items .item,#cItems .q{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#items input,#items textarea,#items select,#cItems input,#cItems textarea{user-select:text;-webkit-user-select:text;cursor:auto}
+#items .item,#tplItems .item,#cItems .q{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#items input,#items textarea,#items select,#tplItems input,#tplItems textarea,#tplItems select,#cItems input,#cItems textarea{user-select:text;-webkit-user-select:text;cursor:auto}
 #couple .q .line button.nm{flex:1;width:auto;text-align:left;background:none;border:0;color:var(--ink);font:inherit;min-height:30px;padding:0 4px;cursor:pointer}
 #couple .q .line button.nm:hover{color:var(--c);text-decoration:underline}
 #couple .q .edit{border-top:1px dashed var(--line);margin:4px 0 6px 30px;padding-top:4px}
@@ -127,7 +141,7 @@ button.main:hover{background:#132c59}
 .mine{display:inline-block;font-size:12px;font-weight:600;color:#7a4b16;background:#f7ecdc;border-radius:6px;padding:0 6px;margin-left:6px}
 #couple .q details{margin:2px 0 4px}#couple .q summary{cursor:pointer;color:var(--c)}
 #couple .q textarea{min-height:120px}
-#undoBar{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;background:var(--ink);color:#fff;padding:8px 10px 8px 14px;border-radius:10px;box-shadow:0 4px 16px #0004;white-space:nowrap}
+#undoBar{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;background:var(--ink);color:#fff;padding:8px 10px 8px 14px;border-radius:10px;box-shadow:0 4px 16px #0004;white-space:nowrap}
 #undoBar[hidden]{display:none}#undoBar button{min-height:32px;padding:0 10px}
 #inbox{border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}
 .dot{width:7px;height:7px;border-radius:50%;background:#4c8a6a;flex:none}
@@ -193,13 +207,15 @@ mark{background:var(--hl);color:#000;font-weight:700}
   #gate>*{padding-left:16px;padding-right:16px}#gate .doors{padding:0 16px}}
 
 .se{float:right;min-height:26px;padding:0 8px;font-size:13px;font-weight:600;margin-top:-2px}
-#seBox,#ibBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#seBox,#ibBox,#tplBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #seBox[hidden]{display:none}
-#seBox .panel,#ibBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
+#seBox .panel,#ibBox .panel,#tplBox .panel{background:var(--bg);border-radius:14px;padding:20px;width:100%;max-width:680px;max-height:92vh;overflow:auto}
 #seBox h3{margin:0 0 4px}#seBox textarea{width:100%;min-height:45vh}
 #ibBox[hidden]{display:none}
+#tplBox .panel{padding-bottom:0}#tplBox h3{font-size:19px;margin:0 0 4px}#tplBox .hint{margin:0 0 8px}#tplItems{margin-top:14px}
+#tplBox .acts{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:12px -20px 0;padding:12px 20px}
 #ibList .card{grid-template-columns:1fr auto}
-#seBox .acts,#ibBox .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
+#seBox .acts,#ibBox .acts,#tplBox .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}#seBox .acts button[hidden]{display:none}
 #shareBox{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 #shareBox[hidden]{display:none}
 .sbIn{background:#fff;border-radius:14px;padding:14px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}
@@ -218,6 +234,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
   #nav:not([hidden]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
   #nav button{padding:0 2px;font-size:13.5px;height:44px;white-space:nowrap}
   .wrap,#form,#out,#couple{padding:16px}
+  .savebar{margin:14px -16px -16px;padding:10px 16px}.outbar>*{width:100%}.outbar .tabs button{flex:1}
   #out .sheet,#out .script,#cSide{padding:8px}
   #cForm .lead strong{font-size:24px}
   .month{gap:4px;flex-wrap:nowrap}
@@ -225,7 +242,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
   .card .side{grid-column:1/3;justify-content:space-between}
   #out .acts{display:grid;grid-template-columns:1fr 1fr}
   #out .acts button{padding:0 4px;font-size:13.5px}
-  #eJump{display:block;position:fixed;right:10px;bottom:10px;z-index:5;box-shadow:0 2px 8px #0003}
+  #eJump{display:block}.savebar{grid-template-columns:1fr 1fr 1.4fr}.savebar button{padding:0 4px;white-space:nowrap}
+  .item .top{grid-template-columns:24px minmax(0,1fr) 28px 28px 28px}.item .top input[data-k=who]{grid-row:2;grid-column:2/-1;padding-top:0}
   .sheet:not(.a4) table{font-size:14px;margin-bottom:8px}
   .sheet:not(.a4) td,.sheet:not(.a4) th{padding:5px 5px;border-width:1px}
   .sheet:not(.a4) th{font-size:14px;letter-spacing:0}
@@ -237,7 +255,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 }
 @media print{
   .se{display:none!important}
-  header,#form,.tabs,.acts,#toast,#board,#couple{display:none!important}
+  header,#form,.outbar,.tabs,.acts,#toast,#board,#couple{display:none!important}
   #edit{display:block}#out{padding:0}
   body.p-sheet #scriptView,body.p-script #sheetView{display:none!important}
   body.p-sheet #sheetView,body.p-script #scriptView{display:block!important}
@@ -289,6 +307,16 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <div class="acts"><button id="seReset" style="margin-right:auto">원래 대본으로</button><button id="seCancel">취소</button><button class="main" id="seSave">저장</button></div>
   </div>
 </div>
+<div id="tplBox" hidden role="dialog" aria-modal="true" aria-labelledby="tplTitle">
+  <div class="panel">
+    <h3 id="tplTitle">기본틀 수정하기</h3>
+    <p class="hint">새 예식을 만들거나 "식순 초기화"를 누르면 이 틀이 들어가요. 이미 저장한 예식은 바뀌지 않아요.</p>
+    <label for="tplMc">대본에 넣을 사회자 이름</label><input id="tplMc" maxlength="20">
+    <div id="tplItems"></div>
+    <button id="tplAdd">+ 순서 추가</button>
+    <div class="acts"><button id="tplFirst" style="margin-right:auto">처음 틀로</button><button id="tplCancel">취소</button><button class="main" id="tplSave">저장</button></div>
+  </div>
+</div>
 <div id="shareBox" hidden role="dialog" aria-modal="true" aria-label="식순지 공유">
   <div class="sbIn">
     <p id="sbMsg"></p>
@@ -332,9 +360,8 @@ mark{background:var(--hl);color:#000;font-weight:700}
 <!-- ===== 작성 화면 ===== -->
 <div id="edit" hidden>
 <section id="form">
-  <h2>진행 상황</h2>
-  <div class="chips" id="eStatus"></div>
-  <h2>1. 기본 정보</h2>
+  <div class="chips" id="eStatus" role="group" aria-label="진행 상황"></div>
+  <h2>기본 정보</h2>
   <div class="row">
     <div><label for="groom">신랑 이름</label><input id="groom"></div>
     <div><label for="bride">신부 이름</label><input id="bride"></div>
@@ -345,49 +372,39 @@ mark{background:var(--hl);color:#000;font-weight:700}
   </div>
   <label for="place">장소</label><input id="place">
   <label for="req">요청사항</label><input id="req">
-  <div class="row">
-    <div><label for="mc">사회자</label><input id="mc"></div>
-    <div><label for="hall">연회장 위치</label><input id="hall"></div>
-  </div>
-  <div class="row">
-    <div><label for="arrive">사회자 도착(분 전)</label><input id="arrive" type="number"></div>
-    <div><label for="dur">예식 길이(분)</label><input id="dur" type="number"></div>
-  </div>
-  <button class="main" data-done style="width:100%;min-height:46px;margin-top:14px">저장하고 예식 현황에 넣기</button>
 
-  <h2>2. 식순 체크</h2>
-  <p class="hint">체크한 순서만 들어갑니다. 화촉점화는 드롭다운, 신부입장은 체크로 고르면 대본이 맞춰 바뀝니다. 대본에서 "[옵션]문장" 줄은 그 옵션을 골랐을 때만 들어가요. ▲▼로 순서 변경, 오른쪽 칸은 비고(담당). "메모·대본 펼치기"에서 식순지 설명, 음원 타이밍(노란 음영), 대본을 고칩니다. 대본의 {신랑} {신부} {사회자} {담당} {연회장} {날짜}는 자동으로 바뀝니다.</p>
+  <h2>식순</h2>
+  <p class="hint">체크한 순서만 들어가요. 줄을 잡고 끌면 순서가 바뀝니다.</p>
   <div id="items"></div>
-  <div class="acts">
+  <div class="acts three">
     <button id="bAdd">+ 순서 추가</button>
-    <button id="bTpl">지금 식순·대본을 기본 틀로 저장</button>
-    <button id="bReset">기본 틀 초기화</button>
+    <button id="bReset">식순 초기화</button>
+    <button class="gray" id="bTpl">기본틀 수정하기</button>
   </div>
 
-  <h2>3. 일정</h2>
-  <div class="acts">
-    <button class="main" id="bGcal">구글 캘린더에 등록</button>
-    <button id="bIcs">네이버 캘린더용 파일(.ics)</button>
+  <h2>캘린더 등록</h2>
+  <div class="acts two">
+    <button id="bGcal">구글 캘린더</button>
+    <button id="bIcs">네이버 캘린더(.ics)</button>
   </div>
-  <p class="hint">.ics 파일에는 알림(하루 전, 2시간 전)이 들어 있어 휴대폰 캘린더 알림으로 받습니다.</p>
-  <button class="main" data-done style="width:100%;min-height:46px;margin-top:14px">저장하고 예식 현황에 넣기</button>
-  <div class="acts"><button id="bDel">이 예식 삭제</button></div>
+  <button id="bDel">이 예식 삭제</button>
+  <div class="savebar"><button id="eJump">미리보기 ↓</button><button id="bTemp">임시저장</button><button class="main" id="bSave">저장</button></div>
 </section>
 <section id="out">
+  <div class="outbar">
   <div class="tabs">
     <button id="tSheet" aria-pressed="true">식순지</button>
     <button id="tScript" aria-pressed="false">대본</button>
   </div>
   <div class="acts">
-    <button class="main" id="bPrint">인쇄/PDF</button>
+    <button id="bPrint">인쇄/PDF</button>
     <button id="bImg">이미지저장</button>
     <button id="bDoc">워드저장</button>
     <button id="bKakao">공유하기</button>
   </div>
-  <p class="hint">위에서 고른 탭(식순지 또는 대본)이 인쇄·저장·공유됩니다.</p>
+  </div>
   <div id="sheetView" class="sheet"></div>
   <div id="scriptView" class="script" hidden></div>
- <button class="main" id="eJump">식순지·대본 보기 ↓</button>
 </section>
 </div>
 
@@ -731,7 +748,7 @@ const CHECK = `{도착} 도착하기 (예식 {분}분 전)
 조명 암전 상태 확인 (대본이 안 보일 정도로 어두운 곳이 있음)`;
 
 const $ = id => document.getElementById(id);
-const FIELDS = ['groom','bride','date','time','place','req','mc','hall','arrive','dur'];
+const FIELDS = ['groom','bride','date','time','place','req'];
 const store = {
   get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{ toast('브라우저 저장 실패') } }
@@ -762,7 +779,7 @@ function sortable(box, sel, getL, redraw){
     const move=ev=>{
       if(!on){ if(Math.hypot(ev.clientX-x0, ev.clientY-y0) < 6) return; if(touch) return end(); start(ev.clientY) }
       put(ev.clientY);
-      if(ev.clientY<40) scrollBy(0,-12); else if(ev.clientY>innerHeight-40) scrollBy(0,12);
+      const pn=box.closest('.panel'), edge=pn?100:40; if(ev.clientY<edge) (pn||window).scrollBy(0,-12); else if(ev.clientY>innerHeight-edge) (pn||window).scrollBy(0,12);
       const over=document.elementFromPoint(r0.left+8, ev.clientY)?.closest(sel); if(!over || over===row || over.parentNode!==box) return;
       const r=over.getBoundingClientRect(); box.insertBefore(row, ev.clientY < r.top+r.height/2 ? over : over.nextSibling) };
     const noScroll=ev=>{ if(on) ev.preventDefault() };
@@ -804,7 +821,7 @@ function dateText(info){
   const d=when(info); if(!d) return '';
   return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})${info.time?' '+hm(d):''}`;
 }
-const title = c => `${c.info.groom||'?'} ♥ ${c.info.bride||'?'}`;
+const title = c => [c.info.groom, c.info.bride].filter(Boolean).join(' ♥ ') || '이름 미정';
 function save(){
   if(!(cur.info.groom || cur.info.bride || cur.info.date)) return; // 빈 예식은 목록에 안 넣음
   const L=list(); L[cur.id]=cur; store.set('wd-list',L); store.set('wd-last',cur.id);
@@ -933,8 +950,8 @@ function loadForm(){
 }
 function drawStatus(){ $('eStatus').innerHTML = STATUS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${!!cur.status?.[k]}">${l}</button>`).join('') }
 $('eStatus').onclick=e=>{ const k=e.target.dataset.s; if(!k) return; cur.status={...cur.status,[k]:cur.status?.[k]?0:1}; drawStatus(); save() };
-function drawItems(){
-  $('items').innerHTML = cur.items.map((it,i)=>`
+// 식순 목록 편집 (작성 화면·기본틀 팝업 공용). withScript면 대본 칸도 보임
+const itemsHtml = (L, withScript) => L.map((it,i)=>`
   <div class="item ${it.on?'':'off'}" data-i="${i}">
     <div class="top">
       <input type="checkbox" data-k="on" ${it.on?'checked':''} aria-label="포함">
@@ -944,56 +961,80 @@ function drawItems(){
     </div>
     ${it.mine?'<div class="mine" style="margin:2px 0 0 28px">💬 신랑신부가 대본을 고쳤어요. 확인해 주세요</div>':''}
     ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
-    <details><summary>메모 펼치기</summary>
+    <details><summary>${withScript?'설명·음원·대본':'설명·음원'}</summary>
       <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(it.desc||'')}</textarea>
       <label>음원 타이밍 (노란 음영)</label><textarea data-k="memo" rows="2" style="min-height:0">${esc(it.memo||'')}</textarea>
       <label><input type="checkbox" data-k="star" ${it.star?'checked':''} style="width:auto;height:auto"> 번호 대신 ★ 표시</label>
+      ${withScript?`<label>대본</label><textarea data-k="script">${esc(it.script||'')}</textarea>`:''}
     </details>
   </div>`).join('');
-}
-$('items').addEventListener('input', e=>{
-  if(e.target.dataset.c!==undefined){ setChoice(cur.items, e.target); return render() }
-  if(e.target.dataset.etc!==undefined){ cur.items[e.target.dataset.etc].etc=e.target.value.slice(0,100); return render() }
-  const box=e.target.closest('.item'), k=e.target.dataset.k; if(!box||!k) return;
-  const i=+box.dataset.i, it=cur.items[i];
+const drawItems = () => $('items').innerHTML = itemsHtml(cur.items);
+function itemEditor(box, getL, draw, changed){
+const redraw=()=>{ draw(); changed() };
+box.addEventListener('input', e=>{
+  if(e.target.dataset.c!==undefined){ setChoice(getL(), e.target); return changed() }
+  if(e.target.dataset.etc!==undefined){ getL()[e.target.dataset.etc].etc=e.target.value.slice(0,100); return changed() }
+  const row=e.target.closest('.item'), k=e.target.dataset.k; if(!row||!k) return;
+  const i=+row.dataset.i, it=getL()[i];
   it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.value;
-  if(k==='on') box.classList.toggle('off', !it.on);
-  render();
+  if(k==='on') row.classList.toggle('off', !it.on);
+  changed();
 });
-$('items').addEventListener('change', e=>{
+box.addEventListener('change', e=>{
   if(e.target.dataset.k!=='name') return;
-  const it=cur.items[+e.target.closest('.item').dataset.i];
-  if(!it.script?.trim()){ const n=newItem(it.name); Object.assign(it, {script:n.script, ask:it.ask||n.ask, who:it.who||n.who}); drawItems(); render(); toast('대본을 채웠어요: '+it.name) }
+  const it=getL()[+e.target.closest('.item').dataset.i];
+  if(!it.script?.trim()){ const n=newItem(it.name); Object.assign(it, {script:n.script, ask:it.ask||n.ask, who:it.who||n.who}); redraw(); toast('대본을 채웠어요: '+it.name) }
 });
-$('items').addEventListener('click', e=>{
+box.addEventListener('click', e=>{
   const a=e.target.dataset.a; if(!a) return;
-  const i=+e.target.closest('.item').dataset.i, L=cur.items, before=clone(L), name=L[i].name;
+  const i=+e.target.closest('.item').dataset.i, L=getL(), before=clone(L), name=L[i].name;
   if(a==='up' && i>0) [L[i-1],L[i]]=[L[i],L[i-1]];
   if(a==='down' && i<L.length-1) [L[i+1],L[i]]=[L[i],L[i+1]];
   if(a==='del') L.splice(i,1);
-  const redraw=()=>{ drawItems(); render() }; redraw();
+  redraw();
   if(JSON.stringify(L)!==JSON.stringify(before)) undoBar(a==='del' ? `"${name}" 순서를 지웠어요` : `"${name}" 순서를 옮겼어요`, L, before, redraw);
 });
+sortable(box, '.item', getL, redraw);
+}
+const redrawItems = () => { drawItems(); render() };
+itemEditor($('items'), ()=>cur.items, drawItems, ()=>render());
 $('scriptView').addEventListener('click', e=>{
   const b=e.target.closest('[data-se]'); if(!b) return;
   const L=cur.items, it=L[+b.dataset.se], redraw=()=>{ drawItems(); render() };
   const done = (v, msg)=>{ const before=clone(L); it.script=v; redraw(); undoBar(msg, L, before, redraw) };
   openSE(it.name, it.script||'', v=>done(v, `"${it.name}" 대본을 저장했어요`), baseScript(it.name)!==it.script ? ()=>done(baseScript(it.name), `"${it.name}" 대본을 원래대로 돌렸어요`) : null);
 });
-sortable($('items'), '.item', ()=>cur.items, ()=>{ drawItems(); render() });
-$('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; if(e.target.id==='mc') store.set('wd-mc', e.target.value); render() } });
-$('bAdd').onclick = ()=>{ const before=clone(cur.items); cur.items.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); const redraw=()=>{ drawItems(); render() }; redraw();
-  undoBar('새 순서를 추가했어요. 이름을 바꾸면 대본이 자동으로 채워져요', cur.items, before, redraw) };
-$('bTpl').onclick = ()=>{ store.set('wd-tpl', cur.items.map(x=>({...x, who: x.ask?'':x.who}))); toast('기본 틀로 저장했어요. 새 예식부터 적용됩니다') };
-$('bReset').onclick = ()=>{ if(confirm('기본 틀을 처음 상태로 되돌릴까요? (저장된 예식은 그대로)')){ try{localStorage.removeItem('wd-tpl')}catch{} toast('기본 틀 초기화 완료') } };
+$('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; render() } });
+const addItem = (L, redraw) => { const before=clone(L); L.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); redraw();
+  undoBar('새 순서를 추가했어요. 이름을 바꾸면 대본이 자동으로 채워져요', L, before, redraw) };
+$('bAdd').onclick = ()=>addItem(cur.items, redrawItems);
+$('bReset').onclick = ()=>{ if(!confirm('이 예식의 식순과 대본을 기본틀로 되돌릴까요? 고친 내용은 사라져요.')) return;
+  const L=cur.items, before=clone(L); L.splice(0, L.length, ...tpl()); redrawItems(); undoBar('기본틀로 되돌렸어요', L, before, redrawItems) };
+
+// ---------- 기본틀 수정 팝업 (저장을 눌러야 반영) ----------
+let tplL=[], tplWas='';
+const drawTpl = () => $('tplItems').innerHTML = itemsHtml(tplL, true);
+const tplNow = () => JSON.stringify([tplL, $('tplMc').value]);
+const tplClose = () => { $('tplBox').hidden=true; $('undoBar').hidden=true; document.body.style.overflow=''; $('bTpl').focus() };
+const tplCancel = () => { if(tplNow()===tplWas || confirm('고친 내용을 저장하지 않고 닫을까요?')) tplClose() };
+itemEditor($('tplItems'), ()=>tplL, drawTpl, ()=>{});
+$('bTpl').onclick = ()=>{ tplL=tpl(); $('tplMc').value=store.get('wd-mc','')||cur.info.mc||''; tplWas=tplNow(); drawTpl(); $('undoBar').hidden=true; $('tplBox').hidden=false; document.body.style.overflow='hidden'; $('tplBox').firstElementChild.scrollTop=0; $('tplMc').focus() };
+$('tplAdd').onclick = ()=>{ addItem(tplL, drawTpl); $('tplItems').lastElementChild.querySelector('[data-k=name]').select() };
+$('tplFirst').onclick = ()=>{ const before=clone(tplL); tplL.splice(0, tplL.length, ...clone(DEFAULT)); drawTpl(); undoBar('처음 틀을 불러왔어요. 저장을 눌러야 바뀝니다', tplL, before, drawTpl) };
+$('tplCancel').onclick = tplCancel;
+$('tplBox').addEventListener('keydown', e=>{ if(e.key==='Escape') tplCancel() });
+$('tplSave').onclick = ()=>{ if(!tplL.length) return toast('순서를 하나 이상 넣어 주세요');
+  store.set('wd-tpl', tplL); store.set('wd-mc', $('tplMc').value.trim()); tplClose(); render(); toast('기본틀을 저장했어요') };
+
 // 신랑신부가 안 보낸 예식을 사회자가 직접 적어 현황에 넣기
-$('form').addEventListener('click', e=>{ if(!e.target.closest('[data-done]')) return;
+$('bTemp').onclick=()=>{ const i=cur.info; if(!i.groom?.trim() && !i.bride?.trim()){ toast('신랑 또는 신부 이름을 적어 주세요'); return $('groom').focus() } save(); toast('임시저장했어요. 이어서 작성하세요') };
+$('bSave').onclick=()=>{
   const i=cur.info, id=cur.id; if(!i.groom?.trim() && !i.bride?.trim()){ toast('신랑 또는 신부 이름을 적어 주세요'); return $('groom').focus() }
   if(i.groom && i.bride && i.date && i.time && i.place) cur.status={info:1, ...cur.status}; // 다 채웠으면 '정보' 체크. 사회자가 직접 끈 것은 그대로
   save();
   addEventListener('hashchange', ()=>{ const tr=[...document.querySelectorAll('#list tr[data-id]')].find(r=>r.dataset.id===id); if(!tr) return;
     const d=tr.closest('details'); if(d) d.open=true; tr.classList.add('just'); tr.scrollIntoView({block:'center'}) }, {once:true});
-  location.hash='board'; toast(`${title(cur)} 예식을 현황에 넣었어요`) });
+  location.hash='board'; toast(`${title(cur)} 예식을 저장했어요`) };
 $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 예식이 아니에요');
   if(confirm(`"${title(cur)}" 예식을 삭제할까요? 되돌릴 수 없어요.`)){ delete L[cur.id]; store.set('wd-list',L); cur=fresh(); location.hash='board' } };
 
@@ -1001,6 +1042,7 @@ $('bDel').onclick=()=>{ const L=list(); if(!L[cur.id]) return toast('저장된 �
 function pickLines(s, it){
   return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
 }
+const mcOf = i => store.get('wd-mc','') || i.mc || ''; // 사회자 이름은 기본틀 팝업에서 한 번만 적음
 const memoOf = it => it.memoC ? '★'+it.memoC : pickLines(it.memo, it).trim();
 const sub = (t, hl) => t ? t.split('\n').filter(Boolean).map(l=>`<div class="sub">${hl?`<mark>${esc(l)}</mark>`:esc(l)}</div>`).join('') : '';
 // 식순지 표 (사회자 화면·신랑신부 미리보기 공용). 설명은 검정, 음원 타이밍만 노란 음영
@@ -1019,7 +1061,7 @@ function fill(s, it, i=cur.info){
   s = pickLines(s, it);
   const d=when(i), day = d ? `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일` : blank;
   return s.replaceAll('{날짜}', day).replaceAll('{신랑}', i.groom||blank).replaceAll('{신부}', i.bride||blank)
-          .replaceAll('{사회자}', i.mc||blank).replaceAll('{연회장}', i.hall||'00층')
+          .replaceAll('{사회자}', mcOf(i)||blank).replaceAll('{연회장}', i.hall||'00층')
           .replaceAll('{담당}', it?.who||blank).replaceAll('{순서}', it?.name||'');
 }
 // 대본 보기 좋게: 빈 줄·진행 지시(괄호로 시작)마다 단락을 나누고, 문장마다 줄을 바꿈. 글자는 그대로
@@ -1038,7 +1080,7 @@ function scriptHtml(i, items, check, edit){
   const d=when(i), arr = d && i.time ? hm(new Date(d - (+i.arrive||40)*60000)) : '예식 40분 전까지';
   const row=(k,v)=>`<tr><th>${k}</th><td>${esc(v||'')}</td></tr>`;
   let n=0;
-  return `<table class="info">${row('신랑 ♥ 신부', `${i.groom||''} ♥ ${i.bride||''}`)}${row('일시', dateText(i))}${row('장소', i.place)}${row('연회장', i.hall)}${row('사회자', i.mc)}${row('요청사항', i.req)}</table>` +
+  return `<table class="info">${row('신랑 ♥ 신부', `${i.groom||''} ♥ ${i.bride||''}`)}${row('일시', dateText(i))}${row('장소', i.place)}${i.hall?row('연회장', i.hall):''}${mcOf(i)?row('사회자', mcOf(i)):''}${row('요청사항', i.req)}</table>` +
    (check ? `<h3>확인 사항</h3>
    <div class="chk">${lines(CHECK.replace('{도착}', arr).replace('{분}', i.arrive||40))}</div>` : '') +
    items.filter(x=>x.on).map(it=>{ const no = it.star ? '★' : n++, flow = pickLines(it.desc||'', it).trim(); return `<h3><span class="no">${no}</span> ${esc(label(it))}${whoOf(it)?` <span style="font-weight:400">— ${esc(whoOf(it))}</span>`:''}${check&&it.mine?'<span class="mine">💬 신랑신부 수정</span>':''}${edit?`<button class="se" data-se="${items.indexOf(it)}">수정</button>`:''}</h3>
