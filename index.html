@@ -1597,7 +1597,9 @@ function download(name, text, type){
 $('bExport').onclick=()=>download(`식순대본_백업_${todayStr()}.json`, JSON.stringify({list:list(), tpl:store.get('wd-tpl',null)},null,1), 'application/json');
 $('fImport').onchange=async e=>{
   try{ const j=JSON.parse(await e.target.files[0].text()); if(!j.list) throw 0;
-    store.set('wd-list', {...list(), ...j.list}); if(j.tpl) store.set('wd-tpl', j.tpl); drawBoard(); toast('백업을 불러왔어요');
+    const L=list(), add=Object.values(j.list).filter(c=>c?.id && c.info && !L[c.id] && !Object.values(L).some(x=>sameWed(x,c))); // 이미 있는 예식은 지금 내용을 그대로 둠
+    add.forEach(c=>L[c.id]=c); store.set('wd-del', store.get('wd-del',[]).filter(id=>!L[id])); store.set('wd-list', L); if(j.tpl) store.set('wd-tpl', j.tpl); drawBoard();
+    toast(add.length ? `예식 ${add.length}건을 되살렸어요` : '백업에 있는 예식이 이미 모두 있어요');
   }catch{ toast('백업 파일이 아니에요') }
   e.target.value='';
 };
