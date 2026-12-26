@@ -1078,7 +1078,9 @@ function drawMoney(){
   drawSum(); $('mWedBox').hidden = mY==='all';
   const w=W.filter(c=>c.info.date.startsWith(mY)), g=G.filter(x=>mY==='all'||x.d.startsWith(mY)), md=d=>`${mY==='all'?d.slice(0,4)+'.':''}${+d.slice(5,7)}/${+d.slice(8)}`;
   const box=(c,k,l)=>`<td><input class="amt" inputmode="numeric" maxlength="13" data-f="${k}" value="${num(c.info[k])?won(num(c.info[k])):''}" placeholder="0" aria-label="${esc(title(c))} ${l}"></td>`;
-  $('mWed').innerHTML = w.length ? `<table class="mt"><tr><th class="l">예식</th><th>비용</th><th>계약금</th><th>잔금</th></tr>${w.map(c=>`<tr data-id="${esc(c.id)}"><td class="l"><button class="who">${esc(title(c))}</button><span class="hint">${md(c.info.date)} ${esc(c.info.time||'')}</span></td>${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="rest">${won(num(c.info.fee)-num(c.info.dep))}</td></tr>`).join('')}</table>` : '<p class="hint">이 해에는 예식이 없어요.</p>';
+  const wt=r=>`<table class="mt"><tr><th class="l">예식</th><th>비용</th><th>계약금</th><th>잔금</th></tr>${r.map(c=>`<tr data-id="${esc(c.id)}"><td class="l"><button class="who">${esc(title(c))}</button><span class="hint">${md(c.info.date)} ${esc(c.info.time||'')}</span></td>${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="rest">${won(num(c.info.fee)-num(c.info.dep))}</td></tr>`).join('')}</table>`;
+  const nx=w.filter(c=>c.info.date>=now), od=w.filter(c=>c.info.date<now), op=$('mWed').querySelector('details')?.open; // 지난 예식은 접어 둠
+  $('mWed').innerHTML = (nx.length ? wt(nx) : `<p class="hint">${w.length?'앞으로 남은 예식이 없어요.':'이 해에는 예식이 없어요.'}</p>`) + (od.length ? `<details class="more" style="margin-top:10px" ${op?'open':''}><summary>지난 예식 ${od.length}건</summary>${wt(od)}</details>` : '');
   if(!$('mD').value) $('mD').value=now;
   $('mNs').innerHTML=[...new Set(['숨고 충전', ...G.map(x=>x.n)])].map(n=>`<option value="${esc(n)}">`).join('');
   $('mLog').innerHTML = g.length ? `<table class="mt">${g.map(x=>`<tr><td class="l" style="white-space:nowrap">${md(x.d)}</td><td class="l">${esc(x.n)}${x.t==='in'?' <span class="hint" style="display:inline">기타 수입</span>':''}</td><td class="${x.t==='out'?'out':''}">${x.t==='out'?'-':'+'}${won(x.a)}</td><td style="width:52px"><button data-x="${esc(x.k)}" aria-label="${esc(x.n)} 지우기" style="min-width:36px;padding:0">✕</button></td></tr>`).join('')}</table>` : '<p class="hint">아직 적은 지출이 없어요.</p>';
@@ -1712,9 +1714,16 @@ function download(name, text, type){
 $('bExport').onclick=()=>download(`식순대본_백업_${todayStr()}.json`, JSON.stringify({list:list(), tpl:store.get('wd-tpl',null)},null,1), 'application/json');
 $('fImport').onchange=async e=>{
   try{ const j=JSON.parse(await e.target.files[0].text()); if(!j.list) throw 0;
-    const L=list(), add=Object.values(j.list).filter(c=>c?.id && c.info && !L[c.id] && !Object.values(L).some(x=>sameWed(x,c))); // 이미 있는 예식은 지금 내용을 그대로 둠
-    add.forEach(c=>L[c.id]=c); store.set('wd-del', store.get('wd-del',[]).filter(id=>!L[id])); store.set('wd-list', L); if(j.tpl) store.set('wd-tpl', j.tpl); drawBoard();
-    toast(add.length ? `예식 ${add.length}건을 되살렸어요` : '백업에 있는 예식이 이미 모두 있어요');
+    const L=list(), had=Object.values(L).filter(c=>c.id!==MID); let add=0, filled=0; // 이미 있는 예식은 지금 내용을 그대로 두고 빈 금액만 채움
+    Object.values(j.list).forEach(c=>{ if(!c?.id || !c.info) return;
+      if(c.id===MID){ L[MID] ||= {...c, info:{}}; Object.entries(c.info).forEach(([k,v])=>{ if(!(k in L[MID].info)){ L[MID].info[k]=v; filled++ } }); return }
+      if(L[c.id]) return;
+      const e=had.find(x=>sameWed(x,c) || c.info.groom && x.info.date===c.info.date && [x.info.groom,x.info.bride].includes(c.info.groom));
+      if(!e){ L[c.id]=c; add++; return }
+      ['fee','dep'].forEach(k=>{ if(!e.info[k] && c.info[k]){ e.info[k]=c.info[k]; filled++ } }) });
+    if(L[cur.id]) cur=L[cur.id];
+    store.set('wd-del', store.get('wd-del',[]).filter(id=>!L[id])); store.set('wd-list', L); if(j.tpl) store.set('wd-tpl', j.tpl); drawBoard();
+    toast(add||filled ? `예식 ${add}건과 금액 ${filled}칸을 넣었어요` : '백업에 있는 내용이 이미 모두 있어요');
   }catch{ toast('백업 파일이 아니에요') }
   e.target.value='';
 };
