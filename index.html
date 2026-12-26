@@ -92,7 +92,7 @@ button.main:hover{background:#132c59}
 }
 
 /* 정산 */
-#mYears button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#mYears button[aria-pressed=true],#mKind button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .msum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .msum div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;color:var(--mut)}
 .msum b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -100,9 +100,11 @@ button.main:hover{background:#132c59}
 .mt th{color:var(--mut);font-size:13px;font-weight:600;padding:8px 6px}.mt td{border-top:1px solid var(--line);padding:8px 6px}
 .mt th,.mt td{text-align:right;white-space:nowrap}.mt .l{text-align:left;white-space:normal}.mt .out{color:var(--red)}
 .mt .who{all:unset;word-break:keep-all;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}.mt .who:focus-visible{outline:2px solid var(--c)}
-.mt .hint{display:block;font-size:13px}.amt{text-align:right}.mt .amt{width:118px}
+.mt .hint{display:block;font-size:13px}.mt tbody{scroll-margin-top:70px}.mt .mh th{background:var(--sub);color:var(--ink);font-size:16px;padding:10px 8px;border-top:1px solid var(--line2)}.mt .mh span{float:right;font-size:13.5px;font-weight:600;color:var(--mut)}.mt .dt{text-align:left}.mt .hint .d{display:none}
+.amt{text-align:right}.mt .amt{width:118px}
 #mAdd{display:grid;grid-template-columns:120px 160px 1fr 140px auto;gap:6px;margin:8px 0}
-@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}.mt .amt{width:82px;padding:8px 6px;font-size:14px}}
+@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}.mt .amt{width:82px;padding:8px 6px;font-size:14px}.mt .dt{display:none}.mt .hint .d{display:inline}.mt .hint{word-break:keep-all;overflow-wrap:anywhere}.mt .mh span{float:none;display:block;font-size:13px}}
+@media (max-width:380px){.mt th,.mt td{padding:8px 2px;font-size:13px}.mt .amt{width:70px;padding:8px 4px;font-size:13px}}
 
 /* 작성 화면 */
 #edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
@@ -428,8 +430,7 @@ mark{background:var(--hl);color:#000;font-weight:700}
 <section id="money" class="wrap" hidden>
   <div class="acts" id="mYears" role="group" aria-label="연도 고르기"></div>
   <div class="msum" id="mSum" aria-live="polite"></div>
-  <div id="mWedBox"><h2>예식 금액</h2><div id="mWed"></div></div>
-  <h2>지출 · 기타 수입</h2>
+  <h2>지출 · 기타 수입 적기</h2>
   <form id="mAdd">
     <select id="mT" aria-label="종류"><option value="out">지출</option><option value="in">기타 수입</option></select>
     <input id="mD" type="date" aria-label="날짜" required>
@@ -437,8 +438,10 @@ mark{background:var(--hl);color:#000;font-weight:700}
     <input id="mA" inputmode="numeric" maxlength="13" placeholder="금액" aria-label="금액" class="amt" required>
     <button class="main">추가</button>
   </form>
+  <details class="more" id="mMonBox"><summary><span id="mMonT"></span> 보기</summary><div id="mMon"></div></details>
+  <h2>세부내역</h2>
+  <div class="acts" id="mKind" role="group" aria-label="세부내역 고르기"></div>
   <div id="mLog"></div>
-  <h2 id="mMonT"></h2><div id="mMon"></div>
   <p class="hint">금액은 사회자 화면에만 보여요. 신랑신부 화면·식순지·대본에는 나오지 않아요.</p>
 </section>
 
@@ -1053,7 +1056,7 @@ $('bNew').onclick=()=>{ cur=fresh(); store.set('wd-last',''); location.hash='edi
 // ---------- 정산 ----------
 // 예식 금액은 예식의 info.fee·info.dep, 장부는 wd-list의 'money' 한 줄에 칸마다 한 건씩(기기 둘이 동시에 적어도 둘 다 남게)
 // shortcut: 장부 한 줄은 구글 시트 한 칸(4만5천 자)이라 약 400건까지, 넘을 것 같으면 연도별로 나누기
-let mY='', mPick=false; // mPick: 연도를 직접 골랐으면 새 자료가 와도 그대로 둠
+let mY='', mK='all', mPick=false; // mPick: 연도를 직접 골랐으면 새 자료가 와도 그대로 둠
 const num = v => +String(v??'').replace(/\D/g,'').slice(0,10) || 0, won = n => n.toLocaleString('ko-KR');
 const ledger = () => Object.entries(list()[MID]?.info||{}).flatMap(([k,v])=>{ try{ const x=JSON.parse(v); return x && /^\d{4}-\d\d-\d\d$/.test(x.d) ? [{k, d:x.d, t:x.t==='in'?'in':'out', n:String(x.n??''), a:num(x.a)}] : [] }catch{ return [] } }).sort((a,b)=>b.d.localeCompare(a.d));
 const setLedger = (k,v) => { const L=list(); L[MID] ||= {id:MID, info:{}, items:[], status:{}}; L[MID].info[k]=v; store.set('wd-list',L) }; // 지울 때는 빈 글자
@@ -1067,36 +1070,44 @@ function drawSum(){
   const y=mY==='all'?'':mY, W=mWeds().filter(c=>c.info.date.startsWith(y)), G=ledger().filter(g=>g.d.startsWith(y)), R=sums(W,G,y?7:4);
   const T=R.reduce((t,[,x])=>({n:t.n+x.n, in:t.in+x.in, out:t.out+x.out}), {n:0,in:0,out:0}), empty=W.filter(c=>!num(c.info.fee)).length;
   $('mSum').innerHTML=`<div>수입<b>${won(T.in)}</b></div><div>지출<b>${won(T.out)}</b></div><div>이익<b>${won(T.in-T.out)}</b></div>`;
-  const line=(l,x)=>`<tr><td class="l">${l}</td><td>${x.n}건</td><td>${won(x.in)}</td><td class="out">${won(x.out)}</td><td><b>${won(x.in-x.out)}</b></td></tr>`;
+  const line=(l,x,k)=>`<tr><td class="l">${k?`<button class="who" data-go="${esc(k)}">${l}</button>`:l}</td><td>${x.n}건</td><td>${won(x.in)}</td><td class="out">${won(x.out)}</td><td><b>${won(x.in-x.out)}</b></td></tr>`;
   $('mMonT').textContent = y ? '월별 정리' : '연도별 정리';
-  $('mMon').innerHTML = (R.length ? `<table class="mt"><tr><th class="l">${y?'월':'연도'}</th><th>예식</th><th>수입</th><th>지출</th><th>이익</th></tr>${R.map(([k,x])=>line(y?+k.slice(5)+'월':k+'년',x)).join('')}${line('<b>합계</b>',T)}</table>` : '<p class="hint">아직 적은 금액이 없어요.</p>') + (empty?`<p class="hint">금액을 안 적은 예식 ${empty}건은 0원으로 계산했어요.</p>`:'');
+  sums(W,G,7).forEach(([k,x])=>{ const h=$('mh'+k); if(h) h.textContent=`수입 ${won(x.in)} · 지출 ${won(x.out)} · 이익 ${won(x.in-x.out)}` });
+  $('mMon').innerHTML = (R.length ? `<table class="mt"><tr><th class="l">${y?'월':'연도'}</th><th>예식</th><th>수입</th><th>지출</th><th>이익</th></tr>${R.map(([k,x])=>line(y?+k.slice(5)+'월':k+'년',x,k)).join('')}${line('<b>합계</b>',T)}</table>` : '<p class="hint">아직 적은 금액이 없어요.</p>') + (empty?`<p class="hint">금액을 안 적은 예식 ${empty}건은 0원으로 계산했어요.</p>`:'');
 }
 function drawMoney(){
   const W=mWeds(), G=ledger(), now=todayStr(), ys=[...new Set([now, ...W.map(c=>c.info.date), ...G.map(g=>g.d)].map(d=>d.slice(0,4)))].sort();
   if(!mPick || mY!=='all' && !ys.includes(mY)) mY=(W.find(c=>c.info.date>=now)?.info.date||now).slice(0,4); // 처음에는 다음 예식이 있는 해
   $('mYears').innerHTML=[...ys.map(y=>[y,y+'년']),['all','전체']].map(([v,l])=>`<button data-y="${v}" aria-pressed="${v===mY}">${l}</button>`).join('');
-  drawSum(); $('mWedBox').hidden = mY==='all';
-  const w=W.filter(c=>c.info.date.startsWith(mY)), g=G.filter(x=>mY==='all'||x.d.startsWith(mY)), md=d=>`${mY==='all'?d.slice(0,4)+'.':''}${+d.slice(5,7)}/${+d.slice(8)}`;
+  const y=mY==='all'?'':mY, dn=d=>`${+d.slice(5,7)}/${+d.slice(8)} ${'일월화수목금토'[new Date(d+'T00:00').getDay()]||''}`;
   const box=(c,k,l)=>`<td><input class="amt" inputmode="numeric" maxlength="13" data-f="${k}" value="${num(c.info[k])?won(num(c.info[k])):''}" placeholder="0" aria-label="${esc(title(c))} ${l}"></td>`;
-  const wt=r=>`<table class="mt"><tr><th class="l">예식</th><th>비용</th><th>계약금</th><th>잔금</th></tr>${r.map(c=>`<tr data-id="${esc(c.id)}"><td class="l"><button class="who">${esc(title(c))}</button><span class="hint">${md(c.info.date)} ${esc(c.info.time||'')}</span></td>${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="rest">${won(num(c.info.fee)-num(c.info.dep))}</td></tr>`).join('')}</table>`;
-  const nx=w.filter(c=>c.info.date>=now), od=w.filter(c=>c.info.date<now), op=$('mWed').querySelector('details')?.open; // 지난 예식은 접어 둠
-  $('mWed').innerHTML = (nx.length ? wt(nx) : `<p class="hint">${w.length?'앞으로 남은 예식이 없어요.':'이 해에는 예식이 없어요.'}</p>`) + (od.length ? `<details class="more" style="margin-top:10px" ${op?'open':''}><summary>지난 예식 ${od.length}건</summary>${wt(od)}</details>` : '');
+  const row=(d,name,sub,rest,id='')=>`<tr ${id}><td class="dt">${esc(dn(d))}</td><td class="l">${name}<span class="hint"><span class="d">${esc(dn(d))} </span>${esc(sub)}</span></td>${rest}</tr>`;
+  const M={}, put=(d,t,h)=>(M[d.slice(0,7)] ||= []).push([d+t,h]);
+  if(mK!=='out') W.filter(c=>c.info.date.startsWith(y)).forEach(c=>put(c.info.date, c.info.time||'', row(c.info.date, `<button class="who">${esc(title(c))}</button>`, [c.info.time,c.info.place].filter(Boolean).join(' '),
+    `${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="rest">${won(num(c.info.fee)-num(c.info.dep))}</td>`, `data-id="${esc(c.id)}"`)));
+  G.filter(x=>x.d.startsWith(y) && (mK==='all'||mK===x.t)).forEach(x=>put(x.d,'~', row(x.d, esc(x.n), x.t==='in'?'기타 수입':'지출',
+    `<td class="${x.t}">${x.t==='out'?'-':'+'}${won(x.a)}</td><td colspan="2"><button data-x="${esc(x.k)}" aria-label="${esc(x.n)} 지우기" style="min-width:36px;padding:0">✕</button></td>`)));
+  const up = y>now.slice(0,4) ? 1 : -1, by=(a,b)=>up*a[0].localeCompare(b[0]); // 최근 것이 위, 내년은 가까운 것이 위
+  $('mKind').innerHTML=[['all','전체'],['in','수입'],['out','지출']].map(([v,l])=>`<button data-k="${v}" aria-pressed="${v===mK}">${l}</button>`).join('');
+  $('mLog').innerHTML = Object.keys(M).length ? `<table class="mt"><thead><tr><th class="dt">날짜</th><th class="l">내용</th><th>금액</th><th>계약금</th><th>잔금</th></tr></thead>${Object.entries(M).sort(by).map(([k,r])=>`<tbody id="mm${esc(k)}"><tr class="mh"><th class="l" colspan="5">${y?'':k.slice(0,4)+'년 '}${+k.slice(5)}월<span id="mh${esc(k)}"></span></th></tr>${r.sort(by).map(x=>x[1]).join('')}</tbody>`).join('')}</table>` : '<p class="hint">아직 적은 내역이 없어요.</p>';
+  drawSum();
   if(!$('mD').value) $('mD').value=now;
   $('mNs').innerHTML=[...new Set(['숨고 충전', ...G.map(x=>x.n)])].map(n=>`<option value="${esc(n)}">`).join('');
-  $('mLog').innerHTML = g.length ? `<table class="mt">${g.map(x=>`<tr><td class="l" style="white-space:nowrap">${md(x.d)}</td><td class="l">${esc(x.n)}${x.t==='in'?' <span class="hint" style="display:inline">기타 수입</span>':''}</td><td class="${x.t==='out'?'out':''}">${x.t==='out'?'-':'+'}${won(x.a)}</td><td style="width:52px"><button data-x="${esc(x.k)}" aria-label="${esc(x.n)} 지우기" style="min-width:36px;padding:0">✕</button></td></tr>`).join('')}</table>` : '<p class="hint">아직 적은 지출이 없어요.</p>';
 }
 $('mYears').onclick=e=>{ const y=e.target.dataset.y; if(y){ mY=y; mPick=true; drawMoney() } };
 $('money').addEventListener('input', e=>{ const t=e.target; if(t.classList.contains('amt')){ const n=num(t.value); t.value=n?won(n):'' } }); // 적는 대로 쉼표
-$('mWed').addEventListener('change', e=>{
+$('mLog').addEventListener('change', e=>{
   const k=e.target.dataset.f, tr=e.target.closest('tr'), L=list(), c=L[tr?.dataset.id]; if(!k||!c) return;
   c.info[k]=String(num(e.target.value)||''); store.set('wd-list',L); if(cur.id===c.id) cur=c;
   tr.querySelector('.rest').textContent=won(num(c.info.fee)-num(c.info.dep)); drawSum();
 });
-$('mWed').onclick=e=>{ const id=e.target.closest('.who') && e.target.closest('tr').dataset.id, c=id && list()[id]; if(c){ cur=c; store.set('wd-last',id); location.hash='edit' } };
+$('mKind').onclick=e=>{ const k=e.target.dataset.k; if(k){ mK=k; drawMoney() } };
+$('mMon').onclick=e=>{ const k=e.target.dataset.go; if(!k) return; if(k.length===4){ mY=k; mPick=true; return drawMoney() } if(!$('mm'+k)){ mK='all'; drawMoney() } $('mm'+k)?.scrollIntoView() };
+$('mLog').onclick=e=>{ const id=e.target.closest('.who') && e.target.closest('tr').dataset.id, c=id && list()[id]; if(c){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
+  const k=e.target.dataset.x, v=k && list()[MID]?.info[k]; if(!v) return;
+  setLedger(k,''); drawMoney(); undoBar(`"${JSON.parse(v).n}" 내역을 지웠어요`, [], [], ()=>{ setLedger(k,v); drawMoney() }, 7000) };
 $('mAdd').onsubmit=e=>{ e.preventDefault(); const a=num($('mA').value), n=$('mN').value.trim(), d=$('mD').value; if(!a||!n||!d) return toast('날짜·내용·금액을 적어 주세요');
   setLedger('x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), JSON.stringify({d, t:$('mT').value, n, a})); $('mA').value=$('mN').value=''; if(mY!=='all') mY=d.slice(0,4); mPick=true; drawMoney(); toast('추가했어요') };
-$('mLog').onclick=e=>{ const k=e.target.dataset.x, v=k && list()[MID]?.info[k]; if(!v) return;
-  setLedger(k,''); drawMoney(); undoBar(`"${JSON.parse(v).n}" 내역을 지웠어요`, [], [], ()=>{ setLedger(k,v); drawMoney() }, 7000) };
 
 // ---------- 예시 예식 (화면 구경용, id가 demo로 시작) ----------
 $('bDemo').onclick=()=>{
