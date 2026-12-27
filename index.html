@@ -104,19 +104,21 @@ button.main:hover{background:#132c59}
 .amt{text-align:right}.mt .amt{width:118px}
 #mSum b{font-size:28px;font-weight:800}#mSum .i b,.mt .in{color:var(--brand)}#mSum .o b{color:var(--red)}#mSum .p{background:var(--c);border-color:var(--c);color:#fff}#mSum .p b{color:#fff}
 #money h2{font-size:19px;margin-top:28px}
-.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mg button{display:block;height:auto;text-align:left;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-.mg button:hover,.mg .now{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
-.mg strong{font-size:17px}.mg small{float:right;font-size:13px;color:var(--mut);line-height:24px}
-.mg b{display:block;font-size:23px;font-weight:800;letter-spacing:-.03em;margin:4px 0 8px;white-space:nowrap}
-.mg i{display:block;height:6px;border-radius:3px;background:var(--brand);min-width:2px;margin-bottom:8px}
-.mg span{display:flex;justify-content:space-between;font-size:13.5px;line-height:1.6;color:var(--mut)}.mg .in{color:var(--brand)}.mg .out{color:var(--red)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mg.one{grid-template-columns:1fr}
+.mg>div{border:1px solid var(--line2);border-radius:14px;background:var(--card);overflow:hidden}
+.mr{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;align-items:center;gap:6px;width:100%;height:auto;min-height:48px;padding:0 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:16px;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mr>:first-child{text-align:left}.mr strong{font-size:17px}.mr small{font-size:12.5px;font-weight:500;color:var(--mut);margin-left:6px}
+.mr b{font-size:18px;font-weight:800;letter-spacing:-.02em}.mr .in{color:var(--brand)}.mr .out{color:var(--red)}
+.mr.h{min-height:36px;border:0;background:var(--sub);font-size:13px;color:var(--mut)}
+button.mr:hover{background:var(--soft)}.mr.now{background:var(--soft);box-shadow:inset 4px 0 0 var(--c)}.mr.no>*{color:var(--mut);opacity:.55}
 #mLog td{font-size:16px;padding:10px 8px}#mLog .who{font-size:17px}#mLog td.in,#mLog td.out{font-size:18px;font-weight:800}#mLog .rest{font-weight:700}
 #mLog [data-f=fee]{font-size:17px;font-weight:800;color:var(--brand)}#mLog [data-f=fee]:placeholder-shown{border-color:var(--red)}
 #mLog .og td{background:#fbeee8}
 #mAdd{display:grid;grid-template-columns:120px 160px 1fr 140px auto;gap:6px;margin:8px 0}
-@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}.mt .amt{width:82px;padding:8px 6px;font-size:14px}#mSum{grid-template-columns:1fr 1fr}#mSum .p{grid-column:1/3;order:-1}#mSum b{font-size:20px}#mSum .p b{font-size:30px}.mg{grid-template-columns:1fr 1fr;gap:8px}.mg button{padding:11px 12px}.mg b{font-size:20px}#mLog td{font-size:14px;padding:10px 3px}#mLog .who{font-size:15px}#mLog td.in,#mLog td.out{font-size:15px}#mLog [data-f=fee]{font-size:15px}.mt .dt{display:none}.mt .hint .d{display:inline}.mt .hint{word-break:keep-all;overflow-wrap:anywhere}.mt .mh th{padding:10px;font-size:18px}.mt .mh span{float:none;display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;line-height:22px}.mt .mh i{margin:0}.mt .mh b{font-size:15px}}
-@media (max-width:380px){.mt th,.mt td{padding:8px 2px;font-size:13px}#mLog .amt,#mLog [data-f=fee]{width:68px;padding:8px 4px;font-size:13px}}
+@media (max-width:960px){.mr{padding:0 12px;font-size:14px;grid-template-columns:.7fr 1.1fr 1fr 1.2fr}.mr b{font-size:15.5px}.mr small{display:none}}
+@media (max-width:720px){.mg{grid-template-columns:1fr}}
+@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}.mt .amt{width:82px;padding:8px 6px;font-size:14px}#mSum{grid-template-columns:1fr 1fr}#mSum .p{grid-column:1/3;order:-1}#mSum b{font-size:20px}#mSum .p b{font-size:30px}.mg{grid-template-columns:1fr;gap:10px}.mr{min-height:44px;font-size:15px}.mr b{font-size:16px}.one .mr{font-size:13px}.one .mr strong,.one .mr b{font-size:14px}#mLog td{font-size:14px;padding:10px 3px}#mLog .who{font-size:15px}#mLog td.in,#mLog td.out{font-size:15px}#mLog [data-f=fee]{font-size:15px}.mt .dt{display:none}.mt .hint .d{display:inline}.mt .hint{word-break:keep-all;overflow-wrap:anywhere}.mt .mh th{padding:10px;font-size:18px}.mt .mh span{float:none;display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;line-height:22px}.mt .mh i{margin:0}.mt .mh b{font-size:15px}}
+@media (max-width:380px){.mt th,.mt td{padding:8px 2px;font-size:13px}.mr{padding:0 9px;gap:3px;font-size:13px}.mr strong{font-size:14px}.mr b{font-size:14px}.one .mr{font-size:12px}.one .mr strong,.one .mr b{font-size:12.5px}#mLog .amt,#mLog [data-f=fee]{width:68px;padding:8px 4px;font-size:13px}}
 
 /* 작성 화면 */
 #edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
@@ -1081,11 +1083,13 @@ function sums(W, G, len){ // len 4: 연도별, 7: 월별
 function drawSum(){
   const y=mY==='all'?'':mY, W=mWeds().filter(c=>c.info.date.startsWith(y)), G=ledger().filter(g=>g.d.startsWith(y)), R=sums(W,G,y?7:4);
   const T=R.reduce((t,[,x])=>({n:t.n+x.n, in:t.in+x.in, out:t.out+x.out}), {n:0,in:0,out:0}), empty=W.filter(c=>!num(c.info.fee)).length;
-  $('mSum').innerHTML=`<div class="i">수입<b>${won(T.in)}</b></div><div class="o">지출<b>${won(T.out)}</b></div><div class="p">이익<b>${won(T.in-T.out)}</b></div>`;
-  const top=Math.max(1,...R.map(([,x])=>x.in)), now=todayStr().slice(0,y?7:4);
-  $('mMonT').textContent = y ? '월별 이익' : '연도별 이익';
-  sums(W,G,7).forEach(([k,x])=>{ const h=$('mh'+k); if(h) h.innerHTML=`<i>수입<b>${won(x.in)}</b></i><i>지출<b>${won(x.out)}</b></i><i>이익<b>${won(x.in-x.out)}</b></i>` });
-  $('mMon').innerHTML = (R.length ? `<div class="mg">${R.map(([k,x])=>`<button data-go="${esc(k)}" class="${k===now?'now':''}"><strong>${y?+k.slice(5)+'월':esc(k)+'년'}</strong><small>${x.n}건</small><b>${won(x.in-x.out)}</b><i style="width:${x.in/top*100}%"></i><span>수입<span class="in">${won(x.in)}</span></span><span>지출<span class="out">${won(x.out)}</span></span></button>`).join('')}</div><p class="hint">막대는 수입 크기예요. ${y?'월을 누르면 그 달 세부내역으로 내려가요.':'연도를 누르면 그 해만 볼 수 있어요.'}</p>` : '<p class="hint">아직 적은 금액이 없어요.</p>') + (empty?`<p class="hint">금액을 안 적은 예식 ${empty}건은 0원으로 계산했어요.</p>`:'');
+  $('mSum').innerHTML=`<div class="i">수입<b>${won(T.in)}</b></div><div class="o">지출<b>${won(T.out)}</b></div><div class="p">순수익<b>${won(T.in-T.out)}</b></div>`;
+  const now=todayStr().slice(0,y?7:4);
+  $('mMonT').textContent = y ? '월별 금액' : '연도별 금액';
+  sums(W,G,7).forEach(([k,x])=>{ const h=$('mh'+k); if(h) h.innerHTML=`<i>수입<b>${won(x.in)}</b></i><i>지출<b>${won(x.out)}</b></i><i>순수익<b>${won(x.in-x.out)}</b></i>` });
+  const A=y ? Array.from({length:12},(_,i)=>{ const k=y+'-'+String(i+1).padStart(2,'0'); return [k, R.find(r=>r[0]===k)?.[1]||{n:0,in:0,out:0}] }) : R; // 한 해는 늘 열두 달
+  const half=r=>`<div><div class="mr h"><span>${y?'월':'연도'}</span><span>수입</span><span>지출</span><span>순수익</span></div>${r.map(([k,x])=>`<button data-go="${esc(k)}" class="mr${k===now?' now':''}${x.n||x.in||x.out?'':' no'}"><span><strong>${y?+k.slice(5)+'월':esc(k)+'년'}</strong><small>${x.n}건</small></span><span class="in">${won(x.in)}</span><span class="out">${won(x.out)}</span><b>${won(x.in-x.out)}</b></button>`).join('')}</div>`;
+  $('mMon').innerHTML = `<div class="mg${y?'':' one'}">${y ? half(A.slice(0,6))+half(A.slice(6)) : half(A)}</div><p class="hint">${y?'월을 누르면 그 달 세부내역으로 내려가요.':'연도를 누르면 그 해만 볼 수 있어요.'}</p>` + (empty?`<p class="hint">금액을 안 적은 예식 ${empty}건은 0원으로 계산했어요.</p>`:'');
 }
 function drawMoney(){
   const W=mWeds(), G=ledger(), now=todayStr(), ys=[...new Set([now, ...W.map(c=>c.info.date), ...G.map(g=>g.d)].map(d=>d.slice(0,4)))].sort();
@@ -1114,7 +1118,7 @@ $('mLog').addEventListener('change', e=>{
   tr.querySelector('.rest').textContent=won(num(c.info.fee)-num(c.info.dep)); drawSum();
 });
 $('mKind').onclick=e=>{ const k=e.target.dataset.k; if(k){ mK=k; drawMoney() } };
-$('mMon').onclick=e=>{ const k=e.target.closest('[data-go]')?.dataset.go; if(!k) return; if(k.length===4){ mY=k; mPick=true; return drawMoney() } if(!$('mm'+k)){ mK='all'; drawMoney() } $('mm'+k)?.scrollIntoView() };
+$('mMon').onclick=e=>{ const k=e.target.closest('[data-go]')?.dataset.go; if(!k) return; if(k.length===4){ mY=k; mPick=true; return drawMoney() } if(!$('mm'+k) && mK!=='all'){ mK='all'; drawMoney() } $('mm'+k) ? $('mm'+k).scrollIntoView() : toast('이 달에는 내역이 없어요') };
 $('mLog').onclick=e=>{ const id=e.target.closest('.who') && e.target.closest('tr').dataset.id, c=id && list()[id]; if(c){ cur=c; store.set('wd-last',id); location.hash='edit'; return }
   const k=e.target.dataset.x, v=k && list()[MID]?.info[k]; if(!v) return;
   setLedger(k,''); drawMoney(); undoBar(`"${JSON.parse(v).n}" 내역을 지웠어요`, [], [], ()=>{ setLedger(k,v); drawMoney() }, 7000) };
