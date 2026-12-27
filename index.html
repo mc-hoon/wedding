@@ -100,8 +100,8 @@ button.main:hover{background:#132c59}
 .mt th{color:var(--mut);font-size:13px;font-weight:600;padding:8px 6px}.mt td{border-top:1px solid var(--line);padding:8px 6px}
 .mt th,.mt td{text-align:right;white-space:nowrap}.mt .l{text-align:left;white-space:normal}.mt .out{color:var(--red)}
 .mt .who{all:unset;word-break:keep-all;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}.mt .who:focus-visible{outline:2px solid var(--c)}
-.mt .hint{display:block;font-size:13px}.mt tbody{scroll-margin-top:0}.mt .mh th{position:sticky;top:0;z-index:1;background:var(--c);color:#fff;font-size:20px;font-weight:800;padding:12px 14px;border:0}.mt .mh span{float:right;font-size:15px;font-weight:600;line-height:28px}.mt .mh b{font-size:18px;margin-left:3px}.mt .mh i{font-style:normal;margin-left:16px}.mt .dt{text-align:left}.mt .hint .d{display:none}
-.amt{text-align:right}.mt .amt{width:118px}
+.mt tbody{scroll-margin-top:0}.mt .mh th{position:sticky;top:0;z-index:1;background:var(--c);color:#fff;font-size:20px;font-weight:800;padding:12px 14px;border:0}.mt .mh span{float:right;font-size:15px;font-weight:600;line-height:28px}.mt .mh b{font-size:18px;margin-left:3px}.mt .mh i{font-style:normal;margin-left:16px}.mt .dt{text-align:left}
+.amt{text-align:right}
 #mSum b{font-size:28px;font-weight:800}#mSum .i b,.mt .in{color:var(--brand)}#mSum .o b{color:var(--red)}#mSum .p{background:var(--c);border-color:var(--c);color:#fff}#mSum .p b{color:#fff}
 #money h2{font-size:19px;margin-top:28px}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mg.one{grid-template-columns:1fr}
@@ -111,14 +111,18 @@ button.main:hover{background:#132c59}
 .mr b{font-size:18px;font-weight:800;letter-spacing:-.02em}.mr .in{color:var(--brand)}.mr .out{color:var(--red)}
 .mr.h{min-height:36px;border:0;background:var(--sub);font-size:13px;color:var(--mut)}
 button.mr:hover{background:var(--soft)}.mr.now{background:var(--soft);box-shadow:inset 4px 0 0 var(--c)}.mr.no>*{color:var(--mut);opacity:.55}
-#mLog td{font-size:16px;padding:10px 8px}#mLog .who{font-size:17px}#mLog td.in,#mLog td.out{font-size:18px;font-weight:800}#mLog .rest{font-weight:700}
-#mLog [data-f=fee]{font-size:17px;font-weight:800;color:var(--brand)}#mLog [data-f=fee]:placeholder-shown{border-color:var(--red)}
-#mLog .og td{background:#fbeee8}
+#mLog .mt{table-layout:fixed}#mLog td,#mLog .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mLog td{height:46px;padding:0 8px;font-size:15px}
+#mLog .dt{width:84px;padding-left:14px}#mLog .tm{width:62px;text-align:left}#mLog .pl{width:24%;text-align:left;color:var(--mut)}#mLog .f{width:124px}#mLog .r{width:104px;padding-right:14px}
+#mLog .who{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:16px;text-decoration:none;white-space:nowrap}#mLog .who:hover{text-decoration:underline}#mLog td.in,#mLog td.out{font-size:16px;font-weight:800;padding-right:17px}#mLog td.r{font-weight:700}
+#mLog .amt{width:100%;padding:6px 8px;border-color:transparent;background:none}#mLog .amt:hover,#mLog .amt:focus{border-color:var(--line2);background:var(--card)}
+#mLog [data-f=fee]{font-size:16px;font-weight:800;color:var(--brand)}#mLog [data-f=fee]:placeholder-shown{border-color:var(--red)}
+#mLog .og td{background:#fbeee8}#mLog [data-x]{min-width:36px;min-height:36px;padding:0;border:0;background:none;color:var(--mut)}
+#ibJoin{border:2px solid var(--c);border-radius:14px;background:var(--card);padding:16px;margin-top:12px}#ibJoin b{font-size:18px}#ibJoin ol{margin:10px 0;padding-left:20px;line-height:1.8}#ibJoin div{display:flex;gap:8px}#ibJoin input{flex:1;min-width:0}#ibJoin button{white-space:nowrap;flex:none}
 #mAdd{display:grid;grid-template-columns:120px 160px 1fr 140px auto;gap:6px;margin:8px 0}
 @media (max-width:960px){.mr{padding:0 12px;font-size:14px;grid-template-columns:.7fr 1.1fr 1fr 1.2fr}.mr b{font-size:15.5px}.mr small{display:none}}
 @media (max-width:720px){.mg{grid-template-columns:1fr}}
-@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}.mt .amt{width:82px;padding:8px 6px;font-size:14px}#mSum{grid-template-columns:1fr 1fr}#mSum .p{grid-column:1/3;order:-1}#mSum b{font-size:20px}#mSum .p b{font-size:30px}.mg{grid-template-columns:1fr;gap:10px}.mr{min-height:44px;font-size:15px}.mr b{font-size:16px}.one .mr{font-size:13px}.one .mr strong,.one .mr b{font-size:14px}#mLog td{font-size:14px;padding:10px 3px}#mLog .who{font-size:15px}#mLog td.in,#mLog td.out{font-size:15px}#mLog [data-f=fee]{font-size:15px}.mt .dt{display:none}.mt .hint .d{display:inline}.mt .hint{word-break:keep-all;overflow-wrap:anywhere}.mt .mh th{padding:10px;font-size:18px}.mt .mh span{float:none;display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;line-height:22px}.mt .mh i{margin:0}.mt .mh b{font-size:15px}}
-@media (max-width:380px){.mt th,.mt td{padding:8px 2px;font-size:13px}.mr{padding:0 9px;gap:3px;font-size:13px}.mr strong{font-size:14px}.mr b{font-size:14px}.one .mr{font-size:12px}.one .mr strong,.one .mr b{font-size:12.5px}#mLog .amt,#mLog [data-f=fee]{width:68px;padding:8px 4px;font-size:13px}}
+@media (max-width:640px){#mAdd{grid-template-columns:1fr 1fr}#mN{grid-column:1/3}.msum{gap:5px}.msum div{padding:9px 8px;font-size:13px}.msum b{font-size:16px}.mt th,.mt td{padding:8px 3px;font-size:14px}#mSum{grid-template-columns:1fr 1fr}#mSum .p{grid-column:1/3;order:-1}#mSum b{font-size:20px}#mSum .p b{font-size:30px}.mg{grid-template-columns:1fr;gap:10px}.mr{min-height:44px;font-size:15px}.mr b{font-size:16px}.one .mr{font-size:13px}.one .mr strong,.one .mr b{font-size:14px}#mLog td{height:44px;padding:0 3px;font-size:13.5px}#mLog .dt{width:48px;padding-left:6px}#mLog .tm,#mLog .pl{width:0;padding:0;font-size:0}#mLog .dt i{display:none}#mLog .f{width:82px}#mLog .f+.f{width:60px}#mLog .r{width:66px;padding-right:6px}#mLog td.r{letter-spacing:-.02em}#mLog .who{font-size:14.5px}#mLog td.in,#mLog td.out,#mLog [data-f=fee]{font-size:14px}#mLog td.in,#mLog td.out{padding:0 6px 0 0;letter-spacing:-.03em}#mLog .amt{padding:6px 2px}#mLog [data-f=dep]{font-size:13.5px}.mt .mh th{padding:10px;font-size:18px}.mt .mh span{float:none;display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;line-height:22px}.mt .mh i{margin:0}.mt .mh b{font-size:15px}}
+@media (max-width:380px){.mt th,.mt td{padding:8px 2px;font-size:13px}.mr{padding:0 9px;gap:3px;font-size:13px}.mr strong{font-size:14px}.mr b{font-size:14px}.one .mr{font-size:12px}.one .mr strong,.one .mr b{font-size:12.5px}#mLog td,#mLog td.in,#mLog td.out,#mLog .amt,#mLog [data-f=fee]{font-size:12.5px}#mLog .dt{width:42px;padding-left:4px}#mLog .tm,#mLog .pl{font-size:0!important}#mLog .f{width:74px}#mLog .f+.f{width:54px}#mLog .r{width:58px;padding-right:4px}#mLog .who{font-size:13.5px}}
 
 /* 작성 화면 */
 #edit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1400px;margin:auto}
@@ -419,6 +423,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
 <section id="board" class="wrap">
   <div id="inbox">
     <div id="ibOnBox" style="display:flex;align-items:center;gap:8px"><span class="dot"></span><span id="ibMsg" class="hint" style="flex:1"></span><button id="ibNow">새로고침</button></div>
+    <form id="ibJoin" hidden><b>이 기기는 아직 연결되지 않았어요</b>
+      <ol><li>예식이 보이는 PC에서 이 화면을 열고, 맨 아래 <b style="font-size:inherit">설정 · 백업 · 엑셀</b> → <b style="font-size:inherit">다른 기기 연결 링크 복사</b>를 누르세요</li><li>카톡 <b style="font-size:inherit">나와의 채팅</b>으로 보내세요</li><li>그 링크를 복사해 아래에 붙여넣고 연결을 누르세요</li></ol>
+      <div><input id="ibKey" type="password" autocomplete="off" placeholder="링크 붙여넣기" aria-label="연결 링크 붙여넣기"><button class="main">연결</button></div></form>
     <button id="bHome" hidden>홈 화면에 추가</button>
   </div>
   <div class="month">
@@ -999,7 +1006,7 @@ function route(){
   if(adm ? !isAdmin() : !isGuest()){ if(adm) pendingHash=h; return show('gate') }
   if(!h) return location.replace('#couple');
   if(h.startsWith('#d=')) return importCouple(h.slice(3));
-  if(h.startsWith('#link=')){ try{ store.set('wd-skey', decodeURIComponent(h.slice(6))) }catch{} history.replaceState(null,'','#board') }
+  if(h.startsWith('#link=')){ setKey(h); history.replaceState(null,'','#board') }
   if(h==='#demo'){ history.replaceState(null,'','#board'); show('board'); return $('bDemo').click() }
   show(h==='#couple' ? 'couple' : h==='#edit' ? 'edit' : h==='#money' ? 'money' : 'board');
 }
@@ -1095,17 +1102,17 @@ function drawMoney(){
   const W=mWeds(), G=ledger(), now=todayStr(), ys=[...new Set([now, ...W.map(c=>c.info.date), ...G.map(g=>g.d)].map(d=>d.slice(0,4)))].sort();
   if(!mPick || mY!=='all' && !ys.includes(mY)) mY=(W.find(c=>c.info.date>=now)?.info.date||now).slice(0,4); // 처음에는 다음 예식이 있는 해
   $('mYears').innerHTML=[...ys.map(y=>[y,y+'년']),['all','전체']].map(([v,l])=>`<button data-y="${v}" aria-pressed="${v===mY}">${l}</button>`).join('');
-  const y=mY==='all'?'':mY, dn=d=>`${+d.slice(5,7)}/${+d.slice(8)} ${'일월화수목금토'[new Date(d+'T00:00').getDay()]||''}`;
+  const y=mY==='all'?'':mY, dn=d=>`${+d.slice(5,7)}/${+d.slice(8)}<i style="font-style:normal"> ${'일월화수목금토'[new Date(d+'T00:00').getDay()]||''}</i>`;
   const box=(c,k,l)=>`<td><input class="amt" inputmode="numeric" maxlength="13" data-f="${k}" value="${num(c.info[k])?won(num(c.info[k])):''}" placeholder="0" aria-label="${esc(title(c))} ${l}"></td>`;
-  const row=(d,name,sub,rest,id='')=>`<tr ${id}><td class="dt">${esc(dn(d))}</td><td class="l">${name}<span class="hint"><span class="d">${esc(dn(d))} </span>${esc(sub)}</span></td>${rest}</tr>`;
+  const row=(d,tm,name,full,pl,rest,id='')=>`<tr ${id}><td class="dt">${dn(esc(d))}</td><td class="tm">${esc(tm)}</td><td class="l" title="${esc(full)}">${name}</td><td class="pl" title="${esc(pl)}">${esc(pl)}</td>${rest}</tr>`;
   const M={}, put=(d,t,h)=>(M[d.slice(0,7)] ||= []).push([d+t,h]);
-  if(mK!=='out') W.filter(c=>c.info.date.startsWith(y)).forEach(c=>put(c.info.date, c.info.time||'', row(c.info.date, `<button class="who">${esc(title(c))}</button>`, [c.info.time,c.info.place].filter(Boolean).join(' '),
-    `${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="rest">${won(num(c.info.fee)-num(c.info.dep))}</td>`, `data-id="${esc(c.id)}"`)));
-  G.filter(x=>x.d.startsWith(y) && (mK==='all'||mK===x.t)).forEach(x=>put(x.d,'~', row(x.d, esc(x.n), x.t==='in'?'기타 수입':'지출',
-    `<td class="${x.t}">${x.t==='out'?'-':'+'}${won(x.a)}</td><td colspan="2"><button data-x="${esc(x.k)}" aria-label="${esc(x.n)} 지우기" style="min-width:36px;padding:0">✕</button></td>`, x.t==='out'?'class="og"':'')));
+  if(mK!=='out') W.filter(c=>c.info.date.startsWith(y)).forEach(c=>put(c.info.date, c.info.time||'', row(c.info.date, c.info.time||'', `<button class="who">${esc(title(c))}</button>`, title(c), c.info.place||'',
+    `${box(c,'fee','비용')}${box(c,'dep','계약금')}<td class="r rest">${won(num(c.info.fee)-num(c.info.dep))}</td>`, `data-id="${esc(c.id)}"`)));
+  G.filter(x=>x.d.startsWith(y) && (mK==='all'||mK===x.t)).forEach(x=>put(x.d,'~', row(x.d, '', esc(x.n), x.n, x.t==='in'?'기타 수입':'지출',
+    `<td class="${x.t}">${x.t==='out'?'-':'+'}${won(x.a)}</td><td colspan="2" class="r"><button data-x="${esc(x.k)}" aria-label="${esc(x.n)} 지우기">✕</button></td>`, x.t==='out'?'class="og"':'')));
   const up = y>now.slice(0,4) ? 1 : -1, by=(a,b)=>up*a[0].localeCompare(b[0]); // 최근 것이 위, 내년은 가까운 것이 위
   $('mKind').innerHTML=[['all','전체'],['in','수입'],['out','지출']].map(([v,l])=>`<button data-k="${v}" aria-pressed="${v===mK}">${l}</button>`).join('');
-  $('mLog').innerHTML = Object.keys(M).length ? `<table class="mt"><thead><tr><th class="dt">날짜</th><th class="l">내용</th><th>금액</th><th>계약금</th><th>잔금</th></tr></thead>${Object.entries(M).sort(by).map(([k,r])=>`<tbody id="mm${esc(k)}"><tr class="mh"><th class="l" colspan="5">${y?'':k.slice(0,4)+'년 '}${+k.slice(5)}월<span id="mh${esc(k)}"></span></th></tr>${r.sort(by).map(x=>x[1]).join('')}</tbody>`).join('')}</table>` : '<p class="hint">아직 적은 내역이 없어요.</p>';
+  $('mLog').innerHTML = Object.keys(M).length ? `<table class="mt"><thead><tr><th class="dt">날짜</th><th class="tm">시간</th><th class="l">내용</th><th class="pl">장소</th><th class="f">금액</th><th class="f">계약금</th><th class="r">잔금</th></tr></thead>${Object.entries(M).sort(by).map(([k,r])=>`<tbody id="mm${esc(k)}"><tr class="mh"><th class="l" colspan="7">${y?'':k.slice(0,4)+'년 '}${+k.slice(5)}월<span id="mh${esc(k)}"></span></th></tr>${r.sort(by).map(x=>x[1]).join('')}</tbody>`).join('')}</table>` : '<p class="hint">아직 적은 내역이 없어요.</p>';
   drawSum();
   if(!$('mD').value) $('mD').value=now;
   $('mNs').innerHTML=[...new Set(['숨고 충전', ...G.map(x=>x.n)])].map(n=>`<option value="${esc(n)}">`).join('');
@@ -1513,7 +1520,7 @@ async function pullInbox(){
     news.push(...applySync(r, sent), ...takeInbox(r.items));
     if(!pendingSync()) break;
   } }finally{ ibBusy=false }
-  ibOk=!!r.items; if(r.error==='password') return ibDraw('이 브라우저는 받은 예식함에 연결되지 않았어요. 연결된 브라우저에서 설정 → "다른 기기 연결 링크 복사"를 누르고, 그 링크를 여기서 열어 주세요');
+  ibOk=!!r.items; $('ibJoin').hidden=r.error!=='password'; if(r.error==='password') return ibDraw('연결 안 됨');
   if(!r.items) return ibDraw('인터넷 연결을 확인해 주세요. 고친 내용은 이 기기에 저장돼 있어요');
   if(!tplSynced || store.get('wd-tplDirty',0)) syncTpl().then(x=>tplSynced=x!=='net');
   const L=list(), fresh_=[...new Map(news.map(c=>[c.id,L[c.id]])).values()].filter(Boolean);
@@ -1565,6 +1572,9 @@ $('ibList').onclick=e=>{ const id=e.target.closest('button')&&e.target.closest('
   $('ibBox').hidden=true; cur=list()[id]; store.set('wd-last',id); location.hash='edit' };
 const ibTick=()=>{ if((!$('board').hidden || !$('money').hidden || !$('edit').hidden && ibOk) && !document.hidden) pullInbox() };
 setInterval(ibTick, 30000); document.addEventListener('visibilitychange', ibTick); // 현황판을 켜 두면 30초마다, 다시 돌아오면 바로 확인
+function setKey(t){ try{ const k=decodeURIComponent(t.match(/#link=([^\s&]+)/)[1]); store.set('wd-skey',k); return true }catch{ return false } }
+$('ibJoin').onsubmit=async e=>{ e.preventDefault(); if(!setKey($('ibKey').value)) return toast('연결 링크 전체를 붙여넣어 주세요');
+  $('ibKey').value=''; await pullInbox(); toast(ibOk ? '연결했어요!' : '연결하지 못했어요. 링크를 다시 복사해 주세요') };
 $('ibLink').onclick=async()=>{ const u=base()+'#link='+encodeURIComponent(store.get('wd-skey',''));
   if(!ibOk) return toast('먼저 이 기기를 연결해 주세요');
   try{ await navigator.clipboard.writeText(u); toast('복사했어요! 내 휴대폰·PC에서만 여세요. 다른 사람에게 보내면 안 돼요') }catch{ prompt('이 링크를 복사하세요 (다른 사람에게 보내지 마세요)', u) } };
