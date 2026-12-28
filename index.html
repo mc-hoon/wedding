@@ -424,8 +424,9 @@ mark{background:var(--hl);color:#000;font-weight:700}
   <div id="inbox">
     <div id="ibOnBox" style="display:flex;align-items:center;gap:8px"><span class="dot"></span><span id="ibMsg" class="hint" style="flex:1"></span><button id="ibNow">새로고침</button></div>
     <form id="ibJoin" hidden><b>이 기기는 아직 연결되지 않았어요</b>
-      <ol><li>예식이 보이는 PC에서 이 화면을 열고, 맨 아래 <b style="font-size:inherit">설정 · 백업 · 엑셀</b> → <b style="font-size:inherit">다른 기기 연결 링크 복사</b>를 누르세요</li><li>카톡 <b style="font-size:inherit">나와의 채팅</b>으로 보내세요</li><li>그 링크를 복사해 아래에 붙여넣고 연결을 누르세요</li></ol>
-      <div><input id="ibKey" type="password" autocomplete="off" placeholder="링크 붙여넣기" aria-label="연결 링크 붙여넣기"><button class="main">연결</button></div></form>
+      <ol><li>아래 버튼을 누르면 내 텔레그램으로 번호 6자리가 와요</li><li>그 번호를 적고 <b style="font-size:inherit">연결</b>을 누르세요. 이 앱에서는 한 번만 하면 돼요</li></ol>
+      <button type="button" class="main" id="ibAsk" style="width:100%;margin-bottom:10px">텔레그램으로 번호 받기</button>
+      <div><input id="ibKey" inputmode="numeric" autocomplete="one-time-code" placeholder="번호 6자리" aria-label="텔레그램으로 받은 번호 6자리"><button class="main">연결</button></div></form>
     <button id="bHome" hidden>홈 화면에 추가</button>
   </div>
   <div class="month">
@@ -1573,8 +1574,16 @@ $('ibList').onclick=e=>{ const id=e.target.closest('button')&&e.target.closest('
 const ibTick=()=>{ if((!$('board').hidden || !$('money').hidden || !$('edit').hidden && ibOk) && !document.hidden) pullInbox() };
 setInterval(ibTick, 30000); document.addEventListener('visibilitychange', ibTick); // 현황판을 켜 두면 30초마다, 다시 돌아오면 바로 확인
 function setKey(t){ try{ const k=decodeURIComponent(t.match(/#link=([^\s&]+)/)[1]); store.set('wd-skey',k); return true }catch{ return false } }
-$('ibJoin').onsubmit=async e=>{ e.preventDefault(); if(!setKey($('ibKey').value)) return toast('연결 링크 전체를 붙여넣어 주세요');
-  $('ibKey').value=''; await pullInbox(); toast(ibOk ? '연결했어요!' : '연결하지 못했어요. 링크를 다시 복사해 주세요') };
+// 번호는 요청한 이 기기에서만 맞음. 열쇠는 이 기기가 새로 만들고 텔레그램에는 번호만 감
+const joinErr={many:'번호를 너무 많이 요청했어요. 몇 시간 뒤 다시 해 주세요', telegram:'텔레그램으로 보내지 못했어요. 잠시 뒤 다시 눌러 주세요', code:'번호가 맞지 않아요. 가장 최근에 온 번호를 적어 주세요', expired:'번호를 먼저 받아 주세요. 번호는 10분 동안만 쓸 수 있어요'};
+$('ibAsk').onclick=async()=>{ const b=$('ibAsk'); b.disabled=true; b.textContent='보내는 중…'; store.set('wd-skey', crypto.randomUUID());
+  const r=await api({a:'askcode', pw:store.get('wd-skey','')}); b.disabled=false; b.textContent=r.ok ? '번호 다시 받기' : '텔레그램으로 번호 받기';
+  if(r.ok) $('ibKey').focus(); toast(r.ok ? '텔레그램으로 번호를 보냈어요' : joinErr[r.error]||'인터넷 연결을 확인해 주세요') };
+$('ibJoin').onsubmit=async e=>{ e.preventDefault(); const t=$('ibKey').value.trim(), code=t.replace(/\s/g,'');
+  if(!setKey(t)){ // 예전처럼 연결 링크를 붙여넣어도 됨
+    if(!/^\d{6}$/.test(code)) return toast('번호 6자리를 적어 주세요');
+    const r=await api({a:'usecode', pw:store.get('wd-skey',''), code}); if(!r.ok) return toast(joinErr[r.error]||'인터넷 연결을 확인해 주세요') }
+  $('ibKey').value=''; await pullInbox(); if(!ibOk) await pullInbox(); toast(ibOk ? '연결했어요!' : '연결하지 못했어요. 새로고침을 눌러 주세요') };
 $('ibLink').onclick=async()=>{ const u=base()+'#link='+encodeURIComponent(store.get('wd-skey',''));
   if(!ibOk) return toast('먼저 이 기기를 연결해 주세요');
   try{ await navigator.clipboard.writeText(u); toast('복사했어요! 내 휴대폰·PC에서만 여세요. 다른 사람에게 보내면 안 돼요') }catch{ prompt('이 링크를 복사하세요 (다른 사람에게 보내지 마세요)', u) } };
