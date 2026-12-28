@@ -591,47 +591,61 @@ const DEFAULT = [
 (박수받은 후) 네, 감사합니다. 모르는 저에게도 이렇게 큰 박수와 함성을 보내주셨는데 마지막 순간까지 풍성한 예식이 될 수 있도록 아낌없는 박수와 함성 부탁드리겠습니다.`},
  {on:1,name:'화촉점화',who:'',
   desc:`[양가어머님 입장]신랑어머님 > 신부어머님 > 맞절 > 하객인사
-[양가부모님 입장]신랑부모님 입장 > 신부부모님 입장 > 어머님 화촉점화 > 맞절 > 하객인사`,
+[양가부모님 입장]신랑부모님 입장 > 신부부모님 입장 > 어머님 화촉점화 > 맞절 > 하객인사
+[양가부모님 함께 점화]신랑부모님 입장 > 신부부모님 입장 > 부모님 화촉점화 > 맞절 > 하객인사`,
   memo:'',
-  choice:{q:'누가 입장하시나요?',opts:['양가어머님 입장','양가부모님 입장']},sel:['양가어머님 입장'],script:
+  choice:{q:'누가 입장하고 점화하시나요?',opts:['양가어머님 입장','양가부모님 입장','양가부모님 함께 점화'],show:['양가어머님 입장 · 어머님만 점화','양가부모님 입장 · 어머님만 점화','양가부모님 입장 · 부모님 함께 점화']},sel:['양가어머님 입장'],script:
 `네 그럼 첫 번째 순서입니다. 모두 뒤쪽을 바라봐주시면요~
 [양가어머님 입장]양가 어머님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
-[양가부모님 입장]신랑 신부 부모님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
+[양가부모님 입장|양가부모님 함께 점화]신랑 신부 부모님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
 (박수 후)
 [양가어머님 입장]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
 [양가어머님 입장](★음원 시작!) 양가 어머님 입장!
-[양가부모님 입장]
-[양가부모님 입장]그럼 먼저 신랑 부모님께서 입장하시겠습니다.
-[양가부모님 입장](★음원 시작 3~4초 후 멘트 시작)
-[양가부모님 입장]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
-[양가부모님 입장]신랑 부모님~ 입장! 모두 뜨거운 박수 부탁드립니다.
-[양가부모님 입장]신랑 부모님께서 입장 중이십니다. 마지막 순간까지 뜨거운 박수 부탁드리겠습니다.
-[양가부모님 입장](입장 마친 후) 감사합니다.
-[양가부모님 입장]
-[양가부모님 입장]다음은 아름다운 신부를 정성으로 길러주신 신부 부모님의 입장이 있겠습니다.
-[양가부모님 입장](★음원 시작 후 잠시 뒤 멘트 시작)
-[양가부모님 입장]신부 부모님 입장! 모두 뜨거운 박수 부탁드립니다.
-[양가부모님 입장](버진로드 이동 간) 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장|양가부모님 함께 점화]
+[양가부모님 입장|양가부모님 함께 점화]그럼 먼저 신랑 부모님께서 입장하시겠습니다.
+[양가부모님 입장|양가부모님 함께 점화](★음원 시작 3~4초 후 멘트 시작)
+[양가부모님 입장|양가부모님 함께 점화]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
+[양가부모님 입장|양가부모님 함께 점화]신랑 부모님~ 입장! 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장|양가부모님 함께 점화]신랑 부모님께서 입장 중이십니다. 마지막 순간까지 뜨거운 박수 부탁드리겠습니다.
+[양가부모님 입장|양가부모님 함께 점화](입장 마친 후) 감사합니다.
+[양가부모님 입장|양가부모님 함께 점화]
+[양가부모님 입장|양가부모님 함께 점화]다음은 아름다운 신부를 정성으로 길러주신 신부 부모님의 입장이 있겠습니다.
+[양가부모님 입장|양가부모님 함께 점화](★음원 시작 후 잠시 뒤 멘트 시작)
+[양가부모님 입장|양가부모님 함께 점화]신부 부모님 입장! 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장|양가부모님 함께 점화](버진로드 이동 간) 모두 뜨거운 박수 부탁드립니다.
 [양가부모님 입장](끝까지 모두 오면) 양가 아버님께서는 자리에 착석해주시기 바랍니다.
 [양가부모님 입장]
 [양가부모님 입장](어머님들 단상으로 이동)
 [양가부모님 입장]네 이어서 양가 어머님들께서 화촉점화를 진행해주시겠습니다.
+[양가부모님 함께 점화](끝까지 모두 오면) 양가 부모님께서는 자리에 앉지 마시고, 함께 단상 앞으로 이동해주시기 바랍니다.
+[양가부모님 함께 점화]
+[양가부모님 함께 점화](양가 부모님 모두 단상으로 이동)
+[양가부모님 함께 점화]네 이어서 양가 부모님께서 함께 화촉점화를 진행해주시겠습니다.
 
-화촉점화는 신랑 신부가 어두운 곳이 아닌 언제나 밝은 곳으로 행복하게 잘 살라는 의미가 담겨 있습니다. 먼저 신랑 어머님부터 화촉에 점화해주시겠습니다.
+화촉점화는 신랑 신부가 어두운 곳이 아닌 언제나 밝은 곳으로 행복하게 잘 살라는 의미가 담겨 있습니다.
+[양가어머님 입장|양가부모님 입장]먼저 신랑 어머님부터 화촉에 점화해주시겠습니다.
+[양가부모님 함께 점화]오늘은 양가 아버님과 어머님께서 두 손을 모아 함께 불을 밝혀주시는데요~ 두 사람의 앞날을 양가 부모님께서 한마음으로 비춰주시는 뜻깊은 순간입니다.
+[양가부모님 함께 점화]먼저 신랑 부모님께서 함께 화촉에 점화해주시겠습니다.
 화촉이 점화될 때 모두 뜨거운 박수 부탁드립니다.
 (화촉이 점화되면) 모두 뜨거운 박수 부탁드립니다.
 
-이어서 신부 어머님께서 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
-(화촉이 모두 점화 후) 양가 어머님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
-(양가 어머님이 준비가 완료되면) 양가 어머님 맞절~
+[양가어머님 입장|양가부모님 입장]이어서 신부 어머님께서 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
+[양가부모님 함께 점화]이어서 신부 부모님께서 함께 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
+[양가어머님 입장|양가부모님 입장](화촉이 모두 점화 후) 양가 어머님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
+[양가부모님 함께 점화](화촉이 모두 점화 후) 양가 부모님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
+[양가어머님 입장|양가부모님 입장](양가 어머님이 준비가 완료되면) 양가 어머님 맞절~
+[양가부모님 함께 점화](양가 부모님께서 준비가 완료되면) 양가 부모님 맞절~
 모두 뜨거운 박수 부탁드립니다.
 
-양가 어머님께서는 하객을 향해 서주시기 바랍니다.
+[양가어머님 입장|양가부모님 입장]양가 어머님께서는 하객을 향해 서주시기 바랍니다.
+[양가부모님 함께 점화]양가 부모님께서는 하객을 향해 서주시기 바랍니다.
 바쁘신데도 불구하고 결혼식에 참석해주신 하객 여러분께 감사 인사 전하겠습니다.
 하객 여러분께 인사~ (인사 완료 후)
 
-네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 어머님들 이동 간)
-결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.`},
+[양가어머님 입장|양가부모님 입장]네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 어머님들 이동 간)
+[양가부모님 함께 점화]네 양가 부모님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 부모님 이동 간)
+[양가어머님 입장|양가부모님 입장]결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.
+[양가부모님 함께 점화]결혼식의 시작을 알려주신 양가 부모님께 다시 한번 뜨거운 박수 부탁드립니다.`},
  {on:1,music:1,name:'신랑입장',who:'신랑',desc:'',memo:'★음원 시작 후 00초에 신랑 입장 멘트!',script:
 `네 그럼 오늘의 첫 번째 주인공입니다. 모두 뒤쪽을 바라봐주시면요~
 오늘의 주인공인 신랑이 듬직하게 입장을 기다리고 있습니다.
@@ -948,11 +962,55 @@ const DECL='성혼선언문', DECL_BY=['사회자','신랑 아버님','신부 �
 앞으로 두 사람의 결혼 생활이 언제나 행복한 일들만 가득하기를 하객 여러분과 함께 진심으로 바라겠습니다. 감사합니다.`;
 const byMc = it => !it.who?.trim() || it.who.includes('사회자');
 const declHtml = (it, i) => it.name!==DECL ? '' : `<label class="hint" for="dc${i}">성혼선언문은 누가 읽나요?</label><select id="dc${i}" data-dc="${i}">${[...DECL_BY,'다른 분 (직접 적기)'].map((o,k)=>`<option value="${k<3?o:'○○○'}" ${(byMc(it)?'사회자':DECL_BY.includes(it.who)?it.who:'○○○')===(k<3?o:'○○○')?'selected':''}>${o}</option>`).join('')}</select>`;
-// 고친 적 없는 예전 성혼선언문 대본만 새 문구로 바꿈. 직접 고친 대본은 그대로
-const newDecl = L => { L.forEach(x=>{ if(x.name===DECL && x.script===DECL_OLD) x.script=baseScript(DECL) }); return L };
+// 고친 적 없는 예전 성혼선언문·화촉점화 대본만 새 문구로 바꿈. 직접 고친 대본은 남기고, 함께 점화를 고르면 부모님 입장 대본이 나오게만 함
+const FIRE='화촉점화', FIRE_ALL='[양가부모님 함께 점화]', FIRE_OLD=`네 그럼 첫 번째 순서입니다. 모두 뒤쪽을 바라봐주시면요~
+[양가어머님 입장]양가 어머님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
+[양가부모님 입장]신랑 신부 부모님께서 입장을 기다려 주고 계십니다. 수십 년 동안 멋진 신랑과 예쁜 신부를 정성으로 길러주신 양가 부모님께 뜨거운 박수 부탁드립니다.
+(박수 후)
+[양가어머님 입장]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
+[양가어머님 입장](★음원 시작!) 양가 어머님 입장!
+[양가부모님 입장]
+[양가부모님 입장]그럼 먼저 신랑 부모님께서 입장하시겠습니다.
+[양가부모님 입장](★음원 시작 3~4초 후 멘트 시작)
+[양가부모님 입장]언제나 늘 그랬듯 정성으로 길러주신 우리 아이들의 앞길을 먼저 나아가겠습니다.
+[양가부모님 입장]신랑 부모님~ 입장! 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장]신랑 부모님께서 입장 중이십니다. 마지막 순간까지 뜨거운 박수 부탁드리겠습니다.
+[양가부모님 입장](입장 마친 후) 감사합니다.
+[양가부모님 입장]
+[양가부모님 입장]다음은 아름다운 신부를 정성으로 길러주신 신부 부모님의 입장이 있겠습니다.
+[양가부모님 입장](★음원 시작 후 잠시 뒤 멘트 시작)
+[양가부모님 입장]신부 부모님 입장! 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장](버진로드 이동 간) 모두 뜨거운 박수 부탁드립니다.
+[양가부모님 입장](끝까지 모두 오면) 양가 아버님께서는 자리에 착석해주시기 바랍니다.
+[양가부모님 입장]
+[양가부모님 입장](어머님들 단상으로 이동)
+[양가부모님 입장]네 이어서 양가 어머님들께서 화촉점화를 진행해주시겠습니다.
+
+화촉점화는 신랑 신부가 어두운 곳이 아닌 언제나 밝은 곳으로 행복하게 잘 살라는 의미가 담겨 있습니다. 먼저 신랑 어머님부터 화촉에 점화해주시겠습니다.
+화촉이 점화될 때 모두 뜨거운 박수 부탁드립니다.
+(화촉이 점화되면) 모두 뜨거운 박수 부탁드립니다.
+
+이어서 신부 어머님께서 화촉에 점화해주시겠습니다. 박수 부탁드립니다.
+(화촉이 모두 점화 후) 양가 어머님께서는 양가를 대표하여 맞절 올리도록 하겠습니다.
+(양가 어머님이 준비가 완료되면) 양가 어머님 맞절~
+모두 뜨거운 박수 부탁드립니다.
+
+양가 어머님께서는 하객을 향해 서주시기 바랍니다.
+바쁘신데도 불구하고 결혼식에 참석해주신 하객 여러분께 감사 인사 전하겠습니다.
+하객 여러분께 인사~ (인사 완료 후)
+
+네 양가 어머님께서는 천천히 자리에 착석해주시기 바랍니다. (양가 어머님들 이동 간)
+결혼식의 시작을 알려주신 양가 어머님께 다시 한번 뜨거운 박수 부탁드립니다.`;
+const newText = L => { L.forEach(x=>{
+  if(x.name===DECL && x.script===DECL_OLD) x.script=baseScript(DECL);
+  if(x.name!==FIRE) return;
+  if(x.script===FIRE_OLD) x.script=baseScript(FIRE);
+  else if(x.script && !x.script.includes('양가부모님 함께 점화]')) x.script=x.script.replace(/^\[양가부모님 입장\]/gm, '[양가부모님 입장|양가부모님 함께 점화]');
+  if(/^\[양가부모님 입장\]/m.test(x.desc||'') && !x.desc.includes(FIRE_ALL)) x.desc+='\n'+DEFAULT.find(d=>d.name===FIRE).desc.split('\n').find(l=>l.startsWith(FIRE_ALL));
+}); return L };
 const baseScript = name => (DEFAULT.find(d=>d.name===name) || newItem(name)).script || '';
 const toast = m => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600) };
-const tpl = () => newDecl(clone(store.get('wd-tpl', DEFAULT)));
+const tpl = () => newText(clone(store.get('wd-tpl', DEFAULT)));
 const pad = n => String(n).padStart(2,'0');
 const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const todayStr = () => new Date().toLocaleDateString('sv');
@@ -983,11 +1041,11 @@ function choiceHtml(it, i){
   const sel=it.sel||[];
   return c.multi
     ? `<div class="opts">${c.opts.map(o=>`<label class="opt"><input type="checkbox" data-c="${i}" data-o="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}${c.opts.includes('기타')?`<input class="etc" data-etc="${i}" value="${esc(it.etc||'')}" placeholder="기타 입장 방식을 적어 주세요">`:''}</div>`
-    : `<select data-c="${i}" aria-label="${esc(c.q)}">${c.opts.map(o=>`<option ${sel.includes(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    : `<div class="opts" role="radiogroup" aria-label="${esc(c.q)}">${(rN=>c.opts.map((o,k)=>`<label class="opt" style="flex-basis:100%"><input type="radio" name="${rN}" data-c="${i}" data-o="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(c.show?.[k]||o)}</label>`).join(''))('r'+Math.random())}</div>`;
 }
 function setChoice(items, t){
   const it=items[t.dataset.c];
-  if(t.tagName==='SELECT') it.sel=[t.value];
+  if(t.type==='radio') it.sel=[t.dataset.o];
   else it.sel = t.checked ? [...new Set([...(it.sel||[]), t.dataset.o])] : (it.sel||[]).filter(x=>x!==t.dataset.o);
 }
 // 비고 칸에 흐리게 보이는 예시
@@ -995,7 +1053,7 @@ const WHO_EX = [['화동','예시: 000어린이 (0살)'],['축사','예시: 신�
 const whoEx = (name, other) => WHO_EX.find(([k])=>name.includes(k))?.[1] || other;
 const selText = it => (it.sel||[]).map(o=>o==='기타'&&it.etc?it.etc:o);
 const label = it => it.sel?.length ? `${it.name}(${selText(it).join(', ')})` : it.name;
-const whoOf = it => it.who || selText(it).join(', ').replace(/ 입장/g,'');
+const whoOf = it => it.who || selText(it).join(', ').replace(/ 입장| 함께 점화/g,'');
 
 // ---------- 화면 전환 ----------
 function show(v){
@@ -1179,7 +1237,7 @@ $('bDemoDel').onclick=()=>{ const L=list(); Object.keys(L).filter(k=>k.startsWit
 
 // ---------- 작성 화면 ----------
 function loadForm(){
-  newDecl(cur.items);
+  newText(cur.items);
   FIELDS.forEach(f => $(f).value = cur.info[f] ?? ''); tpDraw('time');
   drawStatus(); drawItems(); render();
 }
@@ -1195,25 +1253,27 @@ const itemsHtml = (L, withScript) => L.map((it,i)=>`
       <button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="del" aria-label="삭제">✕</button>
     </div>
     ${it.mine?'<div class="mine" style="margin:2px 0 0 28px">💬 신랑신부가 대본을 고쳤어요. 확인해 주세요</div>':''}
-    ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
+    ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(choiceOf(it).q)}</span>${choiceHtml(it,i)}</div>`:''}
     ${it.name===DECL?`<div style="margin:6px 0 0 32px">${declHtml(it,i)}</div>`:''}
     <details><summary>${withScript?'설명·음원·대본':'설명·음원'}</summary>
-      <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(it.desc||'')}</textarea>
-      <label>음원 타이밍 (노란 음영)</label><textarea data-k="memo" rows="2" style="min-height:0">${esc(it.memo||'')}</textarea>
+      <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(viewOf(it,'desc'))}</textarea>
+      <label>음원 타이밍 (노란 음영)</label><textarea data-k="memo" rows="2" style="min-height:0">${esc(viewOf(it,'memo'))}</textarea>
       <label><input type="checkbox" data-k="star" ${it.star?'checked':''} style="width:auto;height:auto"> 번호 대신 ★ 표시</label>
-      ${withScript?`<label>대본</label><textarea data-k="script">${esc(it.script||'')}</textarea>`:''}
+      ${withScript?`<label>대본</label><textarea data-k="script">${esc(viewOf(it,'script'))}</textarea>`:''}
     </details>
   </div>`).join('');
 const drawItems = () => $('items').innerHTML = itemsHtml(cur.items);
 function itemEditor(box, getL, draw, changed){
 const redraw=()=>{ draw(); changed() };
+const retext=(row,it)=>row.querySelectorAll('textarea[data-k]').forEach(t=>t.value=viewOf(it,t.dataset.k)); // 선택을 바꾸면 열려 있는 설명·대본 칸도 바로 바뀜
 box.addEventListener('input', e=>{
-  if(e.target.dataset.c!==undefined){ setChoice(getL(), e.target); return changed() }
+  if(e.target.dataset.c!==undefined){ setChoice(getL(), e.target); retext(e.target.closest('.item'), getL()[e.target.dataset.c]); return changed() }
   if(e.target.dataset.etc!==undefined){ getL()[e.target.dataset.etc].etc=e.target.value.slice(0,100); return changed() }
-  if(e.target.dataset.dc!==undefined){ const v=e.target.value, n=e.target.dataset.dc; getL()[n].who=v; redraw(); const w=box.querySelector(`[data-i="${n}"] [data-k=who]`); if(v==='○○○'){ w.focus(); w.select() } return }
+  if(e.target.dataset.dc!==undefined){ const v=e.target.value, x=e.target.closest('.item'), w=x.querySelector('[data-k=who]'), it=getL()[e.target.dataset.dc]; it.who=w.value=v; retext(x,it); if(v==='○○○'){ w.focus(); w.select() } return changed() }
   const row=e.target.closest('.item'), k=e.target.dataset.k; if(!row||!k) return;
   const i=+row.dataset.i, it=getL()[i];
-  it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.value;
+  it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.tagName==='TEXTAREA' ? editOf(it,k,e.target.value) : e.target.value;
+  if(k==='who' && it.name===DECL){ row.querySelector('[data-dc]').value = byMc(it) ? '사회자' : DECL_BY.includes(it.who) ? it.who : '○○○'; retext(row,it) }
   if(k==='on') row.classList.toggle('off', !it.on);
   changed();
 });
@@ -1239,7 +1299,7 @@ $('scriptView').addEventListener('click', e=>{
   const b=e.target.closest('[data-se]'); if(!b) return;
   const L=cur.items, it=L[+b.dataset.se], redraw=()=>{ drawItems(); render() };
   const done = (v, msg)=>{ const before=clone(L); it.script=v; redraw(); undoBar(msg, L, before, redraw) };
-  openSE(it.name, it.script||'', v=>done(v, `"${it.name}" 대본을 저장했어요`), baseScript(it.name)!==it.script ? ()=>done(baseScript(it.name), `"${it.name}" 대본을 원래대로 돌렸어요`) : null);
+  openSE(it.name, viewOf(it,'script'), v=>done(editOf(it,'script',v), `"${it.name}" 대본을 저장했어요`), baseScript(it.name)!==it.script ? ()=>done(baseScript(it.name), `"${it.name}" 대본을 원래대로 돌렸어요`) : null);
 });
 $('form').addEventListener('input', e=>{ if(FIELDS.includes(e.target.id)){ cur.info[e.target.id]=e.target.value; render() } });
 const addItem = (L, redraw) => { const before=clone(L); L.push({on:1,name:'새 순서',who:'',desc:'',memo:'',script:''}); redraw();
@@ -1277,8 +1337,14 @@ $('bDel').onclick=()=>delWed(cur.id);
 
 // "[옵션]문장" 줄은 그 옵션을 골랐을 때만 남김 ("[문 뒤|계단]"처럼 여러 개 가능)
 function pickLines(s, it){
-  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.name===DECL ? [byMc(it)?'사회자':'다른 분'] : it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
+  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>tagsOf(it).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
 }
+// 하나만 고르는 순서(화촉점화·성혼선언문)는 고치는 칸에 고른 쪽 내용만 보이고, 고쳐도 다른 쪽 내용은 그대로 남음
+const tagsOf = it => it?.name===DECL ? [byMc(it)?'사회자':'다른 분'] : it?.sel||[];
+const oneOf = it => { if(it.name===DECL) return ['사회자','다른 분']; const c=choiceOf(it); return c && !c.multi && it.sel?.length===1 ? c.opts : null };
+const viewOf = (it, k) => oneOf(it) ? pickLines(it[k], it) : it[k]||'';
+const editOf = (it, k, v) => { const O=oneOf(it), now=tagsOf(it)[0]; if(!O || !String(it[k]||'').match(/^\[[^\]]+\]/m)) return v;
+  return O.flatMap(o=>{ const t = o===now ? v : pickLines(it[k], it.name===DECL ? {name:DECL, who:o} : {name:it.name, sel:[o]}); return t ? t.split('\n').map(l=>`[${o}]${l}`) : [] }).join('\n') };
 const mcOf = i => store.get('wd-mc','') || i.mc || store.get('wd-ctpl',null)?.mc || ''; // 사회자 이름은 기본틀 팝업에서 한 번만 적음
 const memoOf = it => it.memoC ? '★'+it.memoC : pickLines(it.memo, it).trim();
 const sub = (t, hl) => t ? t.split('\n').filter(Boolean).map(l=>`<div class="sub">${hl?`<mark>${esc(l)}</mark>`:esc(l)}</div>`).join('') : '';
@@ -1366,7 +1432,7 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
   try{ await navigator.clipboard.writeText(msg); toast('안내 문구와 링크를 복사했어요. 카톡에 붙여넣으세요') }catch{ prompt('이 내용을 복사해 신랑신부에게 보내세요', msg) } };
 
 // 신랑신부 화면. 사회자가 저장한 기본틀(서버)을 받아 두고 씀. 아직 못 받았으면 처음 틀
-const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? newDecl(t) : DEFAULT };
+const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? newText(t) : DEFAULT };
 const cItem = name => { const b=cBase().find(x=>x.name===name); return b ? clone(b) : newItem(name) };
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
 const csFresh = () => ({info:{}, items: cBase().map(({name,on,ask,choice,sel,music,etc})=>({name,on,ask,choice,sel:sel&&[...sel],music,etc,who:''}))});
@@ -1392,7 +1458,7 @@ function drawCouple(){
         <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button><button data-del="${i}" aria-label="${esc(it.name)} 삭제">✕</button></div>
       ${it.on&&it.name===DECL?`<div class="sub2">${declHtml(items[i],i)}${byMc(items[i])||DECL_BY.includes(items[i].who)?'':`<input data-wb="${i}" value="${esc(items[i].who==='○○○'?'':items[i].who)}" maxlength="40" placeholder="예: 신랑 큰아버님" aria-label="성혼선언문 읽으시는 분">`}</div>`:''}
       ${it.on&&(it.choice||it.music)?`<div class="sub2">
-        ${it.choice?`<span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}`:''}
+        ${it.choice?`<span class="hint">${esc(choiceOf(it).q)}</span>${choiceHtml(it,i)}`:''}
         ${it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장)" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`:''}
       ${cOpen.has(it)?`<div class="edit sub2">
         <label for="cNm${i}">순서 이름</label><input id="cNm${i}" data-nm="${i}" value="${esc(it.name)}" maxlength="60">
@@ -1404,7 +1470,7 @@ $('cScript').addEventListener('click', e=>{
   const b=e.target.closest('[data-se]'); if(!b) return;
   const i=+b.dataset.se, L=cs.items, x=L[i], it=csItems()[i];
   const done = (fn, msg)=>{ const before=clone(L); fn(); drawCouple(); cTab(false); undoBar(msg, L, before, ()=>{ drawCouple(); cTab(false) }) };
-  openSE(x.name, x.script ?? pickLines(it.script||'', it).trim(), v=>done(()=>x.script=v, `"${x.name}" 대본을 저장했어요`),
+  openSE(x.name, pickLines(it.script||'', it).trim(), v=>done(()=>x.script=editOf(it,'script',v), `"${x.name}" 대본을 저장했어요`),
     x.script!=null ? ()=>done(()=>delete x.script, `"${x.name}" 대본을 원래대로 돌렸어요`) : null);
 });
 const cOpen = new Set(); // 이름을 눌러 고치기 칸을 연 순서들
@@ -1472,7 +1538,7 @@ function mergeCouple(d){
     if(it.choice && Array.isArray(sel)) it.sel = sel.map(s).filter(o=>choiceOf(it).opts.includes(o));
     if(s(etc)) it.etc = s(etc).slice(0,100);
     if(s(memoC)) it.memo = '★'+s(memoC); // 신랑신부가 적은 음원 타이밍이 기본 타이밍을 대신함
-    if(typeof script==='string'){ it.script = script.slice(0,4000); it.mine = 1 } // 신랑신부가 고친 대본(원하는 멘트) → 사회자 확인 표시
+    if(typeof script==='string'){ it.script = script.slice(0,8000); it.mine = 1 } // 신랑신부가 고친 대본(원하는 멘트) → 사회자 확인 표시
     return it;
   });
   // 신랑신부 목록에 없는 내 틀 순서는 꺼진 채로 뒤에 붙임
