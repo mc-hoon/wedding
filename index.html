@@ -708,16 +708,25 @@ const DEFAULT = [
 이제 두 사람은 반지와 함께 평생을 약속했습니다. 다시 한번 큰 박수로 축하해 주시기 바랍니다.`},
  {on:1,name:'성혼선언문',who:'사회자',desc:'',memo:'',script:
 `다음은 두 사람의 결혼이 원만하게 이루어졌다는 성혼선언문 낭독 시간인데요~
-성혼선언문은 하객을 대표하여 사회자인 제가 직접 낭독하겠습니다.
-
-성혼선언문
-
-신랑 {신랑}군과 신부 {신부}양은
-사랑하는 일가친척과 소중한 지인들이 모인 자리에서
-평생 함께할 부부가 될 것을 굳게 맹세하였습니다.
-
-이로써 이 결혼이 진실하게 이루어졌음을 엄숙히 선언합니다.
-{날짜}  하객 대표 사회자 {사회자}
+[사회자]성혼선언문은 하객을 대표하여 사회자인 제가 직접 낭독하겠습니다.
+[사회자]
+[사회자]성혼선언문
+[사회자]
+[사회자]신랑 신부가 빛나는 미래를 약속하는 오늘
+[사회자]여기 모이신 여러분이 한마음이 되어
+[사회자]두 사람의 새로운 시작을 축복하여 주시기 바랍니다.
+[사회자]
+[사회자]신랑 {신랑}군과 신부 {신부}양은
+[사회자]사랑하는 일가친척과 소중한 지인들이 모인 자리에서
+[사회자]평생 함께할 부부가 될 것을 굳게 맹세하였습니다.
+[사회자]
+[사회자]이로써 이 결혼이
+[사회자]진실하게 이루어졌음을 엄숙히 선언합니다.
+[사회자]
+[사회자]{날짜}
+[사회자]하객 대표 사회자 {사회자}
+[다른 분]오늘 성혼선언문은 {담당}께서 낭독해 주시겠습니다. 모두 뜨거운 박수로 맞이해 주시기 바랍니다.
+[다른 분](마이크 전달, 준비되는 대로) 천천히 낭독해 주시면 되겠습니다.
 
 (성혼선언문 낭독 후)
 모두 뜨거운 박수 부탁드립니다. 이로써 두 사람의 결혼이 원만하게 이루어졌습니다.
@@ -921,9 +930,29 @@ function openSE(name, text, onSave, onReset){
 }
 $('seCancel').onclick = ()=>$('seBox').hidden = true;
 $('seBox').addEventListener('keydown', e=>{ if(e.key==='Escape') $('seBox').hidden = true });
+// 성혼선언문: 읽는 사람(비고 칸)이 사회자면 선언문 전체가, 다른 분이면 소개 멘트만 대본에 나옴
+const DECL='성혼선언문', DECL_BY=['사회자','신랑 아버님','신부 아버님'], DECL_OLD=`다음은 두 사람의 결혼이 원만하게 이루어졌다는 성혼선언문 낭독 시간인데요~
+성혼선언문은 하객을 대표하여 사회자인 제가 직접 낭독하겠습니다.
+
+성혼선언문
+
+신랑 {신랑}군과 신부 {신부}양은
+사랑하는 일가친척과 소중한 지인들이 모인 자리에서
+평생 함께할 부부가 될 것을 굳게 맹세하였습니다.
+
+이로써 이 결혼이 진실하게 이루어졌음을 엄숙히 선언합니다.
+{날짜}  하객 대표 사회자 {사회자}
+
+(성혼선언문 낭독 후)
+모두 뜨거운 박수 부탁드립니다. 이로써 두 사람의 결혼이 원만하게 이루어졌습니다.
+앞으로 두 사람의 결혼 생활이 언제나 행복한 일들만 가득하기를 하객 여러분과 함께 진심으로 바라겠습니다. 감사합니다.`;
+const byMc = it => !it.who?.trim() || it.who.includes('사회자');
+const declHtml = (it, i) => it.name!==DECL ? '' : `<label class="hint" for="dc${i}">성혼선언문은 누가 읽나요?</label><select id="dc${i}" data-dc="${i}">${[...DECL_BY,'다른 분 (직접 적기)'].map((o,k)=>`<option value="${k<3?o:'○○○'}" ${(byMc(it)?'사회자':DECL_BY.includes(it.who)?it.who:'○○○')===(k<3?o:'○○○')?'selected':''}>${o}</option>`).join('')}</select>`;
+// 고친 적 없는 예전 성혼선언문 대본만 새 문구로 바꿈. 직접 고친 대본은 그대로
+const newDecl = L => { L.forEach(x=>{ if(x.name===DECL && x.script===DECL_OLD) x.script=baseScript(DECL) }); return L };
 const baseScript = name => (DEFAULT.find(d=>d.name===name) || newItem(name)).script || '';
 const toast = m => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2600) };
-const tpl = () => clone(store.get('wd-tpl', DEFAULT));
+const tpl = () => newDecl(clone(store.get('wd-tpl', DEFAULT)));
 const pad = n => String(n).padStart(2,'0');
 const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const todayStr = () => new Date().toLocaleDateString('sv');
@@ -1150,6 +1179,7 @@ $('bDemoDel').onclick=()=>{ const L=list(); Object.keys(L).filter(k=>k.startsWit
 
 // ---------- 작성 화면 ----------
 function loadForm(){
+  newDecl(cur.items);
   FIELDS.forEach(f => $(f).value = cur.info[f] ?? ''); tpDraw('time');
   drawStatus(); drawItems(); render();
 }
@@ -1166,6 +1196,7 @@ const itemsHtml = (L, withScript) => L.map((it,i)=>`
     </div>
     ${it.mine?'<div class="mine" style="margin:2px 0 0 28px">💬 신랑신부가 대본을 고쳤어요. 확인해 주세요</div>':''}
     ${it.choice?`<div style="margin:6px 0 0 32px"><span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}</div>`:''}
+    ${it.name===DECL?`<div style="margin:6px 0 0 32px">${declHtml(it,i)}</div>`:''}
     <details><summary>${withScript?'설명·음원·대본':'설명·음원'}</summary>
       <label>식순지 설명 (검정 글씨)</label><textarea data-k="desc" rows="2" style="min-height:0">${esc(it.desc||'')}</textarea>
       <label>음원 타이밍 (노란 음영)</label><textarea data-k="memo" rows="2" style="min-height:0">${esc(it.memo||'')}</textarea>
@@ -1179,6 +1210,7 @@ const redraw=()=>{ draw(); changed() };
 box.addEventListener('input', e=>{
   if(e.target.dataset.c!==undefined){ setChoice(getL(), e.target); return changed() }
   if(e.target.dataset.etc!==undefined){ getL()[e.target.dataset.etc].etc=e.target.value.slice(0,100); return changed() }
+  if(e.target.dataset.dc!==undefined){ const v=e.target.value, n=e.target.dataset.dc; getL()[n].who=v; redraw(); const w=box.querySelector(`[data-i="${n}"] [data-k=who]`); if(v==='○○○'){ w.focus(); w.select() } return }
   const row=e.target.closest('.item'), k=e.target.dataset.k; if(!row||!k) return;
   const i=+row.dataset.i, it=getL()[i];
   it[k] = e.target.type==='checkbox' ? (e.target.checked?1:0) : e.target.value;
@@ -1245,7 +1277,7 @@ $('bDel').onclick=()=>delWed(cur.id);
 
 // "[옵션]문장" 줄은 그 옵션을 골랐을 때만 남김 ("[문 뒤|계단]"처럼 여러 개 가능)
 function pickLines(s, it){
-  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
+  return String(s||'').split('\n').flatMap(l=>{ const m=l.match(/^\[([^\]]+)\]\s?(.*)$/); return !m ? [l] : m[1].split('|').some(t=>(it?.name===DECL ? [byMc(it)?'사회자':'다른 분'] : it?.sel||[]).includes(t.trim())) ? [m[2]] : [] }).join('\n').replace(/\{기타\}/g, it?.etc||'기타 입장 연출 확인');
 }
 const mcOf = i => store.get('wd-mc','') || i.mc || store.get('wd-ctpl',null)?.mc || ''; // 사회자 이름은 기본틀 팝업에서 한 번만 적음
 const memoOf = it => it.memoC ? '★'+it.memoC : pickLines(it.memo, it).trim();
@@ -1334,7 +1366,7 @@ $('nLink').onclick=async()=>{ const code=coupleCode(), k=await sha(code), u=base
   try{ await navigator.clipboard.writeText(msg); toast('안내 문구와 링크를 복사했어요. 카톡에 붙여넣으세요') }catch{ prompt('이 내용을 복사해 신랑신부에게 보내세요', msg) } };
 
 // 신랑신부 화면. 사회자가 저장한 기본틀(서버)을 받아 두고 씀. 아직 못 받았으면 처음 틀
-const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? t : DEFAULT };
+const cBase = () => { const t=store.get('wd-ctpl',null)?.items; return Array.isArray(t)&&t.length ? newDecl(t) : DEFAULT };
 const cItem = name => { const b=cBase().find(x=>x.name===name); return b ? clone(b) : newItem(name) };
 const CF = {cGroom:'groom',cBride:'bride',cDate:'date',cTime:'time',cPlace:'place',cHall:'hall',cReq:'req'};
 const csFresh = () => ({info:{}, items: cBase().map(({name,on,ask,choice,sel,music,etc})=>({name,on,ask,choice,sel:sel&&[...sel],music,etc,who:''}))});
@@ -1358,6 +1390,7 @@ function drawCouple(){
   $('cItems').innerHTML = cs.items.map((it,i)=>`<div class="q${it.on?'':' off'}">
       <div class="line"><input type="checkbox" data-i="${i}" ${it.on?'checked':''} aria-label="${esc(it.name)} 넣기" style="width:20px;height:20px;flex:none"><button class="nm" data-ed="${i}" aria-expanded="${cOpen.has(it)}" title="눌러서 이름·비고 수정">${esc(it.name)}${it.script!=null?'<span class="mine">멘트 수정함</span>':''}</button>
         <button data-mv="-1" data-n="${i}" aria-label="${esc(it.name)} 위로">▲</button><button data-mv="1" data-n="${i}" aria-label="${esc(it.name)} 아래로">▼</button><button data-del="${i}" aria-label="${esc(it.name)} 삭제">✕</button></div>
+      ${it.on&&it.name===DECL?`<div class="sub2">${declHtml(items[i],i)}${byMc(items[i])||DECL_BY.includes(items[i].who)?'':`<input data-wb="${i}" value="${esc(items[i].who==='○○○'?'':items[i].who)}" maxlength="40" placeholder="예: 신랑 큰아버님" aria-label="성혼선언문 읽으시는 분">`}</div>`:''}
       ${it.on&&(it.choice||it.music)?`<div class="sub2">
         ${it.choice?`<span class="hint">${esc(it.choice.q)}</span>${choiceHtml(it,i)}`:''}
         ${it.music?`<input data-m="${i}" value="${esc(it.memoC||'')}" placeholder="음원 타이밍 (예: 음원 시작 후 00초에 입장)" aria-label="${esc(it.name)} 음원 타이밍">`:''}</div>`:''}
@@ -1383,7 +1416,8 @@ $('couple').addEventListener('input', e=>{
   else if(t.dataset.etc!==undefined) cs.items[t.dataset.etc].etc=t.value.slice(0,100);
   else if(t.dataset.w) cs.items[t.dataset.w].who=t.value;
   else if(t.dataset.m) cs.items[t.dataset.m].memoC=t.value.trim().replace(/^★/,'');
-  else if(t.dataset.wb) cs.items[t.dataset.wb].who=t.value;
+  else if(t.dataset.dc!==undefined){ cs.items[t.dataset.dc].who=t.value; drawCouple(); return $('cItems').querySelector(`input[data-wb="${t.dataset.dc}"]`)?.focus() }
+  else if(t.dataset.wb) cs.items[t.dataset.wb].who=t.value || (cs.items[t.dataset.wb].name===DECL&&t.closest('.sub2:not(.edit)') ? '○○○' : '');
   else if(t.dataset.nm){ if(t.value.trim()) cs.items[t.dataset.nm].name=t.value.trim() }
   else if(t.dataset.i){ cs.items[+t.dataset.i].on=t.checked?1:0; return drawCouple() }
   csSave();
